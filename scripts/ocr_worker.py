@@ -52,20 +52,36 @@ def compact_lot(contour, text_box, point):
     return float(np.linalg.norm(np.array(center) - point)) <= text_height
 
 
-def run():
-    import cv2
-    import numpy as np
+_threads_ready = False
+
+
+def get_reader(models, download, readers):
+    """Retain exactly the same model between requests, not OCR results."""
     import torch
     import easyocr
-    torch.set_num_threads(2)
-    torch.set_num_interop_threads(2)
+    global _threads_ready
+    if not _threads_ready:
+        torch.set_num_threads(2)
+        torch.set_num_interop_threads(2)
+        _threads_ready = True
+    key = (str(models.resolve()), download)
+    if key not in readers:
+        emit('progress', message='Nạp bộ nhận diện chữ cục bộ')
+        readers.clear()
+        readers[key] = easyocr.Reader(['vi', 'en'], gpu=False, verbose=False,
+                                     model_storage_directory=str(models), download_enabled=download)
+    return readers[key]
+
+
+def run(body=None, readers=None):
+    import cv2
+    import numpy as np
     download = '--download' in sys.argv
-    body = {} if download else json.load(sys.stdin)
+    if body is None:
+        body = {} if download else json.load(sys.stdin)
     models = Path(body.get('models', Path(__file__).resolve().parents[1] / '.data/models'))
     models.mkdir(parents=True, exist_ok=True)
-    emit('progress', message='Nạp bộ nhận diện chữ cục bộ')
-    reader = easyocr.Reader(['vi', 'en'], gpu=False, verbose=False,
-                            model_storage_directory=str(models), download_enabled=download)
+    reader = get_reader(models, download, readers if readers is not None else {})
     if download:
         emit('result', candidates=[])
         return
@@ -149,6 +165,14 @@ def run():
 
 
 if __name__ == '__main__':
+    if '--serve' in sys.argv:
+        readers = {}
+        for line in sys.stdin:
+            try:
+                run(json.loads(line), readers)
+            except Exception as exc:
+                emit('error', message=str(exc))
+        sys.exit(0)
     try:
         run()
     except Exception as exc:

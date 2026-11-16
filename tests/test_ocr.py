@@ -1,6 +1,7 @@
 import importlib.util
 from pathlib import Path
 import unittest
+from unittest.mock import Mock, patch
 
 spec = importlib.util.spec_from_file_location('ocr_worker', Path(__file__).resolve().parents[1] / 'scripts/ocr_worker.py')
 module = importlib.util.module_from_spec(spec)
@@ -8,6 +9,25 @@ spec.loader.exec_module(module)
 
 
 class PrintedCodeTests(unittest.TestCase):
+    def test_reader_is_reused_and_thread_pool_is_initialized_once(self):
+        torch, easyocr = Mock(), Mock()
+        readers = {}
+        previous = module._threads_ready
+        try:
+            module._threads_ready = False
+            with patch.dict('sys.modules', {'torch': torch, 'easyocr': easyocr}), patch.object(module, 'emit'):
+                a = module.get_reader(Path('models-a'), False, readers)
+                b = module.get_reader(Path('models-a'), False, readers)
+                self.assertIs(a, b)
+                self.assertEqual(easyocr.Reader.call_count, 1)
+                module.get_reader(Path('models-b'), False, readers)
+                self.assertEqual(easyocr.Reader.call_count, 2)
+                self.assertEqual(len(readers), 1)
+                torch.set_num_threads.assert_called_once_with(2)
+                torch.set_num_interop_threads.assert_called_once_with(2)
+        finally:
+            module._threads_ready = previous
+
     def test_connected_street_cannot_move_a_label_to_its_centroid(self):
         import numpy as np
         street = np.array([[[0, 0]], [[80, 0]], [[80, 600]], [[0, 600]]], dtype=np.int32)

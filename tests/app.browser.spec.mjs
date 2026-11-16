@@ -1,0 +1,85 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { chromium } from 'playwright';
+
+test('position filters, random 10/20, batch review and forced rescan work together', { timeout: 45000 }, async t => {
+  const browser = await chromium.launch({ channel: 'msedge', headless: true });
+  t.after(() => browser.close());
+  const context = await browser.newContext({ viewport: { width: 1440, height: 1100 } });
+  const pending = Array.from({ length: 36 }, (_, i) => ({ code: `AS-${String(i + 1).padStart(2, '0')}`, subdivision: 'Ánh Sao' }));
+  const state = {
+    pending, approvals: pending.slice(0, 5).map(p => ({ code: p.code, verifiedAt: new Date().toISOString() })),
+    recognizedCodes: pending.slice(0, 15).map(p => p.code), draftCodes: [], anchorOptions: {},
+    connected: true, syncedAt: new Date().toISOString(), assignedCount: 10, ocrReady: true,
+    projectId: 'golden', projects: [{ id: 'golden', name: 'Golden City' }], history: [],
+  };
+  const posts = [], results = new Map(), errors = [];
+  const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVQIHWP4z8DwHwAFgAI/ScLbtAAAAABJRU5ErkJggg==', 'base64');
+  await context.route('**/*', async route => {
+    const request = route.request(), path = new URL(request.url()).pathname;
+    const json = data => route.fulfill({ contentType: 'application/json', body: JSON.stringify(data) });
+    if (path === '/api/state') return json(state);
+    if (path.startsWith('/api/preview/')) return route.fulfill({ contentType: 'image/png', body: png });
+    if (path.startsWith('/api/scan-result/')) return json(results.get(path.split('/').at(-1)));
+    if (request.method() === 'POST') {
+      const body = request.postDataJSON(); posts.push({ path, body });
+      if (path === '/api/scan-batch') {
+        body.codes.forEach((code, i) => results.set(`scan-${i}`, {
+          id: `scan-${i}`, code, width: 100, height: 100, reused: true,
+          candidates: [{ code, confidence: .92, x: 25.25, y: 30.75 }],
+        }));
+        state.recognizedCodes = [...new Set([...state.recognizedCodes, ...body.codes])];
+        state.job = { id: 'batch-1', status: 'completed', action: 'scan-batch', message: 'Hoàn tất',
+          result: { codes: body.codes, scanIds: body.codes.map((_, i) => `scan-${i}`), reusedCount: 19 } };
+      }
+      return json({ ok: true });
+    }
+    const files = { '/': ['index.html', 'text/html'], '/app.js': ['app.js', 'text/javascript'],
+      '/lot-filters.mjs': ['lot-filters.mjs', 'text/javascript'], '/style.css': ['style.css', 'text/css'] };
+    if (!files[path]) return route.abort();
+    const [name, contentType] = files[path];
+    const body = await readFile(new URL(`../public/${name}`, import.meta.url), 'utf8');
+    return route.fulfill({ contentType: `${contentType}; charset=utf-8`, body: body.replace('__TOOL_KEY__', 'fixture') });
+  });
+  const page = await context.newPage();
+  page.on('pageerror', e => errors.push(e.message));
+  await page.goto('http://127.0.0.1:4318/');
+  await page.waitForFunction(() => document.getElementById('list-count').textContent === '36');
+  await page.selectOption('#position-filter', 'confirmed');
+  assert.equal(await page.locator('.lot-row').count(), 5);
+  await page.selectOption('#position-filter', 'unresolved');
+  assert.equal(await page.locator('.lot-row').count(), 10);
+  await page.selectOption('#position-filter', 'missing');
+  assert.equal(await page.locator('.lot-row').count(), 21);
+  await page.click('#random-10');
+  assert.equal(await page.locator('[data-check]:checked').count(), 10);
+  await page.click('#random-20');
+  assert.equal(await page.locator('[data-check]:checked').count(), 20);
+  await page.click('#scan-batch');
+  await page.waitForFunction(() => !document.getElementById('map-canvas').hidden);
+  const batch = posts.find(p => p.path === '/api/scan-batch').body.codes;
+  assert.equal(batch.length, 20);
+  assert.equal(new Set(batch).size, 20);
+  assert.ok(batch.every(code => pending.slice(15).some(p => p.code === code)));
+  assert.equal(posts.some(p => p.path === '/api/approve' || p.path === '/api/stage'), false);
+  assert.match(await page.locator('#preview-note').innerText(), /dùng kết quả đã dò/);
+  // The filter now has only one missing lot. Previously selected lots stay
+  // visible in the selection count, and a new random choice replaces them.
+  assert.match(await page.locator('#selected-count').innerText(), /20 ngoài bộ lọc/);
+  await page.click('#random-20');
+  assert.equal(await page.locator('[data-check]:checked').count(), 1);
+  await page.selectOption('#position-filter', 'all');
+  await page.click(`[data-code="${batch[1]}"]`);
+  await page.waitForFunction(code => document.getElementById('target-title').textContent === code &&
+    !document.getElementById('map-canvas').hidden, batch[1]);
+  assert.equal(posts.filter(p => p.path === '/api/scan-batch').length, 1);
+  await page.click('#rescan');
+  await page.waitForFunction(() => !document.getElementById('rescan').disabled);
+  assert.equal(posts.find(p => p.path === '/api/scan').body.force, true);
+  await page.fill('#filter', 'no-such-code');
+  assert.equal(await page.locator('.lot-row').count(), 0);
+  assert.equal(await page.locator('#random-10').isDisabled(), true);
+  assert.equal(await page.locator('#random-20').isDisabled(), true);
+  assert.deepEqual(errors, []);
+});

@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { randomUUID } from 'node:crypto';
 import { chromium } from 'playwright';
 import sharp from 'sharp';
-import { MappingService } from '../lib/mapping.mjs';
+import { MappingService, formatUnitPrice } from '../lib/mapping.mjs';
 import { defaults, sphere } from '../public/mapping-core.mjs';
 import { pixelToWorld } from '../lib/domain.mjs';
 const fixture=`<!doctype html><meta charset="utf-8"><style>body{margin:0}#krpanoSWFObject{width:1000px;height:700px;background:#ccd9d1}</style><div id="krpanoSWFObject"></div><script>
@@ -64,9 +64,18 @@ test('profile validates map identity, polygon topology, bounds and persists on r
 });
 test('unit group previews product positions and publishes points without polygon writes',{timeout:30000},async()=>{
   const s=await setup();try{
+    s.service.driver.products[0].price=7740000000;
     const profile={...s.profile,workflow:'units',polygons:[],selection:[{x:6000,y:6000},{x:8000,y:6000},{x:8000,y:8000},{x:6000,y:8000}],units:[{code:'TH8A-170',x:7000,y:7000,enabled:true,source:'VHUB 2D'}]};
     const preview=await s.service.preview(profile);assert.equal(preview.units.length,1);assert.equal(preview.polygons.length,0);assert.equal(s.getPosts(),0);
-    const row=await s.page.evaluate(()=>{const v=window.vars,base='hotspot[vhub_mapping_preview_unit_0',tip=base+'_tip]';const hidden=v[tip+'.visible'];v[base+'].onover']();const hovered=v[tip+'.visible'];v[base+'].onout']();return{text:v[base+'].html'],code:v[tip+'.html'],hidden,hovered,after:v[tip+'.visible'],ath:v[base+'].ath']};});assert.equal(row.text,'●');assert.equal(row.code,'TH8A-170');assert.equal(row.hidden,false);assert.equal(row.hovered,true);assert.equal(row.after,false);assert.ok(Number.isFinite(row.ath));
+    const row=await s.page.evaluate(()=>{const v=window.vars,base='hotspot[vhub_mapping_preview_unit_0',tip=base+'_tip]';const hidden=v[tip+'.visible'];v[base+'].onover']();const hovered=v[tip+'.visible'];v[base+'].onout']();return{text:v[base+'].html'],code:v[tip+'.html'],hidden,hovered,after:v[tip+'.visible'],ath:v[base+'].ath']};});assert.match(row.text,/vhub-demo-price/);assert.ok(row.text.includes(formatUnitPrice(7740000000)));assert.equal(row.code,'TH8A-170');assert.equal(row.hidden,false);assert.equal(row.hovered,true);assert.equal(row.after,false);assert.ok(Number.isFinite(row.ath));
+    assert.equal(formatUnitPrice(null),'—');assert.equal(formatUnitPrice(0),'—');assert.equal(formatUnitPrice(Infinity),'—');assert.equal(formatUnitPrice(850000000),'850 triệu');
+    await s.page.evaluate(()=>{const node=document.createElement('div');node.id='price-style-check';node.innerHTML=window.vars['hotspot[vhub_mapping_preview_unit_0].html'];document.body.append(node);});
+    const badge=s.page.locator('#price-style-check .vhub-demo-price'),motion=s.page.locator('#price-style-check .vhub-demo-price-float');
+    assert.equal(await badge.evaluate(el=>getComputedStyle(el).fontSize),'10px');assert.equal(await badge.evaluate(el=>getComputedStyle(el).borderRadius),'999px');assert.equal(await motion.evaluate(el=>getComputedStyle(el).animationName),'vhub-demo-price-bob');
+    await s.page.locator('#price-style-check .vhub-demo-price-hit').hover();assert.equal(await motion.evaluate(el=>getComputedStyle(el).animationPlayState),'paused');
+    await s.page.mouse.move(10,10);assert.equal(await motion.evaluate(el=>getComputedStyle(el).animationPlayState),'running');
+    await s.page.evaluate(()=>{window.vars['hotspot[vhub_mapping_preview_unit_0].sprite']=document.getElementById('price-style-check');window.vars['hotspot[vhub_mapping_preview_unit_0].onover']();});assert.equal(await motion.evaluate(el=>getComputedStyle(el).animationPlayState),'paused');
+    await s.page.evaluate(()=>window.vars['hotspot[vhub_mapping_preview_unit_0].onout']());assert.equal(await motion.evaluate(el=>getComputedStyle(el).animationPlayState),'running');
     await s.service.publish(profile);assert.equal(s.getPosts(),1);assert.equal(s.rows()[0].productCode,'TH8A-170');assert.equal(s.rows()[0].data.isPolygon,undefined);
     await s.service.publish(profile);assert.equal(s.getPosts(),1);
     s.rows()[0].ath+=1;const result=await s.service.publish(profile);assert.equal(result.skipped[0].code,'TH8A-170');assert.equal(s.getPosts(),1);
@@ -84,18 +93,28 @@ test('existing 2D tags can be selected and placed as one group without calibrati
     await s.service.publish(p);assert.equal(s.getPosts(),3);assert.ok(s.rows().every(h=>!h.data.isPolygon));
   }finally{await s.close();}
 });
+test('reviewed calibrated tag groups can sync without checkpoints, including extrapolated tags',{timeout:30000},async()=>{
+  const s=await setup();try{
+    const profile={...s.profile,workflow:'units',placement:'calibrated',polygons:[],controls:s.profile.controls.filter(c=>c.role==='fit'),units:[{code:'TH8A-170',x:8100,y:7000,enabled:true,source:'Tag 2D'}]};
+    await assert.rejects(s.service.publish(profile),/Ốp thử/);
+    const review=await s.service.handle('review',{profile});assert.equal(review.diagnostics.check.count,0);assert.equal(review.units[0].extrapolated,true);
+    const saved=await s.service.publish(profile);assert.deepEqual(saved.saved,['TH8A-170']);assert.equal(s.getPosts(),1);
+    await assert.rejects(s.service.publish({...profile,fine:{...defaults(),offsetX:1}}),/Ốp thử/);
+    const conflict={...profile,units:profile.units.map(u=>({...u,conflict:true}))};await s.service.handle('review',{profile:conflict});await assert.rejects(s.service.publish(conflict),/mâu thuẫn/);assert.equal(s.getPosts(),1);
+  }finally{await s.close();}
+});
 test('mapping UI loads profile, renders controls, adjusts geometry, previews and undoes edits',{timeout:60000},async()=>{
   const s=await setup();try{
     const png=await sharp({create:{width:1000,height:700,channels:3,background:'#d4e5dd'}}).png().toBuffer(),imageId=await s.service.image(png,true);
     const patch={imageId,mapId:s.service.map.id,left:6000,top:6000,width:2000,height:2000};
     await writeFile(join(s.service.root,'images',imageId+'.json'),JSON.stringify(patch));s.profile.patch=patch;await s.service.save(await s.service.validate(s.profile));
     const conn={projectId:s.service.projectId,map:s.service.map,target:await s.service.target(),scenes:[{id:'scene_test',title:'Cảnh kiểm thử'}],overview:{imageId},profiles:await s.service.profiles(),codes:['TH8A-170'],tags:s.service.tags()};
-    const actions=[];
+    const actions=[],patchRequests=[];
     // Handle only our synthetic local URLs. The native fixture remains network-isolated.
     await s.context.route('http://127.0.0.1:4318/**',async route=>{
       const u=new URL(route.request().url());
       try{
-        if(u.pathname.startsWith('/api/mapping/')){const action=u.pathname.split('/').at(-1),body=route.request().postDataJSON();actions.push(action);const v=action==='connect'?conn:action==='patch'?patch:action==='scene'?await s.service.capture():action==='select-units'?{units:[{code:'TH8A-170',x:7300,y:7300,enabled:true,source:'VHUB 2D'}]}:await s.service.handle(action,body);return route.fulfill({json:v});}
+        if(u.pathname.startsWith('/api/mapping/')){const action=u.pathname.split('/').at(-1),body=route.request().postDataJSON();actions.push(action);if(action==='patch')patchRequests.push(body);const v=action==='connect'?conn:(action==='patch'||action==='viewport-patch')?patch:action==='scene'?await s.service.capture():action==='select-units'?{units:[{code:'TH8A-170',x:7300,y:7300,enabled:true,source:'VHUB 2D'}]}:await s.service.handle(action,body);return route.fulfill({json:v});}
         if(u.pathname.startsWith('/api/mapping-image/'))return route.fulfill({contentType:'image/png',body:await s.service.readImage(u.pathname.split('/').at(-1))});
         const file=u.pathname==='/mapping'?'mapping.html':u.pathname.slice(1);if(!['mapping.html','mapping.js','mapping-core.mjs','mapping.css'].includes(file))return route.abort();
         return route.fulfill({contentType:file.endsWith('.html')?'text/html; charset=utf-8':file.endsWith('.css')?'text/css':'text/javascript; charset=utf-8',body:(await readFile(new URL('../public/'+file,import.meta.url),'utf8')).replace('__TOOL_KEY__','test')});
@@ -106,6 +125,14 @@ test('mapping UI loads profile, renders controls, adjusts geometry, previews and
     await ui.selectOption('#profiles',s.profile.id);await ui.click('#load');await ui.waitForFunction(()=>!document.getElementById('connect').disabled);assert.equal(await ui.locator('#controls tr').count(),11,await ui.locator('#message').textContent()+' '+errors.join('; '));
     await ui.click('#source-fit');assert.equal(await ui.locator('#source').getAttribute('viewBox'),'0 0 17664 9936');
     assert.equal(await ui.locator('#source image').count(),2);
+    const overview=await ui.locator('#overview').evaluate(el=>{const r=el.getBoundingClientRect(),s=Math.min(r.width/el.naturalWidth,r.height/el.naturalHeight);return{w:r.width,h:r.height,imageW:el.naturalWidth*s,imageH:el.naturalHeight*s};});
+    const patchesBefore=patchRequests.length;await ui.locator('#overview').click({position:{x:1,y:overview.h/2}});await ui.waitForFunction(()=>!document.getElementById('connect').disabled);assert.equal(patchRequests.length,patchesBefore);
+    await ui.locator('#overview').click({position:{x:(overview.w-overview.imageW)/2+overview.imageW*.25,y:overview.h/2}});await ui.waitForFunction(()=>!document.getElementById('connect').disabled);assert.ok(Math.abs(patchRequests.at(-1).x-17664*.25)<17664*.01);
+    await ui.click('#source-fit');
+    await ui.locator('#source').scrollIntoViewIfNeeded();const sourceRect=await ui.locator('#source').boundingBox();await ui.mouse.move(sourceRect.x+sourceRect.width*.3,sourceRect.y+sourceRect.height*.4);await ui.mouse.wheel(0,-100);await ui.waitForTimeout(50);
+    const originalView=await ui.locator('#source').getAttribute('viewBox');assert.ok(Number(originalView.split(' ')[2])>3600);
+    await ui.click('#source-detail');await ui.waitForFunction(()=>!document.getElementById('connect').disabled);assert.equal(await ui.locator('#source').getAttribute('viewBox'),originalView);assert.equal(await ui.locator('#controls tr').count(),11);assert.ok(actions.includes('viewport-patch'));
+    await ui.click('#source-fit');
     await ui.click('#source-expand');assert.equal(await ui.locator('#source-pane').evaluate(el=>el.classList.contains('source-expanded')),true);await ui.keyboard.press('Escape');assert.equal(await ui.locator('#source-pane').evaluate(el=>el.classList.contains('source-expanded')),false);
     await ui.click('#fit');await ui.click('#preview');await ui.waitForFunction(()=>!document.getElementById('connect').disabled);assert.equal(await ui.locator('#publish').isDisabled(),false,await ui.locator('#message').textContent()+' '+errors.join('; '));
     assert.equal(await ui.locator('#source polygon').count(),1);assert.match(await ui.locator('#quality').textContent(),/Kiểm tra|kiểm tra/);
@@ -144,6 +171,7 @@ test('mapping UI loads profile, renders controls, adjusts geometry, previews and
     }
     assert.equal(await ui.locator('#controls tr').count(),4);assert.equal(await ui.locator('#source .control').count(),4);assert.equal(await ui.locator('#pano-marks circle').count(),4);
     assert.equal(await ui.locator('#pano-unit-marks circle').count(),1);assert.equal(await ui.locator('#pano').getAttribute('src'),imageBefore);
+    assert.equal(await ui.locator('#publish').isEnabled(),true);assert.match(await ui.locator('#sync-status').textContent(),/sẵn sàng/);
     const demoStart=actions.length;await ui.click('#preview-native');await ui.waitForFunction(()=>!document.getElementById('connect').disabled);
     assert.ok(actions.slice(demoStart).includes('preview'));assert.ok(actions.slice(demoStart).includes('show-native'));assert.equal(await s.page.evaluate(()=>window.__vhubMappingPreviewNames.includes('vhub_mapping_preview_unit_0')),true);
     assert.equal(s.getPosts(),0);assert.deepEqual(errors,[]);

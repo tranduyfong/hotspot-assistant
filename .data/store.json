@@ -6437,9 +6437,417 @@
         "ocrVersion": 3
       },
       "scanId": "fefad8ad-c42a-462f-9cca-cece885e1287"
+    },
+    "fcef7d8f6131ebfd4f7f76d1c1e6ad6ee5368c1fbf00c241ad6183e54bc07812:VU1-171": {
+      "code": "VU1-171",
+      "x": 16097.274108886719,
+      "y": 38956.33288574219,
+      "mapId": "fcef7d8f6131ebfd4f7f76d1c1e6ad6ee5368c1fbf00c241ad6183e54bc07812",
+      "verifiedAt": "2026-11-16T09:52:18.499Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "fcef7d8f6131ebfd4f7f76d1c1e6ad6ee5368c1fbf00c241ad6183e54bc07812",
+        "ocrVersion": 3
+      },
+      "ath": -0.23185972891910622,
+      "atv": 0.24194590108842906,
+      "scanId": "3784e715-c01f-4895-85dc-8a3d6f68ee7d"
+    },
+    "fcef7d8f6131ebfd4f7f76d1c1e6ad6ee5368c1fbf00c241ad6183e54bc07812:VU1-165": {
+      "code": "VU1-165",
+      "x": 16162.25,
+      "y": 39053.5,
+      "mapId": "fcef7d8f6131ebfd4f7f76d1c1e6ad6ee5368c1fbf00c241ad6183e54bc07812",
+      "verifiedAt": "2026-11-16T09:52:22.171Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "fcef7d8f6131ebfd4f7f76d1c1e6ad6ee5368c1fbf00c241ad6183e54bc07812",
+        "ocrVersion": 3
+      },
+      "ath": -0.23077736482226416,
+      "atv": 0.24356450710093405,
+      "scanId": "a86fb535-f7a8-4366-84e9-676729c45fd5"
+    },
+    "fcef7d8f6131ebfd4f7f76d1c1e6ad6ee5368c1fbf00c241ad6183e54bc07812:VU1-150": {
+      "code": "VU1-150",
+      "x": 16249.25,
+      "y": 38793,
+      "mapId": "fcef7d8f6131ebfd4f7f76d1c1e6ad6ee5368c1fbf00c241ad6183e54bc07812",
+      "verifiedAt": "2026-11-16T09:52:25.948Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "fcef7d8f6131ebfd4f7f76d1c1e6ad6ee5368c1fbf00c241ad6183e54bc07812",
+        "ocrVersion": 3
+      },
+      "ath": -0.22932812431841557,
+      "atv": 0.23922518112313773,
+      "scanId": "37335c63-e304-49f7-abf4-71907c1ab2c1"
+    },
+    "fcef7d8f6131ebfd4f7f76d1c1e6ad6ee5368c1fbf00c241ad6183e54bc07812:VU1-145": {
+      "code": "VU1-145",
+      "x": 16429.5,
+      "y": 39444.25,
+      "mapId": "fcef7d8f6131ebfd4f7f76d1c1e6ad6ee5368c1fbf00c241ad6183e54bc07812",
+      "verifiedAt": "2026-11-16T09:52:30.299Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "fcef7d8f6131ebfd4f7f76d1c1e6ad6ee5368c1fbf00c241ad6183e54bc07812",
+        "ocrVersion": 3
+      },
+      "ath": -0.22632553027387364,
+      "atv": 0.2500736047636063,
+      "scanId": "4f5d6ef1-857a-4577-a1e2-de1ecaf04c0f"
+    },
+    "fcef7d8f6131ebfd4f7f76d1c1e6ad6ee5368c1fbf00c241ad6183e54bc07812:VU1-109": {
+      "code": "VU1-109",
+      "x": 17084.393798828125,
+      "y": 40180.8447265625,
+      "mapId": "fcef7d8f6131ebfd4f7f76d1c1e6ad6ee5368c1fbf00c241ad6183e54bc07812",
+      "verifiedAt": "2026-11-16T09:52:35.811Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "fcef7d8f6131ebfd4f7f76d1c1e6ad6ee5368c1fbf00c241ad6183e54bc07812",
+        "ocrVersion": 3
+      },
+      "ath": -0.21541633701892798,
+      "atv": 0.26234380242619587,
+      "scanId": "3ce31517-3a1d-40b5-9cb5-0284e6fc1d1d"
+    },
+    "fcef7d8f6131ebfd4f7f76d1c1e6ad6ee5368c1fbf00c241ad6183e54bc07812:VU1-102": {
+      "code": "VU1-102",
+      "x": 16879.750061035156,
+      "y": 39708.75,
+      "mapId": "fcef7d8f6131ebfd4f7f76d1c1e6ad6ee5368c1fbf00c241ad6183e54bc07812",
+      "verifiedAt": "2026-11-16T09:52:39.099Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "fcef7d8f6131ebfd4f7f76d1c1e6ad6ee5368c1fbf00c241ad6183e54bc07812",
+        "ocrVersion": 3
+      },
+      "ath": -0.21882528547911353,
+      "atv": 0.254479709697439,
+      "scanId": "81055f23-7ef0-4537-9409-7e152b403431"
+    },
+    "fcef7d8f6131ebfd4f7f76d1c1e6ad6ee5368c1fbf00c241ad6183e54bc07812:VU-131": {
+      "code": "VU-131",
+      "x": 16372.221557617188,
+      "y": 38757.09832763672,
+      "mapId": "fcef7d8f6131ebfd4f7f76d1c1e6ad6ee5368c1fbf00c241ad6183e54bc07812",
+      "verifiedAt": "2026-11-16T09:52:46.066Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "fcef7d8f6131ebfd4f7f76d1c1e6ad6ee5368c1fbf00c241ad6183e54bc07812",
+        "ocrVersion": 3
+      },
+      "ath": -0.22727967138016775,
+      "atv": 0.23862717287618415,
+      "scanId": "2958a857-cc4b-4535-9f1f-89c4257d849d"
+    },
+    "fcef7d8f6131ebfd4f7f76d1c1e6ad6ee5368c1fbf00c241ad6183e54bc07812:VU-129": {
+      "code": "VU-129",
+      "x": 16388.692108154297,
+      "y": 38785.85108947754,
+      "mapId": "fcef7d8f6131ebfd4f7f76d1c1e6ad6ee5368c1fbf00c241ad6183e54bc07812",
+      "verifiedAt": "2026-11-16T09:52:50.554Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "fcef7d8f6131ebfd4f7f76d1c1e6ad6ee5368c1fbf00c241ad6183e54bc07812",
+        "ocrVersion": 3
+      },
+      "ath": -0.22700530587861587,
+      "atv": 0.23910613473431763,
+      "scanId": "91bea714-d2af-4a1f-9234-d2ea471fbe57"
+    },
+    "fcef7d8f6131ebfd4f7f76d1c1e6ad6ee5368c1fbf00c241ad6183e54bc07812:VU-110": {
+      "code": "VU-110",
+      "x": 16599.961181640625,
+      "y": 38707.50309753418,
+      "mapId": "fcef7d8f6131ebfd4f7f76d1c1e6ad6ee5368c1fbf00c241ad6183e54bc07812",
+      "verifiedAt": "2026-11-16T09:52:55.075Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "fcef7d8f6131ebfd4f7f76d1c1e6ad6ee5368c1fbf00c241ad6183e54bc07812",
+        "ocrVersion": 3
+      },
+      "ath": -0.22348599665379346,
+      "atv": 0.23780108806441302,
+      "scanId": "8f47b6c0-af34-495e-90c1-53e59532005d"
+    },
+    "fcef7d8f6131ebfd4f7f76d1c1e6ad6ee5368c1fbf00c241ad6183e54bc07812:VU-100": {
+      "code": "VU-100",
+      "x": 16734.424438476562,
+      "y": 38903.8952331543,
+      "mapId": "fcef7d8f6131ebfd4f7f76d1c1e6ad6ee5368c1fbf00c241ad6183e54bc07812",
+      "verifiedAt": "2026-11-16T09:52:59.578Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "fcef7d8f6131ebfd4f7f76d1c1e6ad6ee5368c1fbf00c241ad6183e54bc07812",
+        "ocrVersion": 3
+      },
+      "ath": -0.22124611384338383,
+      "atv": 0.24107258315032892,
+      "scanId": "74e0b683-5c92-4ccc-973c-76dbc6633d80"
+    },
+    "fcef7d8f6131ebfd4f7f76d1c1e6ad6ee5368c1fbf00c241ad6183e54bc07812:VU-88": {
+      "code": "VU-88",
+      "x": 16893.0595703125,
+      "y": 39132.19305419922,
+      "mapId": "fcef7d8f6131ebfd4f7f76d1c1e6ad6ee5368c1fbf00c241ad6183e54bc07812",
+      "verifiedAt": "2026-11-16T09:53:12.835Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "fcef7d8f6131ebfd4f7f76d1c1e6ad6ee5368c1fbf00c241ad6183e54bc07812",
+        "ocrVersion": 3
+      },
+      "ath": -0.21860357617073192,
+      "atv": 0.2448755617463735,
+      "scanId": "f9894fc5-681e-404f-861d-708ae6355267"
+    },
+    "fcef7d8f6131ebfd4f7f76d1c1e6ad6ee5368c1fbf00c241ad6183e54bc07812:VU-86": {
+      "code": "VU-86",
+      "x": 16914.85546875,
+      "y": 39163.320861816406,
+      "mapId": "fcef7d8f6131ebfd4f7f76d1c1e6ad6ee5368c1fbf00c241ad6183e54bc07812",
+      "verifiedAt": "2026-11-16T09:53:15.939Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "fcef7d8f6131ebfd4f7f76d1c1e6ad6ee5368c1fbf00c241ad6183e54bc07812",
+        "ocrVersion": 3
+      },
+      "ath": -0.21824050089458352,
+      "atv": 0.24539408782115393,
+      "scanId": "1c934c02-2861-4f88-abc1-04a8ffafaa68"
+    },
+    "fcef7d8f6131ebfd4f7f76d1c1e6ad6ee5368c1fbf00c241ad6183e54bc07812:VU-82": {
+      "code": "VU-82",
+      "x": 16961.315185546875,
+      "y": 39229.67218017578,
+      "mapId": "fcef7d8f6131ebfd4f7f76d1c1e6ad6ee5368c1fbf00c241ad6183e54bc07812",
+      "verifiedAt": "2026-11-16T09:53:18.898Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "fcef7d8f6131ebfd4f7f76d1c1e6ad6ee5368c1fbf00c241ad6183e54bc07812",
+        "ocrVersion": 3
+      },
+      "ath": -0.21746657657903318,
+      "atv": 0.24649936598542863,
+      "scanId": "03a1edde-1e8c-4321-a128-ce9c9a87de6d"
+    },
+    "fcef7d8f6131ebfd4f7f76d1c1e6ad6ee5368c1fbf00c241ad6183e54bc07812:VU-80": {
+      "code": "VU-80",
+      "x": 16980.366821289062,
+      "y": 39262.111083984375,
+      "mapId": "fcef7d8f6131ebfd4f7f76d1c1e6ad6ee5368c1fbf00c241ad6183e54bc07812",
+      "verifiedAt": "2026-11-16T09:53:23.196Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "fcef7d8f6131ebfd4f7f76d1c1e6ad6ee5368c1fbf00c241ad6183e54bc07812",
+        "ocrVersion": 3
+      },
+      "ath": -0.21714921508320223,
+      "atv": 0.24703973118130076,
+      "scanId": "52f94b0d-8090-4395-b33e-c71e868720af"
+    },
+    "fcef7d8f6131ebfd4f7f76d1c1e6ad6ee5368c1fbf00c241ad6183e54bc07812:VU-72": {
+      "code": "VU-72",
+      "x": 17164.157592773438,
+      "y": 39528.95031738281,
+      "mapId": "fcef7d8f6131ebfd4f7f76d1c1e6ad6ee5368c1fbf00c241ad6183e54bc07812",
+      "verifiedAt": "2026-11-16T09:53:26.268Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "fcef7d8f6131ebfd4f7f76d1c1e6ad6ee5368c1fbf00c241ad6183e54bc07812",
+        "ocrVersion": 3
+      },
+      "ath": -0.21408763402373376,
+      "atv": 0.25148472845154246,
+      "scanId": "f462872c-e044-49a4-8bfc-12eb5179c427"
+    },
+    "fcef7d8f6131ebfd4f7f76d1c1e6ad6ee5368c1fbf00c241ad6183e54bc07812:VU-68": {
+      "code": "VU-68",
+      "x": 17211.804931640625,
+      "y": 39592.638916015625,
+      "mapId": "fcef7d8f6131ebfd4f7f76d1c1e6ad6ee5368c1fbf00c241ad6183e54bc07812",
+      "verifiedAt": "2026-11-16T09:53:29.020Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "fcef7d8f6131ebfd4f7f76d1c1e6ad6ee5368c1fbf00c241ad6183e54bc07812",
+        "ocrVersion": 3
+      },
+      "ath": -0.21329392590749996,
+      "atv": 0.2525456513242492,
+      "scanId": "9755ee09-bb06-4488-b0ae-93add61455bd"
     }
   },
   "history": [
+    {
+      "at": "2026-11-16T10:23:04.160Z",
+      "action": "sync",
+      "pending": 88,
+      "assigned": 640
+    },
+    {
+      "at": "2026-11-16T10:19:53.330Z",
+      "action": "sync",
+      "pending": 88,
+      "assigned": 640
+    },
+    {
+      "at": "2026-11-16T09:54:34.858Z",
+      "action": "sync",
+      "pending": 87,
+      "assigned": 640
+    },
+    {
+      "at": "2026-11-16T09:53:29.020Z",
+      "action": "approve",
+      "codes": [
+        "VU-68"
+      ]
+    },
+    {
+      "at": "2026-11-16T09:53:26.268Z",
+      "action": "approve",
+      "codes": [
+        "VU-72"
+      ]
+    },
+    {
+      "at": "2026-11-16T09:53:23.196Z",
+      "action": "approve",
+      "codes": [
+        "VU-80"
+      ]
+    },
+    {
+      "at": "2026-11-16T09:53:18.898Z",
+      "action": "approve",
+      "codes": [
+        "VU-82"
+      ]
+    },
+    {
+      "at": "2026-11-16T09:53:15.939Z",
+      "action": "approve",
+      "codes": [
+        "VU-86"
+      ]
+    },
+    {
+      "at": "2026-11-16T09:53:12.835Z",
+      "action": "approve",
+      "codes": [
+        "VU-88"
+      ]
+    },
+    {
+      "at": "2026-11-16T09:52:59.578Z",
+      "action": "approve",
+      "codes": [
+        "VU-100"
+      ]
+    },
+    {
+      "at": "2026-11-16T09:52:55.075Z",
+      "action": "approve",
+      "codes": [
+        "VU-110"
+      ]
+    },
+    {
+      "at": "2026-11-16T09:52:50.554Z",
+      "action": "approve",
+      "codes": [
+        "VU-129"
+      ]
+    },
+    {
+      "at": "2026-11-16T09:52:46.066Z",
+      "action": "approve",
+      "codes": [
+        "VU-131"
+      ]
+    },
+    {
+      "at": "2026-11-16T09:52:39.099Z",
+      "action": "approve",
+      "codes": [
+        "VU1-102"
+      ]
+    },
+    {
+      "at": "2026-11-16T09:52:35.811Z",
+      "action": "approve",
+      "codes": [
+        "VU1-109"
+      ]
+    },
+    {
+      "at": "2026-11-16T09:52:30.299Z",
+      "action": "approve",
+      "codes": [
+        "VU1-145"
+      ]
+    },
+    {
+      "at": "2026-11-16T09:52:25.948Z",
+      "action": "approve",
+      "codes": [
+        "VU1-150"
+      ]
+    },
+    {
+      "at": "2026-11-16T09:52:22.171Z",
+      "action": "approve",
+      "codes": [
+        "VU1-165"
+      ]
+    },
+    {
+      "at": "2026-11-16T09:52:18.500Z",
+      "action": "approve",
+      "codes": [
+        "VU1-171"
+      ]
+    },
+    {
+      "at": "2026-11-16T08:56:13.890Z",
+      "action": "sync",
+      "pending": 90,
+      "assigned": 636
+    },
     {
       "at": "2026-11-13T01:44:15.448Z",
       "action": "sync",
@@ -8751,1678 +9159,6 @@
         "AS83-10",
         "AS83-18",
         "AS83-37"
-      ]
-    },
-    {
-      "at": "2026-11-10T09:44:44.900Z",
-      "action": "approve",
-      "codes": [
-        "AS83-37"
-      ]
-    },
-    {
-      "at": "2026-11-10T09:44:37.709Z",
-      "action": "approve",
-      "codes": [
-        "AS83-18"
-      ]
-    },
-    {
-      "at": "2026-11-10T09:44:32.829Z",
-      "action": "approve",
-      "codes": [
-        "AS83-10"
-      ]
-    },
-    {
-      "at": "2026-11-10T09:43:46.220Z",
-      "action": "approve",
-      "codes": [
-        "AS82-34"
-      ]
-    },
-    {
-      "at": "2026-11-10T09:43:39.909Z",
-      "action": "approve",
-      "codes": [
-        "AS82-30"
-      ]
-    },
-    {
-      "at": "2026-11-10T09:43:34.420Z",
-      "action": "approve",
-      "codes": [
-        "AS82-21"
-      ]
-    },
-    {
-      "at": "2026-11-10T09:43:28.788Z",
-      "action": "approve",
-      "codes": [
-        "AS82-18"
-      ]
-    },
-    {
-      "at": "2026-11-10T09:43:23.228Z",
-      "action": "approve",
-      "codes": [
-        "AS82-17"
-      ]
-    },
-    {
-      "at": "2026-11-10T09:43:18.684Z",
-      "action": "approve",
-      "codes": [
-        "AS82-14"
-      ]
-    },
-    {
-      "at": "2026-11-10T09:43:11.300Z",
-      "action": "approve",
-      "codes": [
-        "AS82-07"
-      ]
-    },
-    {
-      "at": "2026-11-10T09:43:02.740Z",
-      "action": "approve",
-      "codes": [
-        "AS81-41"
-      ]
-    },
-    {
-      "at": "2026-11-10T09:39:41.829Z",
-      "action": "approve",
-      "codes": [
-        "AS81-35"
-      ]
-    },
-    {
-      "at": "2026-11-10T09:39:34.686Z",
-      "action": "approve",
-      "codes": [
-        "AS81-13"
-      ]
-    },
-    {
-      "at": "2026-11-10T09:39:13.783Z",
-      "action": "stage",
-      "codes": [
-        "AS83-37"
-      ]
-    },
-    {
-      "at": "2026-11-10T09:39:05.332Z",
-      "action": "approve",
-      "codes": [
-        "AS83-37"
-      ]
-    },
-    {
-      "at": "2026-11-10T09:38:56.007Z",
-      "action": "stage",
-      "codes": [
-        "AS83-18"
-      ]
-    },
-    {
-      "at": "2026-11-10T09:38:45.509Z",
-      "action": "approve",
-      "codes": [
-        "AS83-18"
-      ]
-    },
-    {
-      "at": "2026-11-10T09:38:37.454Z",
-      "action": "stage",
-      "codes": [
-        "AS83-10"
-      ]
-    },
-    {
-      "at": "2026-11-10T09:38:27.989Z",
-      "action": "approve",
-      "codes": [
-        "AS83-10"
-      ]
-    },
-    {
-      "at": "2026-11-10T09:38:14.054Z",
-      "action": "save",
-      "codes": [
-        "AS77-52",
-        "AS77-54",
-        "AS77-58",
-        "AS79-24",
-        "AS79-26",
-        "AS79-31",
-        "AS79-32",
-        "AS79-37",
-        "AS79-51",
-        "AS80-01",
-        "AS80-03",
-        "AS80-05",
-        "AS80-07",
-        "AS80-20",
-        "AS80-35",
-        "AS80-37",
-        "AS80-38",
-        "AS80-40",
-        "AS80-41",
-        "AS81-01"
-      ]
-    },
-    {
-      "at": "2026-11-10T09:37:37.369Z",
-      "action": "stage",
-      "codes": [
-        "AS77-52",
-        "AS77-54",
-        "AS77-58",
-        "AS79-24",
-        "AS79-26",
-        "AS79-31",
-        "AS79-32",
-        "AS79-37",
-        "AS79-51",
-        "AS80-01",
-        "AS80-03",
-        "AS80-05",
-        "AS80-07",
-        "AS80-20",
-        "AS80-35",
-        "AS80-37",
-        "AS80-38",
-        "AS80-40",
-        "AS80-41",
-        "AS81-01"
-      ]
-    },
-    {
-      "at": "2026-11-10T09:36:35.716Z",
-      "action": "approve",
-      "codes": [
-        "AS81-01"
-      ]
-    },
-    {
-      "at": "2026-11-10T09:36:28.525Z",
-      "action": "approve",
-      "codes": [
-        "AS80-41"
-      ]
-    },
-    {
-      "at": "2026-11-10T09:36:24.277Z",
-      "action": "approve",
-      "codes": [
-        "AS80-40"
-      ]
-    },
-    {
-      "at": "2026-11-10T09:36:19.508Z",
-      "action": "approve",
-      "codes": [
-        "AS80-38"
-      ]
-    },
-    {
-      "at": "2026-11-10T09:36:12.886Z",
-      "action": "approve",
-      "codes": [
-        "AS80-37"
-      ]
-    },
-    {
-      "at": "2026-11-10T09:35:46.551Z",
-      "action": "save",
-      "codes": [
-        "AS80-36"
-      ]
-    },
-    {
-      "at": "2026-11-10T09:35:27.147Z",
-      "action": "stage",
-      "codes": [
-        "AS80-36"
-      ]
-    },
-    {
-      "at": "2026-11-10T09:35:10.044Z",
-      "action": "approve",
-      "codes": [
-        "AS80-36"
-      ]
-    },
-    {
-      "at": "2026-11-10T09:35:05.268Z",
-      "action": "approve",
-      "codes": [
-        "AS80-35"
-      ]
-    },
-    {
-      "at": "2026-11-10T09:34:59.701Z",
-      "action": "approve",
-      "codes": [
-        "AS80-20"
-      ]
-    },
-    {
-      "at": "2026-11-10T09:34:51.628Z",
-      "action": "approve",
-      "codes": [
-        "AS80-07"
-      ]
-    },
-    {
-      "at": "2026-11-10T09:27:53.022Z",
-      "action": "approve",
-      "codes": [
-        "AS80-05"
-      ]
-    },
-    {
-      "at": "2026-11-10T09:27:46.927Z",
-      "action": "approve",
-      "codes": [
-        "AS80-03"
-      ]
-    },
-    {
-      "at": "2026-11-10T09:27:41.214Z",
-      "action": "approve",
-      "codes": [
-        "AS80-01"
-      ]
-    },
-    {
-      "at": "2026-11-10T09:27:33.638Z",
-      "action": "approve",
-      "codes": [
-        "AS79-51"
-      ]
-    },
-    {
-      "at": "2026-11-10T09:27:27.254Z",
-      "action": "approve",
-      "codes": [
-        "AS79-37"
-      ]
-    },
-    {
-      "at": "2026-11-10T09:27:20.774Z",
-      "action": "approve",
-      "codes": [
-        "AS79-32"
-      ]
-    },
-    {
-      "at": "2026-11-10T09:27:13.750Z",
-      "action": "approve",
-      "codes": [
-        "AS79-31"
-      ]
-    },
-    {
-      "at": "2026-11-10T09:27:08.070Z",
-      "action": "approve",
-      "codes": [
-        "AS79-26"
-      ]
-    },
-    {
-      "at": "2026-11-10T09:27:02.334Z",
-      "action": "approve",
-      "codes": [
-        "AS79-24"
-      ]
-    },
-    {
-      "at": "2026-11-10T09:26:52.582Z",
-      "action": "approve",
-      "codes": [
-        "AS77-58"
-      ]
-    },
-    {
-      "at": "2026-11-10T09:26:45.334Z",
-      "action": "approve",
-      "codes": [
-        "AS77-54"
-      ]
-    },
-    {
-      "at": "2026-11-10T09:22:13.246Z",
-      "action": "approve",
-      "codes": [
-        "AS77-52"
-      ]
-    },
-    {
-      "at": "2026-11-10T09:21:55.850Z",
-      "action": "sync",
-      "pending": 134,
-      "assigned": 880
-    },
-    {
-      "at": "2026-11-10T09:13:49.358Z",
-      "action": "sync",
-      "pending": 134,
-      "assigned": 880
-    },
-    {
-      "at": "2026-11-10T09:13:30.751Z",
-      "action": "stage",
-      "codes": [
-        "AS73-47",
-        "AS74-13",
-        "AS74-17",
-        "AS74-19",
-        "AS74-24",
-        "AS74-25",
-        "AS74-26",
-        "AS74-29",
-        "AS75-25",
-        "AS75-27",
-        "AS75-29",
-        "AS77-34",
-        "AS77-50"
-      ]
-    },
-    {
-      "at": "2026-11-10T09:12:48.992Z",
-      "action": "approve",
-      "codes": [
-        "AS77-50"
-      ]
-    },
-    {
-      "at": "2026-11-10T09:12:42.848Z",
-      "action": "approve",
-      "codes": [
-        "AS77-34"
-      ]
-    },
-    {
-      "at": "2026-11-10T09:12:35.544Z",
-      "action": "approve",
-      "codes": [
-        "AS75-29"
-      ]
-    },
-    {
-      "at": "2026-11-10T09:12:29.215Z",
-      "action": "approve",
-      "codes": [
-        "AS75-27"
-      ]
-    },
-    {
-      "at": "2026-11-10T09:12:22.471Z",
-      "action": "approve",
-      "codes": [
-        "AS75-25"
-      ]
-    },
-    {
-      "at": "2026-11-10T09:12:16.216Z",
-      "action": "approve",
-      "codes": [
-        "AS74-29"
-      ]
-    },
-    {
-      "at": "2026-11-10T09:12:11.191Z",
-      "action": "approve",
-      "codes": [
-        "AS74-26"
-      ]
-    },
-    {
-      "at": "2026-11-10T09:12:05.664Z",
-      "action": "approve",
-      "codes": [
-        "AS74-25"
-      ]
-    },
-    {
-      "at": "2026-11-10T09:11:57.808Z",
-      "action": "approve",
-      "codes": [
-        "AS74-24"
-      ]
-    },
-    {
-      "at": "2026-11-10T09:11:52.440Z",
-      "action": "approve",
-      "codes": [
-        "AS74-19"
-      ]
-    },
-    {
-      "at": "2026-11-10T09:11:45.879Z",
-      "action": "approve",
-      "codes": [
-        "AS74-17"
-      ]
-    },
-    {
-      "at": "2026-11-10T09:11:39.846Z",
-      "action": "approve",
-      "codes": [
-        "AS74-13"
-      ]
-    },
-    {
-      "at": "2026-11-10T09:11:31.764Z",
-      "action": "approve",
-      "codes": [
-        "AS73-47"
-      ]
-    },
-    {
-      "at": "2026-11-10T08:48:30.035Z",
-      "action": "save",
-      "codes": [
-        "AS73-26",
-        "AS73-35",
-        "AS73-39",
-        "AS73-41",
-        "AS73-43",
-        "AS73-45",
-        "AS73-53",
-        "AS73-55",
-        "AS74-09",
-        "AS74-11",
-        "AS74-27"
-      ]
-    },
-    {
-      "at": "2026-11-10T08:48:07.047Z",
-      "action": "stage",
-      "codes": [
-        "AS73-26",
-        "AS73-35",
-        "AS73-39",
-        "AS73-41",
-        "AS73-43",
-        "AS73-45",
-        "AS73-53",
-        "AS73-55",
-        "AS74-09",
-        "AS74-11",
-        "AS74-27"
-      ]
-    },
-    {
-      "at": "2026-11-10T08:47:25.018Z",
-      "action": "approve",
-      "codes": [
-        "AS74-27"
-      ]
-    },
-    {
-      "at": "2026-11-10T08:46:53.386Z",
-      "action": "approve",
-      "codes": [
-        "AS74-11"
-      ]
-    },
-    {
-      "at": "2026-11-10T08:46:45.377Z",
-      "action": "approve",
-      "codes": [
-        "AS74-09"
-      ]
-    },
-    {
-      "at": "2026-11-10T08:46:39.609Z",
-      "action": "approve",
-      "codes": [
-        "AS73-55"
-      ]
-    },
-    {
-      "at": "2026-11-10T08:46:33.906Z",
-      "action": "approve",
-      "codes": [
-        "AS73-53"
-      ]
-    },
-    {
-      "at": "2026-11-10T08:39:28.811Z",
-      "action": "approve",
-      "codes": [
-        "AS73-45"
-      ]
-    },
-    {
-      "at": "2026-11-10T08:39:22.884Z",
-      "action": "approve",
-      "codes": [
-        "AS73-43"
-      ]
-    },
-    {
-      "at": "2026-11-10T08:39:16.763Z",
-      "action": "approve",
-      "codes": [
-        "AS73-41"
-      ]
-    },
-    {
-      "at": "2026-11-10T08:39:11.083Z",
-      "action": "approve",
-      "codes": [
-        "AS73-39"
-      ]
-    },
-    {
-      "at": "2026-11-10T08:39:04.042Z",
-      "action": "approve",
-      "codes": [
-        "AS73-35"
-      ]
-    },
-    {
-      "at": "2026-11-10T08:38:55.820Z",
-      "action": "approve",
-      "codes": [
-        "AS73-26"
-      ]
-    },
-    {
-      "at": "2026-11-10T08:37:12.941Z",
-      "action": "save",
-      "codes": [
-        "AS70-37",
-        "AS70-50",
-        "AS71-31",
-        "AS71-33",
-        "AS71-35",
-        "AS72-28",
-        "AS72-45",
-        "AS73-01",
-        "AS73-03",
-        "AS73-05",
-        "AS73-07",
-        "AS73-09",
-        "AS73-15",
-        "AS73-16",
-        "AS73-17",
-        "AS73-19",
-        "AS73-21",
-        "AS73-25",
-        "AS73-27",
-        "AS73-33"
-      ]
-    },
-    {
-      "at": "2026-11-10T08:36:35.860Z",
-      "action": "stage",
-      "codes": [
-        "AS70-37",
-        "AS70-50",
-        "AS71-31",
-        "AS71-33",
-        "AS71-35",
-        "AS72-28",
-        "AS72-45",
-        "AS73-01",
-        "AS73-03",
-        "AS73-05",
-        "AS73-07",
-        "AS73-09",
-        "AS73-15",
-        "AS73-16",
-        "AS73-17",
-        "AS73-19",
-        "AS73-21",
-        "AS73-25",
-        "AS73-27",
-        "AS73-33"
-      ]
-    },
-    {
-      "at": "2026-11-10T08:35:18.682Z",
-      "action": "approve",
-      "codes": [
-        "AS73-33"
-      ]
-    },
-    {
-      "at": "2026-11-10T08:35:12.052Z",
-      "action": "approve",
-      "codes": [
-        "AS73-27"
-      ]
-    },
-    {
-      "at": "2026-11-10T08:35:06.092Z",
-      "action": "approve",
-      "codes": [
-        "AS73-25"
-      ]
-    },
-    {
-      "at": "2026-11-10T08:35:00.051Z",
-      "action": "approve",
-      "codes": [
-        "AS73-21"
-      ]
-    },
-    {
-      "at": "2026-11-10T08:34:54.666Z",
-      "action": "approve",
-      "codes": [
-        "AS73-19"
-      ]
-    },
-    {
-      "at": "2026-11-10T08:34:47.954Z",
-      "action": "approve",
-      "codes": [
-        "AS73-17"
-      ]
-    },
-    {
-      "at": "2026-11-10T08:34:39.565Z",
-      "action": "approve",
-      "codes": [
-        "AS73-16"
-      ]
-    },
-    {
-      "at": "2026-11-10T08:34:31.042Z",
-      "action": "approve",
-      "codes": [
-        "AS73-15"
-      ]
-    },
-    {
-      "at": "2026-11-10T08:34:25.667Z",
-      "action": "approve",
-      "codes": [
-        "AS73-09"
-      ]
-    },
-    {
-      "at": "2026-11-10T08:34:18.628Z",
-      "action": "approve",
-      "codes": [
-        "AS73-07"
-      ]
-    },
-    {
-      "at": "2026-11-10T08:34:13.667Z",
-      "action": "approve",
-      "codes": [
-        "AS73-05"
-      ]
-    },
-    {
-      "at": "2026-11-10T08:34:07.203Z",
-      "action": "approve",
-      "codes": [
-        "AS73-03"
-      ]
-    },
-    {
-      "at": "2026-11-10T08:34:01.435Z",
-      "action": "approve",
-      "codes": [
-        "AS73-01"
-      ]
-    },
-    {
-      "at": "2026-11-10T08:31:41.476Z",
-      "action": "approve",
-      "codes": [
-        "AS72-45"
-      ]
-    },
-    {
-      "at": "2026-11-10T08:31:34.812Z",
-      "action": "approve",
-      "codes": [
-        "AS72-28"
-      ]
-    },
-    {
-      "at": "2026-11-10T08:31:27.652Z",
-      "action": "approve",
-      "codes": [
-        "AS71-35"
-      ]
-    },
-    {
-      "at": "2026-11-10T08:31:21.565Z",
-      "action": "approve",
-      "codes": [
-        "AS71-33"
-      ]
-    },
-    {
-      "at": "2026-11-10T08:31:12.525Z",
-      "action": "approve",
-      "codes": [
-        "AS71-31"
-      ]
-    },
-    {
-      "at": "2026-11-10T08:31:02.900Z",
-      "action": "approve",
-      "codes": [
-        "AS70-50"
-      ]
-    },
-    {
-      "at": "2026-11-10T08:30:54.412Z",
-      "action": "approve",
-      "codes": [
-        "AS70-37"
-      ]
-    },
-    {
-      "at": "2026-11-10T08:27:13.402Z",
-      "action": "save",
-      "codes": [
-        "AS52-32",
-        "AS56-13",
-        "AS60-07",
-        "AS60-11",
-        "AS62-05"
-      ]
-    },
-    {
-      "at": "2026-11-10T08:26:58.119Z",
-      "action": "stage",
-      "codes": [
-        "AS62-05"
-      ]
-    },
-    {
-      "at": "2026-11-10T08:26:48.556Z",
-      "action": "approve",
-      "codes": [
-        "AS62-05"
-      ]
-    },
-    {
-      "at": "2026-11-10T08:26:37.679Z",
-      "action": "stage",
-      "codes": [
-        "AS60-11"
-      ]
-    },
-    {
-      "at": "2026-11-10T08:26:28.756Z",
-      "action": "approve",
-      "codes": [
-        "AS60-11"
-      ]
-    },
-    {
-      "at": "2026-11-10T08:26:18.086Z",
-      "action": "stage",
-      "codes": [
-        "AS60-07"
-      ]
-    },
-    {
-      "at": "2026-11-10T08:26:10.837Z",
-      "action": "approve",
-      "codes": [
-        "AS60-07"
-      ]
-    },
-    {
-      "at": "2026-11-10T08:23:16.775Z",
-      "action": "stage",
-      "codes": [
-        "AS56-13"
-      ]
-    },
-    {
-      "at": "2026-11-10T08:23:10.285Z",
-      "action": "approve",
-      "codes": [
-        "AS56-13"
-      ]
-    },
-    {
-      "at": "2026-11-10T08:22:51.554Z",
-      "action": "stage",
-      "codes": [
-        "AS52-32"
-      ]
-    },
-    {
-      "at": "2026-11-10T08:22:40.561Z",
-      "action": "sync",
-      "pending": 183,
-      "assigned": 831
-    },
-    {
-      "at": "2026-11-10T08:19:34.985Z",
-      "action": "stage",
-      "codes": [
-        "AS52-32"
-      ]
-    },
-    {
-      "at": "2026-11-10T08:19:29.448Z",
-      "action": "approve",
-      "codes": [
-        "AS52-32"
-      ]
-    },
-    {
-      "at": "2026-11-10T08:12:26.135Z",
-      "action": "sync",
-      "pending": 183,
-      "assigned": 831
-    },
-    {
-      "at": "2026-11-10T07:40:26.114Z",
-      "action": "discard",
-      "codes": [
-        "AS52-32"
-      ]
-    },
-    {
-      "at": "2026-11-10T07:31:30.782Z",
-      "action": "stage",
-      "codes": [
-        "AS52-32"
-      ]
-    },
-    {
-      "at": "2026-11-10T07:31:16.628Z",
-      "action": "approve",
-      "codes": [
-        "AS52-32"
-      ]
-    },
-    {
-      "at": "2026-11-10T07:25:33.973Z",
-      "action": "sync",
-      "pending": 183,
-      "assigned": 831
-    },
-    {
-      "at": "2026-11-10T06:54:12.376Z",
-      "action": "stage",
-      "codes": [
-        "AS74-27"
-      ]
-    },
-    {
-      "at": "2026-11-10T06:53:59.358Z",
-      "action": "approve",
-      "codes": [
-        "AS74-27"
-      ]
-    },
-    {
-      "at": "2026-11-10T06:52:55.518Z",
-      "action": "sync",
-      "pending": 183,
-      "assigned": 831
-    },
-    {
-      "at": "2026-11-10T05:14:09.110Z",
-      "action": "stage",
-      "codes": [
-        "AS72-45"
-      ]
-    },
-    {
-      "at": "2026-11-10T05:12:39.379Z",
-      "action": "sync",
-      "pending": 183,
-      "assigned": 831
-    },
-    {
-      "at": "2026-11-10T05:12:19.040Z",
-      "action": "approve",
-      "codes": [
-        "AS72-45"
-      ]
-    },
-    {
-      "at": "2026-11-10T05:11:44.943Z",
-      "action": "stage",
-      "codes": [
-        "AS72-28"
-      ]
-    },
-    {
-      "at": "2026-11-10T05:11:33.680Z",
-      "action": "approve",
-      "codes": [
-        "AS72-28"
-      ]
-    },
-    {
-      "at": "2026-11-10T04:56:28.371Z",
-      "action": "sync",
-      "pending": 183,
-      "assigned": 831
-    },
-    {
-      "at": "2026-11-10T04:56:07.597Z",
-      "action": "stage",
-      "codes": [
-        "AS60-11"
-      ]
-    },
-    {
-      "at": "2026-11-10T04:55:53.570Z",
-      "action": "approve",
-      "codes": [
-        "AS60-11"
-      ]
-    },
-    {
-      "at": "2026-11-10T04:55:42.562Z",
-      "action": "approve",
-      "codes": [
-        "AS60-11"
-      ]
-    },
-    {
-      "at": "2026-11-10T04:55:32.850Z",
-      "action": "approve",
-      "codes": [
-        "AS60-11"
-      ]
-    },
-    {
-      "at": "2026-11-10T04:53:48.225Z",
-      "action": "sync",
-      "pending": 183,
-      "assigned": 831
-    },
-    {
-      "at": "2026-11-10T04:53:24.629Z",
-      "action": "stage",
-      "codes": [
-        "AS52-32"
-      ]
-    },
-    {
-      "at": "2026-11-10T04:53:14.115Z",
-      "action": "approve",
-      "codes": [
-        "AS52-32"
-      ]
-    },
-    {
-      "at": "2026-11-10T04:52:51.678Z",
-      "action": "sync",
-      "pending": 183,
-      "assigned": 831
-    },
-    {
-      "at": "2026-11-10T04:51:17.978Z",
-      "action": "stage",
-      "codes": [
-        "AS56-13"
-      ]
-    },
-    {
-      "at": "2026-11-10T04:51:03.475Z",
-      "action": "approve",
-      "codes": [
-        "AS56-13"
-      ]
-    },
-    {
-      "at": "2026-11-10T04:46:05.894Z",
-      "action": "sync",
-      "pending": 183,
-      "assigned": 831
-    },
-    {
-      "at": "2026-11-10T04:42:17.309Z",
-      "action": "sync",
-      "pending": 183,
-      "assigned": 831
-    },
-    {
-      "at": "2026-11-10T04:37:44.280Z",
-      "action": "discard",
-      "codes": [
-        "AS73-25"
-      ]
-    },
-    {
-      "at": "2026-11-10T04:34:51.809Z",
-      "action": "stage",
-      "codes": [
-        "AS73-25"
-      ]
-    },
-    {
-      "at": "2026-11-10T04:34:24.727Z",
-      "action": "sync",
-      "pending": 183,
-      "assigned": 831
-    },
-    {
-      "at": "2026-11-10T03:52:39.025Z",
-      "action": "discard",
-      "codes": [
-        "AS73-25"
-      ]
-    },
-    {
-      "at": "2026-11-10T03:48:15.242Z",
-      "action": "stage",
-      "codes": [
-        "AS73-25"
-      ]
-    },
-    {
-      "at": "2026-11-10T03:46:57.438Z",
-      "action": "sync",
-      "pending": 193,
-      "assigned": 831
-    },
-    {
-      "at": "2026-11-10T03:33:14.680Z",
-      "action": "stage",
-      "codes": [
-        "AS56-13"
-      ]
-    },
-    {
-      "at": "2026-11-10T03:33:03.906Z",
-      "action": "sync",
-      "pending": 193,
-      "assigned": 831
-    },
-    {
-      "at": "2026-11-10T03:25:55.082Z",
-      "action": "stage",
-      "codes": [
-        "AS56-13"
-      ]
-    },
-    {
-      "at": "2026-11-10T03:25:45.378Z",
-      "action": "sync",
-      "pending": 193,
-      "assigned": 831
-    },
-    {
-      "at": "2026-11-10T03:24:19.971Z",
-      "action": "stage",
-      "codes": [
-        "AS52-32"
-      ]
-    },
-    {
-      "at": "2026-11-10T03:24:11.112Z",
-      "action": "sync",
-      "pending": 193,
-      "assigned": 831
-    },
-    {
-      "at": "2026-11-10T02:56:21.777Z",
-      "action": "stage",
-      "codes": [
-        "AS56-13"
-      ]
-    },
-    {
-      "at": "2026-11-10T02:56:05.857Z",
-      "action": "sync",
-      "pending": 186,
-      "assigned": 831
-    },
-    {
-      "at": "2026-11-10T02:55:42.152Z",
-      "action": "stage",
-      "codes": [
-        "AS52-32"
-      ]
-    },
-    {
-      "at": "2026-11-10T02:55:18.172Z",
-      "action": "sync",
-      "pending": 186,
-      "assigned": 831
-    },
-    {
-      "at": "2026-11-09T10:33:19.543Z",
-      "action": "stage",
-      "codes": [
-        "AS52-32",
-        "AS56-13",
-        "AS60-07",
-        "AS62-05",
-        "AS70-37",
-        "AS70-50",
-        "AS71-31",
-        "AS71-33",
-        "AS71-35",
-        "AS72-28",
-        "AS73-01",
-        "AS73-03",
-        "AS73-05",
-        "AS73-07",
-        "AS73-09",
-        "AS73-15",
-        "AS73-16",
-        "AS73-17",
-        "AS73-19",
-        "AS73-21"
-      ]
-    },
-    {
-      "at": "2026-11-09T10:32:20.672Z",
-      "action": "sync",
-      "pending": 185,
-      "assigned": 831
-    },
-    {
-      "at": "2026-11-09T09:01:53.327Z",
-      "action": "sync",
-      "pending": 159,
-      "assigned": 831
-    },
-    {
-      "at": "2026-11-09T09:01:19.298Z",
-      "action": "stage",
-      "codes": [
-        "AS69-21"
-      ]
-    },
-    {
-      "at": "2026-11-09T08:57:28.049Z",
-      "action": "sync",
-      "pending": 160,
-      "assigned": 830
-    },
-    {
-      "at": "2026-11-09T08:51:21.242Z",
-      "action": "sync",
-      "pending": 161,
-      "assigned": 830
-    },
-    {
-      "at": "2026-11-09T08:49:39.007Z",
-      "action": "sync",
-      "pending": 161,
-      "assigned": 830
-    },
-    {
-      "at": "2026-11-09T08:41:46.698Z",
-      "action": "stage",
-      "codes": [
-        "AS73-25"
-      ]
-    },
-    {
-      "at": "2026-11-09T08:41:24.366Z",
-      "action": "sync",
-      "pending": 161,
-      "assigned": 830
-    },
-    {
-      "at": "2026-11-09T08:18:57.084Z",
-      "action": "stage",
-      "codes": [
-        "AS52-32"
-      ]
-    },
-    {
-      "at": "2026-11-09T08:18:40.993Z",
-      "action": "sync",
-      "pending": 161,
-      "assigned": 830
-    },
-    {
-      "at": "2026-11-09T08:11:15.951Z",
-      "action": "stage",
-      "codes": [
-        "AS73-25"
-      ]
-    },
-    {
-      "at": "2026-11-09T08:11:11.379Z",
-      "action": "approve",
-      "codes": [
-        "AS73-25"
-      ]
-    },
-    {
-      "at": "2026-11-09T08:10:59.309Z",
-      "action": "sync",
-      "pending": 161,
-      "assigned": 830
-    },
-    {
-      "at": "2026-11-09T08:01:57.098Z",
-      "action": "stage",
-      "codes": [
-        "AS73-33"
-      ]
-    },
-    {
-      "at": "2026-11-09T08:01:50.364Z",
-      "action": "approve",
-      "codes": [
-        "AS73-33"
-      ]
-    },
-    {
-      "at": "2026-11-09T08:01:35.918Z",
-      "action": "sync",
-      "pending": 161,
-      "assigned": 830
-    },
-    {
-      "at": "2026-11-09T07:51:29.610Z",
-      "action": "stage",
-      "codes": [
-        "AS73-27"
-      ]
-    },
-    {
-      "at": "2026-11-09T07:51:20.381Z",
-      "action": "approve",
-      "codes": [
-        "AS73-27"
-      ]
-    },
-    {
-      "at": "2026-11-09T07:51:07.456Z",
-      "action": "sync",
-      "pending": 161,
-      "assigned": 830
-    },
-    {
-      "at": "2026-11-09T07:50:10.020Z",
-      "action": "approve",
-      "codes": [
-        "AS73-21"
-      ]
-    },
-    {
-      "at": "2026-11-09T07:49:29.612Z",
-      "action": "approve",
-      "codes": [
-        "AS52-32"
-      ]
-    },
-    {
-      "at": "2026-11-09T07:49:12.597Z",
-      "action": "approve",
-      "codes": [
-        "AS52-32"
-      ]
-    },
-    {
-      "at": "2026-11-09T07:48:25.691Z",
-      "action": "stage",
-      "codes": [
-        "AS52-32",
-        "AS56-13",
-        "AS60-07",
-        "AS62-05",
-        "AS69-21",
-        "AS70-37",
-        "AS70-50",
-        "AS71-31",
-        "AS71-33",
-        "AS71-35",
-        "AS72-28",
-        "AS73-01",
-        "AS73-03",
-        "AS73-05",
-        "AS73-07",
-        "AS73-09",
-        "AS73-15",
-        "AS73-16",
-        "AS73-17",
-        "AS73-19"
-      ]
-    },
-    {
-      "at": "2026-11-09T07:47:40.081Z",
-      "action": "sync",
-      "pending": 161,
-      "assigned": 830
-    },
-    {
-      "at": "2026-11-09T07:35:50.108Z",
-      "action": "stage",
-      "codes": [
-        "AS52-32",
-        "AS56-13",
-        "AS60-07",
-        "AS62-05",
-        "AS69-21",
-        "AS70-37",
-        "AS70-50",
-        "AS71-31",
-        "AS71-33",
-        "AS71-35",
-        "AS72-28",
-        "AS73-01",
-        "AS73-03",
-        "AS73-05",
-        "AS73-07",
-        "AS73-09",
-        "AS73-15",
-        "AS73-16",
-        "AS73-17",
-        "AS73-19"
-      ]
-    },
-    {
-      "at": "2026-11-09T07:35:02.927Z",
-      "action": "sync",
-      "pending": 161,
-      "assigned": 830
-    },
-    {
-      "at": "2026-11-09T07:34:00.151Z",
-      "action": "stage",
-      "codes": [
-        "AS52-32",
-        "AS56-13",
-        "AS60-07",
-        "AS62-05",
-        "AS69-21",
-        "AS70-37",
-        "AS70-50",
-        "AS71-31",
-        "AS71-33",
-        "AS71-35",
-        "AS72-28",
-        "AS73-01",
-        "AS73-03",
-        "AS73-05",
-        "AS73-07",
-        "AS73-09",
-        "AS73-15",
-        "AS73-16",
-        "AS73-17",
-        "AS73-19"
-      ]
-    },
-    {
-      "at": "2026-11-09T07:33:13.267Z",
-      "action": "sync",
-      "pending": 161,
-      "assigned": 830
-    },
-    {
-      "at": "2026-11-09T07:32:10.109Z",
-      "action": "approve",
-      "codes": [
-        "AS73-19"
-      ]
-    },
-    {
-      "at": "2026-11-09T07:32:03.278Z",
-      "action": "approve",
-      "codes": [
-        "AS73-17"
-      ]
-    },
-    {
-      "at": "2026-11-09T07:31:54.661Z",
-      "action": "approve",
-      "codes": [
-        "AS73-16"
-      ]
-    },
-    {
-      "at": "2026-11-09T07:31:48.940Z",
-      "action": "approve",
-      "codes": [
-        "AS73-15"
-      ]
-    },
-    {
-      "at": "2026-11-09T07:31:42.045Z",
-      "action": "approve",
-      "codes": [
-        "AS73-09"
-      ]
-    },
-    {
-      "at": "2026-11-09T07:31:36.533Z",
-      "action": "approve",
-      "codes": [
-        "AS73-07"
-      ]
-    },
-    {
-      "at": "2026-11-09T07:31:29.165Z",
-      "action": "approve",
-      "codes": [
-        "AS73-05"
-      ]
-    },
-    {
-      "at": "2026-11-09T07:30:58.613Z",
-      "action": "approve",
-      "codes": [
-        "AS73-03"
-      ]
-    },
-    {
-      "at": "2026-11-09T07:30:51.997Z",
-      "action": "approve",
-      "codes": [
-        "AS73-01"
-      ]
-    },
-    {
-      "at": "2026-11-09T07:30:40.381Z",
-      "action": "approve",
-      "codes": [
-        "AS72-28"
-      ]
-    },
-    {
-      "at": "2026-11-09T07:30:33.517Z",
-      "action": "approve",
-      "codes": [
-        "AS71-35"
-      ]
-    },
-    {
-      "at": "2026-11-09T07:30:26.780Z",
-      "action": "approve",
-      "codes": [
-        "AS71-33"
-      ]
-    },
-    {
-      "at": "2026-11-09T07:30:20.132Z",
-      "action": "approve",
-      "codes": [
-        "AS71-31"
-      ]
-    },
-    {
-      "at": "2026-11-09T07:30:14.973Z",
-      "action": "approve",
-      "codes": [
-        "AS70-50"
-      ]
-    },
-    {
-      "at": "2026-11-09T07:30:06.821Z",
-      "action": "approve",
-      "codes": [
-        "AS70-37"
-      ]
-    },
-    {
-      "at": "2026-11-09T07:29:58.236Z",
-      "action": "approve",
-      "codes": [
-        "AS69-21"
-      ]
-    },
-    {
-      "at": "2026-11-09T07:29:50.820Z",
-      "action": "approve",
-      "codes": [
-        "AS62-05"
-      ]
-    },
-    {
-      "at": "2026-11-09T07:29:41.221Z",
-      "action": "approve",
-      "codes": [
-        "AS60-07"
-      ]
-    },
-    {
-      "at": "2026-11-09T07:29:30.885Z",
-      "action": "approve",
-      "codes": [
-        "AS56-13"
-      ]
-    },
-    {
-      "at": "2026-11-09T07:29:22.468Z",
-      "action": "approve",
-      "codes": [
-        "AS52-32"
-      ]
-    },
-    {
-      "at": "2026-11-09T07:06:37.672Z",
-      "action": "sync",
-      "pending": 161,
-      "assigned": 830
-    },
-    {
-      "at": "2026-11-09T07:06:06.894Z",
-      "action": "stage",
-      "codes": [
-        "AS79-13"
-      ]
-    },
-    {
-      "at": "2026-11-09T07:05:13.813Z",
-      "action": "save",
-      "codes": [
-        "AS79-05",
-        "AS79-07",
-        "AS79-09",
-        "AS79-11",
-        "AS80-11"
-      ]
-    },
-    {
-      "at": "2026-11-09T07:04:59.506Z",
-      "action": "stage",
-      "codes": [
-        "AS79-05",
-        "AS79-07",
-        "AS79-09",
-        "AS79-11",
-        "AS80-11"
-      ]
-    },
-    {
-      "at": "2026-11-09T07:04:18.281Z",
-      "action": "approve",
-      "codes": [
-        "AS79-13"
-      ]
-    },
-    {
-      "at": "2026-11-09T07:04:11.342Z",
-      "action": "approve",
-      "codes": [
-        "AS79-11"
-      ]
-    },
-    {
-      "at": "2026-11-09T07:03:59.574Z",
-      "action": "approve",
-      "codes": [
-        "AS79-09"
-      ]
-    },
-    {
-      "at": "2026-11-09T07:02:33.575Z",
-      "action": "approve",
-      "codes": [
-        "AS79-07"
-      ]
-    },
-    {
-      "at": "2026-11-09T07:02:25.031Z",
-      "action": "approve",
-      "codes": [
-        "AS79-05"
-      ]
-    },
-    {
-      "at": "2026-11-09T07:02:01.587Z",
-      "action": "save",
-      "codes": [
-        "AS75-23",
-        "AS76-11",
-        "AS76-13",
-        "AS76-14",
-        "AS77-17",
-        "AS77-28",
-        "AS79-20"
-      ]
-    },
-    {
-      "at": "2026-11-09T07:01:39.576Z",
-      "action": "stage",
-      "codes": [
-        "AS75-23",
-        "AS76-11",
-        "AS76-13",
-        "AS76-14",
-        "AS77-17",
-        "AS77-28",
-        "AS79-20"
-      ]
-    },
-    {
-      "at": "2026-11-09T07:01:13.939Z",
-      "action": "sync",
-      "pending": 174,
-      "assigned": 817
-    },
-    {
-      "at": "2026-11-09T07:00:46.463Z",
-      "action": "approve",
-      "codes": [
-        "AS79-20"
-      ]
-    },
-    {
-      "at": "2026-11-09T07:00:33.053Z",
-      "action": "approve",
-      "codes": [
-        "AS80-11"
-      ]
-    },
-    {
-      "at": "2026-11-09T06:59:50.935Z",
-      "action": "approve",
-      "codes": [
-        "AS77-28"
       ]
     }
   ]

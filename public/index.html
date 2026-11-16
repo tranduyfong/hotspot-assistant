@@ -68,6 +68,19 @@
             ><span>⌕</span
             ><input id="filter" placeholder="Tìm mã, dãy căn…" aria-label="Lọc căn cần xử lý"
           /></label>
+          <label class="position-filter">Trạng thái vị trí
+            <select id="position-filter">
+              <option value="all">Tất cả trạng thái</option>
+              <option value="unresolved">Chưa xác định · đã dò, chờ duyệt</option>
+              <option value="missing">Chưa có vị trí · chưa đọc được mã</option>
+              <option value="confirmed">Đã xác nhận vị trí</option>
+            </select>
+          </label>
+          <div class="random-tools" aria-label="Chọn ngẫu nhiên trong danh sách đang lọc">
+            <button id="random-10">Ngẫu nhiên 10</button>
+            <button id="random-20">Ngẫu nhiên 20</button>
+          </div>
+          <p class="selection-help">Chọn ngẫu nhiên từ các căn đang lọc, rồi bấm Dò mã đã chọn.</p>
           <div class="list-tools">
             <button id="select-approved" class="text-button">Chọn tối đa 50 căn đã duyệt</button
             ><button id="clear-selected" class="text-button">Bỏ chọn</button>
@@ -108,6 +121,7 @@
                 <option value="1800">Rộng · 3.600 px</option>
               </select></label
             ><button id="scan" class="primary">Dò mã</button
+            ><button id="rescan" title="Đọc lại ảnh bằng OCR, bỏ qua kết quả đã lưu">Quét lại</button
             ><button id="image-only">Chỉ lấy ảnh</button>
           </div>
           <div class="viewer-toolbar">

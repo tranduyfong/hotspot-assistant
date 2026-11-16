@@ -2,7 +2,7 @@
 
 **Mới: [Polygon 2D → 360](docs/polygon-360.md)** — mở `/mapping` để vẽ/nhập polygon, chấm cặp mốc, xem trước trên VHUB, chỉnh X/Y và yaw/pitch/roll, lưu profile và xuất tọa độ cầu.
 
-Tool Windows hỗ trợ công việc gắn mã căn lên mặt bằng VHUB. Tool hiện hỗ trợ **VINHOMES SÀI GÒN PARK** và **VINHOMES GOLDEN CITY**; scene và thông số ảnh được đọc từ dự án đang chọn.
+Tool Windows hỗ trợ công việc gắn mã căn lên mặt bằng VHUB. Tool hiện hỗ trợ **VINHOMES SÀI GÒN PARK**, **VINHOMES GOLDEN CITY** và **VINHOMES HẢI VÂN BAY**; scene và thông số ảnh được đọc từ dự án đang chọn. Cả ba dự án đều dùng được luồng lấy cụm tag 2D và ốp lên Quỹ căn 360 tại `/mapping`.
 
 Tool đọc danh sách căn còn hàng chưa gắn, tìm mốc cùng dãy, tải vùng ảnh mặt bằng gốc, nhận diện mã bằng OCR cục bộ và lưu vị trí đã được người dùng xác nhận. Có thể gắn từ 1 tới 50 căn một lượt. Tool kiểm tra kết quả thực tế để nhận biết VHUB tạo nháp hay lưu ngay; với nháp, xem lại các tag rồi bấm Lưu lên VHUB.
 
@@ -29,6 +29,10 @@ Có thể đặt `OCR_PYTHON` tới Python đã cài `requirements-ocr.txt`, `OC
 7. Quay lại tab tool, kiểm tra các tag, rồi bấm **Lưu lên VHUB**. Tool kiểm tra lại từng mã, vị trí nháp, gửi lưu bằng nút gốc và đọc lại dữ liệu máy chủ để xác nhận cả mã lẫn tọa độ.
 
 **Dò mã đã chọn** hỗ trợ tối đa 50 căn một lượt, chỉ đọc ảnh. Các căn khác nằm trong cùng vùng đã OCR sẽ được dùng lại từ bộ nhớ đệm. **Đặt nháp** hỗ trợ tối đa 50 căn đã xác nhận một lượt.
+
+**Lọc và chọn nhanh:** chọn trạng thái vị trí bên trái, có thể kết hợp ô tìm mã/dãy căn. **Chưa xác định** là mã đã được OCR đọc ra nhưng chưa duyệt vị trí; **Chưa có vị trí** là chưa có kết quả đọc mã hợp lệ; **Đã xác nhận** là vị trí đã được bạn ghi nhớ. Hai nút **Ngẫu nhiên 10 / Ngẫu nhiên 20** thay nhóm đang chọn bằng các căn không trùng trong danh sách đang lọc; nếu còn ít hơn thì chọn hết. Sau đó bấm **Dò mã đã chọn**. Sau khi dò, bấm từng căn để mở lại ảnh và duyệt, không cần chạy OCR lại.
+
+**Dò nhanh hơn:** giữ bộ nhận diện trong bộ nhớ giữa các lượt (tự giải phóng sau 5 phút không dùng), dùng lại ảnh/kết quả đúng phiên bản mặt bằng kể cả sau khi mở lại tool, và tránh đọc lặp cùng vùng đã quét đủ trong một lượt dò nhóm. Mã, độ tin cậy, các vị trí trùng mã và tọa độ ảnh được giữ nguyên; vẫn cần đối chiếu trước khi ghi nhớ. Đổi mốc/vùng ảnh sẽ kiểm tra lại điều kiện dùng ảnh cũ. Bấm **Quét lại** để bỏ qua kết quả đã lưu và chạy nhận diện mới. Xem [đo tốc độ và kiểm tra hồi quy](docs/ocr-performance.md).
 
 Chỉ dùng một lượt điều khiển tại một thời điểm. Trong khi tool đang đặt nháp/lưu, để tool thao tác trên cửa sổ VHUB. Có thể dừng việc dò ảnh bằng **Dừng dò mã**.
 

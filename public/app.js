@@ -1,7 +1,11 @@
+import { filterLots, randomLots } from './lot-filters.mjs';
+
 const key = document.querySelector('meta[name=tool-key]').content;
 const $ = (id) => document.getElementById(id);
 const MAX_BATCH = 50;
 const checked = new Set();
+const recentScans = new Map();
+let previewRequest = 0;
 let state = { pending: [], approvals: [], draftCodes: [] },
   selected = null,
   scan = null,
@@ -77,6 +81,9 @@ function anchors(code) {
   // The backend remains authoritative. This list is supplied through a read-only suggestion request below.
   return state.anchorOptions?.[code] || [];
 }
+function visibleLots() {
+  return filterLots(state, { query: $('filter').value, status: $('position-filter').value });
+}
 function renderList() {
   const filter = $('filter').value.trim().toUpperCase();
   const signature = JSON.stringify([
@@ -86,12 +93,11 @@ function renderList() {
     [...checked],
     selected,
     filter,
+    $('position-filter').value,
   ]);
   if (signature === lastListKey) return;
   lastListKey = signature;
-  const list = state.pending.filter(
-    (p) => p.code.includes(filter) || (p.subdivision || '').toUpperCase().includes(filter),
-  );
+  const list = visibleLots();
   $('list-count').textContent = list.length;
   $('pending-list').innerHTML = list.length
     ? list
@@ -101,7 +107,9 @@ function renderList() {
         )
         .join('')
     : '<div class="empty"><span>✓</span><p>Không có căn phù hợp.</p></div>';
-  $('selected-count').textContent = checked.size ? `Đã chọn ${checked.size} căn` : 'Chưa chọn căn';
+  const visibleChecked = list.filter(p => checked.has(p.code)).length;
+  $('selected-count').textContent = checked.size
+    ? `Đã chọn ${checked.size} căn${visibleChecked < checked.size ? ` · ${checked.size - visibleChecked} ngoài bộ lọc` : ''}` : 'Chưa chọn căn';
   /* Auto-scroll active item into view */
   const activeRow = $('pending-list').querySelector('.lot-row.active');
   if (activeRow) activeRow.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
@@ -125,20 +133,22 @@ function renderControls() {
   for (const item of $('pending-list').querySelectorAll('button, input')) item.disabled = busy;
   $('select-approved').disabled = busy;
   $('clear-selected').disabled = busy;
+  $('position-filter').disabled = busy;
+  for (const id of ['random-10', 'random-20']) $(id).disabled = busy || !visibleLots().length;
   $('connect').textContent = state.syncedAt ? '↻ Đồng bộ lại' : 'Kết nối & đồng bộ';
   if (state.projects?.length && $('project-select').options.length !== state.projects.length) {
     $('project-select').innerHTML = state.projects.map((p) => `<option value="${escape(p.id)}">${escape(p.name)}</option>`).join('');
   }
   if (state.projectId && state.projectId !== lastProjectId) {
     if (lastProjectId) {
-      checked.clear(); selected = null; scan = null; point = null; image = null;
+      checked.clear(); recentScans.clear(); previewRequest++; selected = null; scan = null; point = null; image = null;
       $('target-title').textContent = 'Chọn một căn để bắt đầu';
       $('map-canvas').hidden = true; $('image-empty').hidden = false;
     }
     $('project-select').value = state.projectId;
     lastProjectId = state.projectId;
   }
-  for (const id of ['scan', 'image-only', 'current-view', 'zoom-vhub'])
+  for (const id of ['scan', 'rescan', 'image-only', 'current-view', 'zoom-vhub'])
     $(id).disabled = busy || !hasTarget;
   $('approve').disabled =
     busy ||
@@ -191,7 +201,9 @@ function renderState() {
       discard: 'Hủy bản nháp',
     };
     $('job-title').textContent = names[job.action] || 'Xử lý công việc';
-    $('job-message').textContent = job.message;
+    $('job-message').textContent = job.action === 'scan-batch' && job.status === 'completed' && job.result
+      ? `Hoàn tất ${job.result.codes.length} căn · dùng lại ${job.result.reusedCount || 0} kết quả · ${((job.result.elapsedMs || 0) / 1000).toFixed(1)} giây. Bấm từng căn để duyệt vị trí.`
+      : job.message;
   }
   const names = {
     sync: 'Đồng bộ',
@@ -212,6 +224,7 @@ function renderState() {
   renderControls();
 }
 function choose(code) {
+  previewRequest++;
   selected = code;
   scan = null;
   point = null;
@@ -233,16 +246,29 @@ function choose(code) {
   renderList();
   renderControls();
 }
+async function openCode(code) {
+  choose(code);
+  const id = recentScans.get(code), request = previewRequest;
+  if (!id) return;
+  try {
+    const value = await api(`/api/scan-result/${id}`);
+    if (request === previewRequest) await showScan(value);
+  } catch (e) { if (request === previewRequest) error(e.message); }
+}
 async function showScan(value) {
   if (selected !== value.code) choose(value.code);
-  scan = value;
-  const response = await fetch(`/api/preview/${scan.id}`, { headers: { 'X-Tool-Key': key } });
+  const request = ++previewRequest;
+  const response = await fetch(`/api/preview/${value.id}`, { headers: { 'X-Tool-Key': key } });
   if (!response.ok) throw new Error('Không tải được vùng ảnh.');
-  if (previewUrl) URL.revokeObjectURL(previewUrl);
-  previewUrl = URL.createObjectURL(await response.blob());
+  const url = URL.createObjectURL(await response.blob());
   const loaded = new Image();
-  loaded.src = previewUrl;
-  await loaded.decode();
+  loaded.src = url;
+  try { await loaded.decode(); } catch (e) { URL.revokeObjectURL(url); throw e; }
+  if (request !== previewRequest) { URL.revokeObjectURL(url); return; }
+  if (previewUrl) URL.revokeObjectURL(previewUrl);
+  previewUrl = url;
+  scan = value;
+  recentScans.set(scan.code, scan.id);
   image = loaded;
   const canvas = $('map-canvas');
   canvas.width = scan.width;
@@ -254,7 +280,7 @@ async function showScan(value) {
   // Always initialize from the fresh scan. A previous approval may belong to
   // a neighbouring lot and must never silently replace this scan's result.
   $('preview-note').textContent =
-    `${scan.anchorCode ? 'Mốc ' + scan.anchorCode : 'Vùng đang xem'} · ảnh mặt bằng gốc`;
+    `${scan.anchorCode ? 'Mốc ' + scan.anchorCode : 'Vùng đang xem'} · ${scan.reused ? 'dùng kết quả đã dò · Quét lại để đọc mới' : 'ảnh mặt bằng gốc'}`;
   $('candidates').innerHTML = matches.length
     ? matches
         .map(
@@ -318,6 +344,7 @@ async function poll() {
     const pending = new Set(state.pending.map((p) => p.code));
     for (const c of checked) if (!pending.has(c)) checked.delete(c);
     if (selected && !pending.has(selected) && state.syncedAt) {
+      previewRequest++;
       selected = null;
       scan = null;
       point = null;
@@ -331,6 +358,12 @@ async function poll() {
     if (job && job.status === 'completed' && job.id !== seenJob) {
       seenJob = job.id;
       if (job.action === 'scan' && job.result?.id) await showScan(job.result);
+      if (job.action === 'scan-batch' && job.result?.scanIds) {
+        const result = job.result;
+        result.codes.forEach((code, i) => recentScans.set(code, result.scanIds[i]));
+        toast(`Đã dò ${result.codes.length} căn · dùng lại ${result.reusedCount || 0} kết quả. Bấm từng căn để duyệt.`, 'success');
+        await openCode(result.codes.includes(selected) ? selected : result.codes[0]);
+      }
       if (job.action === 'sync' && !selected && state.pending.length) choose(state.pending[0].code);
     }
   } catch (e) {
@@ -341,10 +374,11 @@ async function poll() {
 }
 $('connect').onclick = () => action('/api/connect', { projectId: $('project-select').value });
 $('cancel').onclick = () => action('/api/cancel');
-$('filter').oninput = renderList;
+$('filter').oninput = () => { renderList(); renderControls(); };
+$('position-filter').onchange = () => { renderList(); renderControls(); };
 $('pending-list').onclick = (e) => {
   const button = e.target.closest('button[data-code]');
-  if (button && state.job?.status !== 'running') choose(button.dataset.code);
+  if (button && state.job?.status !== 'running') openCode(button.dataset.code);
 };
 $('pending-list').onchange = (e) => {
   const code = e.target.dataset.check;
@@ -368,6 +402,12 @@ $('clear-selected').onclick = () => {
   renderList();
   renderControls();
 };
+for (const size of [10, 20]) $(`random-${size}`).onclick = () => {
+  checked.clear();
+  randomLots(visibleLots(), size).forEach(p => checked.add(p.code));
+  renderList(); renderControls();
+  toast(`Đã chọn ${checked.size} căn ngẫu nhiên trong bộ lọc hiện tại.`);
+};
 function scanBody(extra = {}) {
   return {
     code: selected,
@@ -377,6 +417,7 @@ function scanBody(extra = {}) {
   };
 }
 $('scan').onclick = () => action('/api/scan', scanBody());
+$('rescan').onclick = () => action('/api/scan', scanBody({ force: true }));
 $('image-only').onclick = () => action('/api/scan', scanBody({ ocr: false, force: true }));
 $('current-view').onclick = () =>
   action('/api/scan', scanBody({ currentView: true, ocr: false, force: true }));

@@ -6,8 +6,9 @@ import { fileURLToPath } from 'node:url';
 import { VhubDriver, PROJECTS } from './lib/driver.mjs';
 import { Store } from './lib/store.mjs';
 import { MappingService } from './lib/mapping.mjs';
-import { buildPatch } from './lib/tiles.mjs';
-import { ocrConfig, readLabels, OCR_VERSION } from './lib/ocr.mjs';
+import { buildPatch, patchBounds } from './lib/tiles.mjs';
+import { ocrConfig, readLabels, ocrWasExhaustive, OCR_VERSION } from './lib/ocr.mjs';
+import { ScanCache, scanRadius } from './lib/scan-cache.mjs';
 import { codeOf, nearestAnchors, worldToPixel, pixelToWorld,
   approvalKey, approvePosition } from './lib/domain.mjs';
 
@@ -17,10 +18,12 @@ await mkdir(join(dataRoot, 'scans'), { recursive: true });
 const store = new Store(dataRoot); await store.init();
 const mapping = new MappingService(dataRoot); await mapping.init();
 const scans = new Map();
+const scanCache = new ScanCache(join(dataRoot, 'scans'), OCR_VERSION);
 for (const name of await readdir(join(dataRoot, 'scans'))) {
   if (!/^[a-f0-9-]+\.json$/.test(name)) continue;
   const scan = JSON.parse(await readFile(join(dataRoot, 'scans', name), 'utf8'));
   scans.set(scan.id, scan);
+  scanCache.add(scan);
 }
 const scanSessionId = randomUUID();
 let job = null, abort = null;
@@ -39,8 +42,7 @@ function state() {
     anchorVersion = driver.syncedAt;
   }
   const approvals = Object.values(store.data.approvals).filter(p => p.mapId === driver.map?.id && p.ocrVersion === OCR_VERSION);
-  const recognizedCodes = [...new Set([...scans.values()].filter(s => s.mapId === driver.map?.id && s.ocrVersion === OCR_VERSION)
-    .flatMap(s => s.candidates.map(c => c.code)))];
+  const recognizedCodes = scanCache.codes(driver.map?.id);
   return { ...summary, reviewBusy, projects: Object.values(PROJECTS), approvals, recognizedCodes, anchorOptions, ocrReady: ocrConfig().ready, job,
     history: store.data.history.slice(0, 25) };
 }
@@ -63,16 +65,21 @@ function startJob(action, callback, cancellable = false) {
 async function persistScan(scan) {
   scans.set(scan.id, scan);
   await writeFile(join(dataRoot, 'scans', `${scan.id}.json`), JSON.stringify(scan));
+  scanCache.add(scan);
   return scan;
 }
-async function scanCode(body, signal) {
+async function reuseScan(source, code, signal) {
+  signal?.throwIfAborted();
+  notify(`Dùng ảnh đã dò cho ${code}; giữ nguyên các vị trí để duyệt`);
+  return persistScan({ ...source, id: randomUUID(), code, reused: true,
+    sourceScanId: source.id, sessionId: scanSessionId, reusedAt: new Date().toISOString() });
+}
+async function scanCode(body, signal, regions) {
   if (!driver.map) throw new Error('Bấm Kết nối & đồng bộ trước.');
   const code = codeOf(body.code);
   if (!driver.pending.some(p => p.code === code)) throw new Error('Căn này không còn nằm trong danh sách chờ gắn.');
-  if (!body.force) {
-    const reusable = [...scans.values()].reverse().find(s => s.ocrVersion === OCR_VERSION && s.sessionId === scanSessionId && s.mapId === driver.map.id && s.candidates.some(c => c.code === code));
-    if (reusable) return persistScan({ ...reusable, id: randomUUID(), code, reused: true });
-  }
+  const reusable = scanCache.find(driver.map.id, code, body);
+  if (reusable) return reuseScan(reusable, code, signal);
   const anchors = nearestAnchors(code, driver.hotspots);
   const anchor = body.anchorCode ? anchors.find(a => a.code === body.anchorCode) : anchors[0];
   const approved = store.data.approvals[approvalKey(driver.map.id, code)];
@@ -83,17 +90,22 @@ async function scanCode(body, signal) {
     const world = await driver.page.evaluate(() => { const k = document.getElementById('krpanoSWFObject'); return { ath: k.get('view.hlookat'), atv: k.get('view.vlookat') }; });
     center = worldToMapPixel(world);
   }
+  const regionKey = JSON.stringify([driver.map.id, patchBounds(driver.map, center, body.radius)]);
+  // Only full passes made in this batch, with its unchanged catalog, can
+  // stand in for a not-found target. Early-stopped scans cannot do that.
+  if (regions?.has(regionKey)) return reuseScan(regions.get(regionKey), code, signal);
   const id = randomUUID(), output = join(dataRoot, 'scans', `${id}.png`);
   const bounds = await buildPatch({ context: driver.context, map: driver.map, center, radius: body.radius,
     root: dataRoot, output, notify, signal });
   const scan = { id, imageId: id, code, mapId: driver.map.id, ...bounds, anchorCode: anchor?.code || null,
-    candidates: [], ocrVersion: OCR_VERSION, createdAt: new Date().toISOString(), sessionId: scanSessionId };
+    candidates: [], radius: scanRadius(body.radius), ocrVersion: OCR_VERSION, createdAt: new Date().toISOString(), sessionId: scanSessionId };
   // Keep the readable patch even if OCR is cancelled or its dependencies are absent.
   await persistScan(scan);
   if (body.ocr !== false && ocrConfig().ready) {
     scan.candidates = (await readLabels(output, notify, signal, code, {
       project: driver.projectId, knownCodes: [...new Set([...driver.products, ...driver.hotspots].map(p => p.code))],
     })).map(c => ({ ...c, id: randomUUID() }));
+    if (ocrWasExhaustive(scan.candidates, code)) regions?.set(regionKey, scan);
   } else scan.warning = 'Vùng ảnh đã sẵn sàng. Có thể chọn vị trí trực tiếp; chạy CAI_OCR.bat để bật dò mã tự động.';
   return persistScan(scan);
 }
@@ -136,9 +148,15 @@ async function post(path, body) {
   if (path === '/api/scan-batch') return startJob('scan-batch', async signal => {
     const codes = [...new Set((body.codes || []).map(codeOf))];
     if (!codes.length || codes.length > MAX_BATCH) throw new Error(`Chọn từ 1 tới ${MAX_BATCH} căn mỗi lượt dò.`);
-    const results = [];
-    for (const code of codes) { signal.throwIfAborted(); results.push(await scanCode({ code, radius: body.radius }, signal)); }
-    return { scanIds: results.map(s => s.id), codes };
+    const results = [], regions = new Map(), started = performance.now();
+    for (const code of codes) {
+      signal.throwIfAborted();
+      notify(`Dò ${results.length + 1}/${codes.length}: ${code}`);
+      results.push(await scanCode({ code, radius: body.radius }, signal, regions));
+    }
+    const reusedCount = results.filter(s => s.reused).length;
+    return { scanIds: results.map(s => s.id), codes, reusedCount, scannedCount: results.length - reusedCount,
+      elapsedMs: Math.round(performance.now() - started) };
   }, true);
   if (job?.status === 'running') throw new Error('Tool đang xử lý. Hãy chờ công việc hiện tại hoàn tất.');
   if (path === '/api/approve') {
@@ -211,6 +229,12 @@ const server = http.createServer(async (req, res) => {
     if (path.startsWith('/api/')) {
       if (req.headers['x-tool-key'] !== key) return json(res, 403, { error: 'Hãy tải lại giao diện tool.' });
       if (req.method === 'GET' && path === '/api/state') return json(res, 200, state());
+      if (req.method === 'GET' && path.startsWith('/api/scan-result/')) {
+        const scan = scans.get(path.slice('/api/scan-result/'.length));
+        if (!scan || scan.sessionId !== scanSessionId || scan.mapId !== driver.map?.id)
+          return json(res, 404, { error: 'Không tìm thấy kết quả dò trong phiên hiện tại.' });
+        return json(res, 200, scan);
+      }
       if (req.method === 'GET' && path.startsWith('/api/mapping-image/')) {
         const buffer = await mapping.readImage(path.slice('/api/mapping-image/'.length));
         res.writeHead(200, { 'Content-Type': 'image/png', 'Cache-Control': 'no-store' }); return res.end(buffer);
@@ -229,6 +253,7 @@ const server = http.createServer(async (req, res) => {
       return json(res, 404, { error: 'Không tìm thấy thao tác.' });
     }
     const staticFiles = { '/': ['index.html', 'text/html'], '/app.js': ['app.js', 'text/javascript'], '/style.css': ['style.css', 'text/css'],
+      '/lot-filters.mjs': ['lot-filters.mjs', 'text/javascript'],
       '/mapping': ['mapping.html', 'text/html'], '/mapping.js': ['mapping.js', 'text/javascript'],
       '/mapping-core.mjs': ['mapping-core.mjs', 'text/javascript'], '/mapping.css': ['mapping.css', 'text/css'] };
     if (!staticFiles[path] || req.method !== 'GET') return json(res, 404, { error: 'Không tìm thấy.' });
