@@ -133,6 +133,7 @@ input[type='range'] {
   align-items: center;
   gap: 9px;
 }
+.project a { color: #e1c587; font-size: 11px; white-space: nowrap; }
 .project select {
   max-width: 220px;
   padding: 6px 8px;

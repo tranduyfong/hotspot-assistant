@@ -1,21 +1,76 @@
-import {defaults,fitMapping,mapPolygons,mapPoint,inHull,adjustedSource,diagnostics,validatePolygon,imageProjection,projectToImage} from './mapping-core.mjs';
+import {defaults,fitMapping,mapPolygons,mapPoint,mapUnit,inHull,adjustedSource,diagnostics,validatePolygon,imageProjection,projectToImage} from './mapping-core.mjs';
+import {PROJECTS} from './projects.mjs';
 const $=id=>document.getElementById(id),key=document.querySelector('meta[name="tool-key"]').content;
 const ns='http://www.w3.org/2000/svg',uid=()=>crypto.randomUUID();
 let connection,profile,model,result,snapshot,patchURL,viewBox,overviewURL,pending,drawing=[],selected=null,busy=false,revision=0,previewRevision=-1;
 let undo=[],redo=[],fineTimer,sourceDrag,screenErrors=[],imageURLs=new Map(),panoMarkers=[],cameraProjection=null,liveFrame=null;
+let nativePull=null;
 const message=(text,error=false)=>{$('message').textContent=text;$('message').className=error?'error':busy?'busy':'';};
+function publishMessage({saved=[],skipped=[]}) {
+  message(`Đã xác minh ${saved.length} căn. Bỏ qua ${skipped.length} căn.`);
+  const root=$('message'),groups=new Map();
+  for(const item of skipped)groups.set(item.reason,(groups.get(item.reason)||0)+1);
+  if(groups.size){
+    const reasons=document.createElement('div');reasons.className='publish-reasons';
+    for(const [reason,count]of groups){const item=document.createElement('span');item.textContent=`${count} căn: ${reason}`;reasons.append(item);}
+    root.append(reasons);
+  }
+  if(!saved.length&&!skipped.length)return;
+  const details=document.createElement('details'),summary=document.createElement('summary');
+  details.className='publish-details';details.setAttribute('aria-live','off');
+  summary.textContent=`Xem chi tiết ${saved.length+skipped.length} căn`;
+  details.append(summary);root.append(details);
+  // Large batches only build the table when the operator opens the details.
+  details.addEventListener('toggle',()=>{
+    if(!details.open||details.childElementCount>1)return;
+    const viewport=document.createElement('div'),table=document.createElement('table');
+    viewport.className='publish-rows';viewport.tabIndex=0;viewport.setAttribute('aria-label','Chi tiết kết quả đồng bộ');
+    const head=table.createTHead().insertRow();
+    for(const title of ['Mã căn','Kết quả']){const th=document.createElement('th');th.scope='col';th.textContent=title;head.append(th);}
+    const body=table.createTBody();
+    for(const item of [...saved.map(code=>({code,reason:'Đã xác minh'})),...skipped]){
+      const row=body.insertRow();row.insertCell().textContent=item.code;row.insertCell().textContent=item.reason;
+    }
+    viewport.append(table);details.append(viewport);
+  });
+}
 async function api(action,body={}){const r=await fetch('/api/mapping/'+action,{method:'POST',headers:{'X-Tool-Key':key,'Content-Type':'application/json'},body:JSON.stringify(body)});const value=await r.json();if(!r.ok)throw new Error(value.error);return value;}
-async function task(fn){if(busy)return;busy=true;renderButtons();try{await fn();}catch(e){message(e.message,true);}finally{busy=false;renderButtons();$('message').classList.remove('busy');}}
+async function task(fn){if(busy)return;busy=true;renderButtons();try{await syncNativeMoves();await fn();}catch(e){message(e.message,true);}finally{busy=false;renderButtons();$('message').classList.remove('busy');}}
 async function imageURL(id){if(imageURLs.has(id))return imageURLs.get(id);const r=await fetch('/api/mapping-image/'+id,{headers:{'X-Tool-Key':key}});if(!r.ok)throw new Error('Không tải được ảnh; kết nối lại.');const url=URL.createObjectURL(await r.blob());imageURLs.set(id,url);if(imageURLs.size>12){const keep=new Set([profile?.patch?.imageId,connection?.overview?.imageId,snapshot?.imageId,id]);const old=[...imageURLs.keys()].find(v=>!keep.has(v));if(old){URL.revokeObjectURL(imageURLs.get(old));imageURLs.delete(old);}}return url;}
 function checkpoint(){if(!profile)return;const value=JSON.stringify(profile);if(undo.at(-1)!==value)undo.push(value);if(undo.length>50)undo.shift();redo=[];}
-function changed(refit=false){revision++;previewRevision=-1;result=null;screenErrors=[];if(refit){model=null;if(profile?.workflow==='units'&&profile.placement!=='manual'&&profile.controls.filter(c=>c.enabled!==false&&c.role==='fit').length>=4){try{model=fitMapping(profile.controls,profile.threshold);}catch(e){message(e.message,true);}}}render();if(profile?.workflow==='units'&&model&&$('live').checked)updateLocalPreview();}
+function changed(refit=false,keepNative=false){if(!keepNative&&profile?.nativeEdits)void api('disable-native',{token:profile.nativeEdits.token}).catch(()=>{});revision++;previewRevision=-1;result=null;screenErrors=[];if(refit){model=null;if(profile?.workflow==='units'&&profile.placement!=='manual'&&profile.controls.filter(c=>c.enabled!==false&&c.role==='fit').length>=4){try{model=fitMapping(profile.controls,profile.threshold);}catch(e){message(e.message,true);}}}render();if(profile?.workflow==='units'&&model&&$('live').checked)updateLocalPreview();}
+async function syncNativeMoves(){
+  if(!profile?.nativeEdits)return;
+  if(nativePull)return nativePull;
+  nativePull=(async()=>{
+    const id=profile.id;
+    let response;
+    for(let attempt=0;attempt<40;attempt++){
+      response=await api('native-moves',{profileId:id,...profile.nativeEdits});
+      if(!response.busy)break;
+      await new Promise(resolve=>setTimeout(resolve,100));
+    }
+    if(response.busy)throw Error('Đang lưu vị trí kéo trên VHUB. Chờ một chút rồi thử lại.');
+    if(profile?.id!==id||!response.active||response.revision<=profile.nativeEdits.revision)return;
+    checkpoint();
+    const positions=new Map(response.units.map(u=>[u.code,u.manual360]));
+    for(const unit of profile.units){if(!positions.has(unit.code))continue;const position=positions.get(unit.code);if(position)unit.manual360=position;else delete unit.manual360;}
+    profile.nativeEdits={token:response.token,revision:response.revision};
+    changed(false,true);updateLocalPreview();
+    message(`Đã cập nhật ${response.lastCode} vừa kéo trên VHUB. Vị trí đã lưu trên máy.`);
+  })().finally(()=>{nativePull=null;});
+  return nativePull;
+}
 
 function fresh(){const t=connection.target;return{version:1,id:uid(),name:$('name').value||'Vùng mới',projectId:connection.projectId,mapId:connection.map.id,scene:t.scene,sceneFingerprint:t.fingerprint,controls:[],polygons:[],workflow:'units',selection:[],units:[],fine:defaults(),opacity:.24,threshold:.3,patch:null};}
 function svg(tag,attrs={},text){const e=document.createElementNS(ns,tag);Object.entries(attrs).forEach(([k,v])=>e.setAttribute(k,v));if(text!==undefined)e.textContent=text;return e;}
 function renderButtons(){
   document.querySelectorAll('button').forEach(b=>b.disabled=busy||(!connection&&!['connect'].includes(b.id)));
   document.querySelectorAll('input,select').forEach(e=>e.disabled=busy);
-  $('undo').disabled=busy||!undo.length;$('redo').disabled=busy||!redo.length;$('connect').disabled=busy;
+  $('undo').disabled=busy||!undo.length;$('redo').disabled=busy||!redo.length;$('connect').disabled=busy||!PROJECTS[$('project').value]?.flatScene;
+  $('project-note').hidden=Boolean(PROJECTS[$('project').value]?.flatScene);
+  $('project-360').href=PROJECTS[$('project').value]?.panoramaUrl||'https://vhub.com.vn/';
+  $('reset-unit-positions').disabled=busy||!profile?.units?.some(u=>u.manual360);
   let reason='';
   if(busy)reason='Đang xử lý thao tác hiện tại.';
   else if(!connection)reason='Kết nối dự án trước khi đồng bộ.';
@@ -53,8 +108,9 @@ function renderUnitSource(root,scale){
 }
 function renderUnits(){
   const root=$('polygons');root.replaceChildren();const units=profile.units||[];
-  $('polygon-count').textContent=`${units.filter(u=>u.enabled).length}/${units.length} căn được chọn · dịch/xoay chung cả nhóm`;
-  for(const u of units){const row=document.createElement('label');row.className='polygon-row';const check=document.createElement('input');check.type='checkbox';check.checked=u.enabled;check.onchange=()=>{checkpoint();u.enabled=check.checked;changed();};const label=document.createElement('span');label.textContent=`${u.code} · ${u.source}${u.conflict?' · cần kiểm tra vị trí':''}`;row.append(check,label);root.append(row);}
+  const manual=units.filter(u=>u.manual360).length;
+  $('polygon-count').textContent=`${units.filter(u=>u.enabled).length}/${units.length} căn được chọn · ${manual?manual+' căn đã chỉnh tay':'dịch/xoay chung cả nhóm'}`;
+  for(const u of units){const row=document.createElement('label');row.className='polygon-row';const check=document.createElement('input');check.type='checkbox';check.checked=u.enabled;check.onchange=()=>{checkpoint();u.enabled=check.checked;changed();};const label=document.createElement('span');label.textContent=`${u.code} · ${u.source}${u.manual360?' · đã chỉnh tay':''}${u.conflict?' · cần kiểm tra vị trí':''}`;row.append(check,label);if(u.manual360){const reset=document.createElement('button');reset.textContent='Về nhóm';reset.title='Bỏ vị trí chỉnh tay của '+u.code;reset.onclick=e=>{e.preventDefault();void task(async()=>{checkpoint();delete u.manual360;changed();updateLocalPreview();await api('save-profile',{profile});message('Đã trả '+u.code+' về vị trí theo nhóm.');});};row.append(reset);}root.append(row);}
 }
 $('extract-units').onclick=()=>task(async()=>{
   if(!profile?.selection?.length)throw Error('Khoanh vùng các tag trên 2D rồi khép vùng chọn.');
@@ -121,12 +177,25 @@ function renderUnitDots(){
   const root=$('pano-unit-marks');root.replaceChildren();if(!snapshot||!cameraProjection||!result?.units?.length)return;
   root.setAttribute('viewBox',`0 0 ${snapshot.width} ${snapshot.height}`);
   const size=snapshot.width/Math.max(1,$('pano-wrap').clientWidth);
-  for(const u of result.units){const p=projectToImage(u,cameraProjection);if(!p||p.x<0||p.y<0||p.x>snapshot.width||p.y>snapshot.height)continue;const dot=svg('circle',{cx:p.x,cy:p.y,r:5*size,fill:u.extrapolated?'#b45309':'#047857',stroke:'white','stroke-width':1.3*size,'aria-label':u.code,class:'unit-dot'});dot.append(svg('title',{},u.code));dot.addEventListener('click',e=>{e.stopPropagation();if(pending)$('pano').onclick(e);});root.append(dot);}
+  for(const u of result.units){const p=projectToImage(u,cameraProjection);if(!p||p.x<0||p.y<0||p.x>snapshot.width||p.y>snapshot.height)continue;const dot=svg('circle',{cx:p.x,cy:p.y,r:5*size,fill:u.manual360?'#2563eb':u.extrapolated?'#b45309':'#047857',stroke:'white','stroke-width':1.3*size,'aria-label':u.code,class:'unit-dot'});dot.append(svg('title',{},u.code));dot.addEventListener('pointerdown',e=>startLocalUnitDrag(e,u,dot));dot.addEventListener('click',e=>{e.stopPropagation();if(pending)$('pano').onclick(e);});root.append(dot);}
+}
+function startLocalUnitDrag(event,unit,dot){
+  if(busy||pending||!$('drag-units').checked||event.button!==0)return;
+  event.preventDefault();event.stopPropagation();
+  const capture=snapshot,controller=new AbortController(),opts={capture:true,signal:controller.signal},startRect=$('pano').getBoundingClientRect();let next=null;
+  const dx=(event.clientX-startRect.left)/startRect.width*capture.width-Number(dot.getAttribute('cx')),dy=(event.clientY-startRect.top)/startRect.height*capture.height-Number(dot.getAttribute('cy'));
+  const finish=cancel=>{controller.abort();try{dot.releasePointerCapture(event.pointerId);}catch{}if(cancel||!next){renderUnitDots();return;}void task(async()=>{if(snapshot!==capture)throw Error('Ảnh 360 đã đổi; hãy kéo lại.');checkpoint();const u=profile.units.find(u=>u.code===unit.code);u.manual360=next;changed();updateLocalPreview();await api('save-profile',{profile});message('Đã lưu vị trí chỉnh tay '+u.code+' trên máy.');});};
+  try{dot.setPointerCapture(event.pointerId);}catch{}
+  window.addEventListener('pointermove',e=>{if(e.pointerId!==event.pointerId)return;e.preventDefault();if(!next&&Math.hypot(e.clientX-event.clientX,e.clientY-event.clientY)<3)return;const r=$('pano').getBoundingClientRect(),x=(e.clientX-r.left)/r.width*capture.width-dx,y=(e.clientY-r.top)/r.height*capture.height-dy;if(x<0||y<0||x>=capture.width||y>=capture.height){next=null;return;}next=mapPoint({x,y},cameraProjection);dot.setAttribute('cx',x);dot.setAttribute('cy',y);},opts);
+  window.addEventListener('pointerup',e=>{if(e.pointerId===event.pointerId){const r=$('pano').getBoundingClientRect();finish(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom);}},opts);
+  window.addEventListener('pointercancel',()=>finish(true),opts);
+  window.addEventListener('blur',()=>finish(true),{signal:controller.signal});
+  window.addEventListener('keydown',e=>{if(e.key==='Escape')finish(true);},opts);
 }
 function updateLocalPreview(){
   if(!model||!profile||!cameraProjection||profile.workflow!=='units')return;
   try{
-    result={model,polygons:[],units:(profile.units||[]).filter(u=>u.enabled).map(u=>({...u,...mapPoint(u,model,profile.fine),extrapolated:profile.placement!=='manual'&&!inHull(adjustedSource(u,model,profile.fine),model.hull)})),diagnostics:diagnostics(profile.controls,model,profile.fine)};
+    result={model,polygons:[],units:(profile.units||[]).filter(u=>u.enabled).map(u=>({...u,...mapUnit(u,model,profile.fine),extrapolated:!u.manual360&&profile.placement!=='manual'&&!inHull(adjustedSource(u,model,profile.fine),model.hull)})),diagnostics:diagnostics(profile.controls,model,profile.fine)};
     screenErrors=profile.controls.map(c=>{try{const a=projectToImage(c,cameraProjection),b=projectToImage(mapPoint(c,model,profile.fine),cameraProjection);return a&&b?Math.hypot(a.x-b.x,a.y-b.y):null;}catch{return null;}});
     previewRevision=revision;render();renderUnitDots();
   }catch(e){message(e.message,true);}
@@ -158,18 +227,24 @@ async function preview(){if(busy)return;if(profile?.workflow==='units'){try{mode
 function schedulePreview(){clearTimeout(fineTimer);if(!$('live').checked||!model)return;if(profile.workflow==='units'){if(liveFrame!==null)cancelAnimationFrame(liveFrame);liveFrame=requestAnimationFrame(()=>{liveFrame=null;updateLocalPreview();});}else fineTimer=setTimeout(()=>{if(busy)schedulePreview();else preview();},600);}
 
 $('preview').onclick=preview;
-$('preview-native').onclick=()=>task(async()=>{message('Đang đưa các tag giá lên trình xem VHUB…');const response=await api('preview',{profile});model=response.model;result=response;screenErrors=response.screenErrors;await setCapture(response.capture);previewRevision=revision;render();message(`Đã demo ${response.units.length} tag giá trực tiếp trên VHUB. Hover để xem mã căn. Đây là lớp xem trước tạm; chỉnh realtime vẫn thực hiện ở khung local.`);await api('show-native');});
+$('preview-native').onclick=()=>task(async()=>{message('Đang đưa các tag giá lên trình xem VHUB…');const response=await api('preview',{profile});if(response.nativeEdits)profile.nativeEdits=response.nativeEdits;model=response.model;result=response;screenErrors=response.screenErrors;await setCapture(response.capture);previewRevision=revision;render();message(`Đã demo ${response.units.length} tag trên VHUB. Kéo từng tag để chỉnh riêng; thả chuột để lưu vị trí trên máy.`);await api('show-native');});
 $('clear').onclick=()=>task(async()=>{await api('clear');previewRevision=-1;result=null;await setCapture(await api('capture'));render();message('Đã ẩn lớp xem trước.');});
 const fineFields=[['offsetX','Dịch X (px)',-300,300,1],['offsetY','Dịch Y (px)',-300,300,1],['rotation','Xoay 2D (°)',-15,15,.1],['scale','Tỷ lệ',.7,1.3,.001],['yaw','Yaw (°)',-10,10,.05],['pitch','Pitch (°)',-10,10,.05],['roll','Roll (°)',-10,10,.05]];
 for(const [k,label,min,max,step]of fineFields){const row=document.createElement('div');row.className='fine-row';const l=document.createElement('label');l.htmlFor='fine-'+k;l.textContent=label;const range=document.createElement('input');range.type='range';range.id='range-'+k;range.min=min;range.max=max;range.step=step;range.setAttribute('aria-label',label);const n=document.createElement('input');n.type='number';n.id='fine-'+k;n.step=step;n.value=defaults()[k];range.value=n.value;for(const input of[range,n]){input.addEventListener('pointerdown',()=>{if(profile)checkpoint();});input.addEventListener('focus',()=>{if(profile&&input===n)checkpoint();});input.oninput=()=>{if(!profile)return;const value=Number(input.value);if(!Number.isFinite(value))return;profile.fine[k]=value;range.value=n.value=value;changed();schedulePreview();};}row.append(l,range,n);$('fine').append(row);}
 $('opacity').onpointerdown=()=>checkpoint();$('opacity').oninput=()=>{if(profile){profile.opacity=Number($('opacity').value);changed();schedulePreview();}};
 $('reset-fine').onclick=()=>{checkpoint();profile.fine=defaults();changed();schedulePreview();};
-async function restore(from,to){if(!from.length)return;to.push(JSON.stringify(profile));profile=JSON.parse(from.pop());patchURL=profile.patch?await imageURL(profile.patch.imageId):null;viewBox=profile.sourceView?{...profile.sourceView}:null;model=null;pending=null;drawing=[];try{model=fitMapping(profile.controls,profile.threshold);}catch{}changed();await refreshMarkers();}
+async function restore(from,to){if(!from.length)return;to.push(JSON.stringify(profile));const nativeEdits=profile.nativeEdits;profile=JSON.parse(from.pop());if(nativeEdits)profile.nativeEdits=nativeEdits;patchURL=profile.patch?await imageURL(profile.patch.imageId):null;viewBox=profile.sourceView?{...profile.sourceView}:null;model=null;pending=null;drawing=[];try{model=fitMapping(profile.controls,profile.threshold);}catch{}changed();await refreshMarkers();}
 $('undo').onclick=()=>task(()=>restore(undo,redo));$('redo').onclick=()=>task(()=>restore(redo,undo));
 function download(name,data){const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
 $('export-source').onclick=()=>download('polygon-2d.json',{coordinateSpace:'image-pixels',mapId:profile.mapId,polygons:profile.polygons});
 $('export').onclick=()=>task(async()=>{const data=await api('export',{profile});download('polygon-360.json',data);message('Đã xuất polygon cầu và profile hiệu chuẩn.');});
 $('import').onchange=()=>task(async()=>{const f=$('import').files[0];if(!f)return;if(f.size>250000)throw new Error('JSON vượt 250 KB. Chia thành các vùng nhỏ hơn.');const data=JSON.parse(await f.text());if(data.coordinateSpace!=='image-pixels'||data.mapId!==profile.mapId||!Array.isArray(data.polygons))throw new Error('Cần JSON image-pixels với mapId trùng bản đồ hiện tại.');const codes=new Set(profile.polygons.map(p=>p.code));const additions=data.polygons.map(p=>{validatePolygon(p.points);const code=String(p.code||'').trim().toUpperCase();if(!/^[A-ZĐ][A-ZĐ0-9.]*-\d+[A-ZĐ]?$/.test(code)||codes.has(code))throw new Error('Mã căn không hợp lệ hoặc trùng: '+code);codes.add(code);if(p.points.some(v=>v.x<0||v.y<0||v.x>=connection.map.width||v.y>=connection.map.height))throw new Error('Đỉnh nằm ngoài bản đồ gốc.');return{id:uid(),code,points:p.points.map(v=>({x:v.x,y:v.y}))};});if(profile.polygons.length+additions.length>100)throw new Error('Tối đa 100 polygon mỗi vùng.');checkpoint();profile.polygons.push(...additions);changed();$('import').value='';message(`Đã nhập ${additions.length} polygon.`);});
-$('publish').onclick=()=>task(async()=>{if(profile.workflow==='units')await api('review',{profile});message('Đang đồng bộ và đọc lại vị trí các căn trên VHUB…');const r=await api('publish',{profile});message(`Đã xác minh ${r.saved.length} căn: ${r.saved.join(', ')}.${r.skipped?.length?' Bỏ qua: '+r.skipped.map(u=>u.code+' ('+u.reason+')').join('; '):''}`);});
+$('publish').onclick=()=>task(async()=>{if(profile.workflow==='units')await api('review',{profile});message('Đang đồng bộ và đọc lại vị trí các căn trên VHUB…');publishMessage(await api('publish',{profile}));});
+$('reset-unit-positions').onclick=()=>task(async()=>{checkpoint();for(const unit of profile.units)delete unit.manual360;changed();updateLocalPreview();await api('save-profile',{profile});message('Đã bỏ các vị trí chỉnh tay và trả về vị trí theo nhóm.');});
+setInterval(()=>{if(!busy&&profile?.nativeEdits)void syncNativeMoves().catch(()=>{});},1000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!busy)void syncNativeMoves().catch(e=>message(e.message,true));});
 window.addEventListener('beforeunload',()=>{for(const url of imageURLs.values())URL.revokeObjectURL(url);});
+$('project').replaceChildren(...Object.values(PROJECTS).map(p=>new Option(p.name+(p.flatScene?'':' · chỉ 360'),p.id)));
+$('project').value='vinhomes-golden-city';
+$('project').onchange=renderButtons;
 renderButtons();

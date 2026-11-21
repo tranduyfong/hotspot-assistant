@@ -88,6 +88,15 @@ export function mapPoint(p, model, fine = defaults()) {
   q=rad(f.yaw); [a,c]=[a*Math.cos(q)+c*Math.sin(q), -a*Math.sin(q)+c*Math.cos(q)];
   return sphere(model.frame[0].map((_,i) => a*model.frame[0][i]+b*model.frame[1][i]+c*model.frame[2][i]));
 }
+export function validateManual360(value) {
+  if(value==null)return null;
+  if(!Number.isFinite(value.ath)||!Number.isFinite(value.atv)||Math.abs(value.ath)>180||Math.abs(value.atv)>90)
+    throw new Error('Vị trí chỉnh tay 360 không hợp lệ.');
+  return {ath:value.ath,atv:value.atv};
+}
+export function mapUnit(unit,model,fine=defaults()) {
+  return validateManual360(unit.manual360)||mapPoint(unit,model,fine);
+}
 export function fitMapping(controls, threshold = .3) {
   if (!Number.isFinite(threshold) || threshold <= 0 || threshold > 3) throw new Error('Ngưỡng RANSAC phải lớn hơn 0 và không quá 3 độ.');
   const used = controls.filter(p => p.enabled !== false && p.role !== 'check');

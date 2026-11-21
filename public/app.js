@@ -137,7 +137,7 @@ function renderControls() {
   for (const id of ['random-10', 'random-20']) $(id).disabled = busy || !visibleLots().length;
   $('connect').textContent = state.syncedAt ? '↻ Đồng bộ lại' : 'Kết nối & đồng bộ';
   if (state.projects?.length && $('project-select').options.length !== state.projects.length) {
-    $('project-select').innerHTML = state.projects.map((p) => `<option value="${escape(p.id)}">${escape(p.name)}</option>`).join('');
+    $('project-select').innerHTML = state.projects.map((p) => `<option value="${escape(p.id)}">${escape(p.name)}${p.flatScene === null ? ' · chỉ 360' : ''}</option>`).join('');
   }
   if (state.projectId && state.projectId !== lastProjectId) {
     if (lastProjectId) {
@@ -148,6 +148,10 @@ function renderControls() {
     $('project-select').value = state.projectId;
     lastProjectId = state.projectId;
   }
+  const project = state.projects?.find(p => p.id === $('project-select').value);
+  $('connect').disabled = busy || project?.flatScene === null;
+  $('connect').title = project?.flatScene === null ? 'Dự án chưa có mặt bằng 2D; bấm Mở 360 để xem.' : '';
+  $('project-360').href = project?.panoramaUrl || `https://vhub.com.vn/du-an/${$('project-select').value}/quy-can-360`;
   for (const id of ['scan', 'rescan', 'image-only', 'current-view', 'zoom-vhub'])
     $(id).disabled = busy || !hasTarget;
   $('approve').disabled =
@@ -373,6 +377,7 @@ async function poll() {
   }
 }
 $('connect').onclick = () => action('/api/connect', { projectId: $('project-select').value });
+$('project-select').onchange = renderControls;
 $('cancel').onclick = () => action('/api/cancel');
 $('filter').oninput = () => { renderList(); renderControls(); };
 $('position-filter').onchange = () => { renderList(); renderControls(); };

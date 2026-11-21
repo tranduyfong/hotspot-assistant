@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { chromium } from 'playwright';
+import { PROJECTS, EXCLUDED_PROJECT_IDS } from '../public/projects.mjs';
 
 test('position filters, random 10/20, batch review and forced rescan work together', { timeout: 45000 }, async t => {
   const browser = await chromium.launch({ channel: 'msedge', headless: true });
@@ -12,7 +13,7 @@ test('position filters, random 10/20, batch review and forced rescan work togeth
     pending, approvals: pending.slice(0, 5).map(p => ({ code: p.code, verifiedAt: new Date().toISOString() })),
     recognizedCodes: pending.slice(0, 15).map(p => p.code), draftCodes: [], anchorOptions: {},
     connected: true, syncedAt: new Date().toISOString(), assignedCount: 10, ocrReady: true,
-    projectId: 'golden', projects: [{ id: 'golden', name: 'Golden City' }], history: [],
+    projectId: 'vinhomes-golden-city', projects: Object.values(PROJECTS), history: [],
   };
   const posts = [], results = new Map(), errors = [];
   const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVQIHWP4z8DwHwAFgAI/ScLbtAAAAABJRU5ErkJggg==', 'base64');
@@ -46,6 +47,13 @@ test('position filters, random 10/20, batch review and forced rescan work togeth
   page.on('pageerror', e => errors.push(e.message));
   await page.goto('http://127.0.0.1:4318/');
   await page.waitForFunction(() => document.getElementById('list-count').textContent === '36');
+  assert.equal(await page.locator('#project-select option').count(),11);
+  for(const id of EXCLUDED_PROJECT_IDS) assert.equal(await page.locator(`#project-select option[value="${id}"]`).count(),0);
+  await page.selectOption('#project-select','the-parkland-imperia-ocean-city');
+  assert.equal(await page.locator('#connect').isDisabled(),true);
+  assert.equal(await page.locator('#project-360').getAttribute('href'),PROJECTS['the-parkland-imperia-ocean-city'].panoramaUrl);
+  await page.selectOption('#project-select','vinhomes-golden-city');
+  assert.equal(await page.locator('#connect').isEnabled(),true);
   await page.selectOption('#position-filter', 'confirmed');
   assert.equal(await page.locator('.lot-row').count(), 5);
   await page.selectOption('#position-filter', 'unresolved');

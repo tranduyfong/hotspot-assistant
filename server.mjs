@@ -254,6 +254,7 @@ const server = http.createServer(async (req, res) => {
     }
     const staticFiles = { '/': ['index.html', 'text/html'], '/app.js': ['app.js', 'text/javascript'], '/style.css': ['style.css', 'text/css'],
       '/lot-filters.mjs': ['lot-filters.mjs', 'text/javascript'],
+      '/projects.mjs': ['projects.mjs', 'text/javascript'],
       '/mapping': ['mapping.html', 'text/html'], '/mapping.js': ['mapping.js', 'text/javascript'],
       '/mapping-core.mjs': ['mapping-core.mjs', 'text/javascript'], '/mapping.css': ['mapping.css', 'text/css'] };
     if (!staticFiles[path] || req.method !== 'GET') return json(res, 404, { error: 'Không tìm thấy.' });

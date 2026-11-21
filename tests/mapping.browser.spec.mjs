@@ -81,6 +81,61 @@ test('unit group previews product positions and publishes points without polygon
     s.rows()[0].ath+=1;const result=await s.service.publish(profile);assert.equal(result.skipped[0].code,'TH8A-170');assert.equal(s.getPosts(),1);
   }finally{await s.close();}
 });
+
+test('native tag dragging updates one unit, persists, supports undo/redo, cancels safely and publishes the corrected position',{timeout:30000},async()=>{
+  const s=await setup();try{
+    s.service.driver.products.push({code:'TH8A-172',price:8200000000});
+    await s.page.evaluate(()=>{window.vars['view.vlookat']=40;window.vars['control.usercontrol']='all';});
+    const profile={...s.profile,workflow:'units',polygons:[],units:[{code:'TH8A-170',x:7000,y:7000,enabled:true},{code:'TH8A-172',x:7200,y:7000,enabled:true}]};
+    const preview=await s.service.preview(profile),token=preview.nativeEdits.token;
+    // Render krpano's synthetic text sprites so the test exercises real mouse
+    // events, capture, pointer offsets and the bridge, not a fake drag callback.
+    await s.page.evaluate(()=>{
+      const k=document.getElementById('krpanoSWFObject'),set=k.set;
+      const render=()=>{for(let i=0;i<2;i++){const name='hotspot[vhub_mapping_preview_unit_'+i+']',el=window.vars[name+'.sprite'];if(el){const p=k.spheretoscreen(window.vars[name+'.ath'],window.vars[name+'.atv']);el.style.left=p.x+'px';el.style.top=p.y+'px';}}};
+      k.set=(name,value)=>{set(name,value);if(/\.(ath|atv)$/.test(name))render();};
+      for(let i=0;i<2;i++){const name='hotspot[vhub_mapping_preview_unit_'+i+']',el=document.createElement('div');el.innerHTML=window.vars[name+'.html'];el.style.cssText='position:absolute;transform:translate(-50%,-50%);pointer-events:auto';el.firstChild.style.pointerEvents='none';document.body.append(el);window.vars[name+'.sprite']=el;}
+      render();
+    });
+    const hit=s.page.locator('[data-vhub-preview-code="TH8A-170"]');
+    const box=await hit.boundingBox(),start={x:box.x+box.width/2,y:box.y+box.height/2};
+    await s.page.mouse.move(start.x,start.y);await s.page.mouse.down();await s.page.mouse.move(start.x+85,start.y+35,{steps:6});
+    assert.equal(await s.page.evaluate(()=>window.vars['control.usercontrol']),'off');
+    const live=await s.page.evaluate(()=>({ath:window.vars['hotspot[vhub_mapping_preview_unit_0].ath'],atv:window.vars['hotspot[vhub_mapping_preview_unit_0].atv']}));
+    assert.ok(Math.abs(live.ath-preview.units[0].ath)>1);
+    assert.equal(s.getPosts(),0);await s.page.mouse.up();
+    await s.page.waitForFunction(()=>document.querySelector('#vhub-mapping-drag-toolbar span').textContent.includes('Đã lưu TH8A-170'));
+    assert.equal(await s.page.evaluate(()=>window.vars['control.usercontrol']),'all');
+    let saved=(await s.service.load(profile.id)).profile;
+    assert.deepEqual(saved.units[0].manual360,live);assert.equal(saved.units[0].x,7000);assert.equal(saved.units[1].manual360,undefined);
+    assert.equal(await s.page.evaluate(()=>window.vars['hotspot[vhub_mapping_preview_unit_1].ath']),preview.units[1].ath);
+    await assert.rejects(s.service.publish(profile),/vừa kéo/);assert.equal(s.getPosts(),0);
+    const moves=s.service.nativeMoves({token,profileId:profile.id,revision:0});assert.equal(moves.revision,1);assert.deepEqual(moves.units[0].manual360,live);
+    await s.page.getByRole('button',{name:'Hoàn tác kéo',exact:true}).click();
+    await s.page.waitForFunction(()=>document.querySelector('#vhub-mapping-drag-toolbar span').textContent.includes('0 căn chỉnh tay'));
+    assert.equal((await s.service.load(profile.id)).profile.units[0].manual360,undefined);
+    await s.page.getByRole('button',{name:'Làm lại',exact:true}).click();
+    await s.page.waitForFunction(()=>document.querySelector('#vhub-mapping-drag-toolbar span').textContent.includes('1 căn chỉnh tay'));
+    saved=(await s.service.load(profile.id)).profile;assert.deepEqual(saved.units[0].manual360,live);
+    const other=s.page.locator('[data-vhub-preview-code="TH8A-172"]'),otherBox=await other.boundingBox();
+    await s.page.mouse.move(otherBox.x+otherBox.width/2,otherBox.y+otherBox.height/2);await s.page.mouse.down();await s.page.mouse.move(otherBox.x+80,otherBox.y+50,{steps:3});await s.page.keyboard.press('Escape');await s.page.mouse.up();
+    assert.equal(s.service.nativeSession.revision,3);assert.equal((await s.service.load(profile.id)).profile.units[1].manual360,undefined);
+    assert.equal(await s.page.evaluate(()=>window.vars['control.usercontrol']),'all');
+    // Invalid geometry or stale scene cannot change the file or revision.
+    const source={page:s.page,frame:s.page.mainFrame()};
+    await assert.rejects(s.service.commitNativeMove(source,{token,kind:'move',code:'TH8A-170',position:{ath:0,atv:91}}),/không hợp lệ/);
+    await s.page.evaluate(()=>window.vars['scene[scene_test].content']='changed-pano');
+    await assert.rejects(s.service.commitNativeMove(source,{token,kind:'move',code:'TH8A-170',position:{ath:0,atv:1}}),/Cảnh đã đổi/);
+    await s.page.evaluate(()=>window.vars['scene[scene_test].content']='fixture-pano-v1');
+    assert.equal(s.service.nativeSession.revision,3);
+    const reloaded=new MappingService(s.root);await reloaded.init();assert.deepEqual((await reloaded.load(profile.id)).profile.units[0].manual360,live);
+    await s.service.publish(saved);assert.equal(s.getPosts(),2);
+    const row=s.rows().find(p=>p.productCode==='TH8A-170');assert.equal(row.ath,live.ath);assert.equal(row.atv,live.atv);
+    await s.service.disableNative(token);await assert.rejects(s.service.commitNativeMove(source,{token,kind:'undo'}),/Demo lại/);
+    await s.service.clear();assert.equal(await s.page.locator('#vhub-mapping-drag-toolbar').count(),0);
+    assert.equal(await s.page.evaluate(()=>!!window.__vhubMappingDragEditor),false);
+  }finally{await s.close();}
+});
 test('existing 2D tags can be selected and placed as one group without calibration checkpoints',{timeout:30000},async()=>{
   const s=await setup();try{
     for(const [code,x,y]of[['TH8A-172',7100,7000],['TH8A-174',7100,7100]]){s.service.driver.hotspots.push({code,...pixelToWorld({x,y},s.service.map)});s.service.driver.products.push({code});}
@@ -110,17 +165,23 @@ test('mapping UI loads profile, renders controls, adjusts geometry, previews and
     await writeFile(join(s.service.root,'images',imageId+'.json'),JSON.stringify(patch));s.profile.patch=patch;await s.service.save(await s.service.validate(s.profile));
     const conn={projectId:s.service.projectId,map:s.service.map,target:await s.service.target(),scenes:[{id:'scene_test',title:'Cảnh kiểm thử'}],overview:{imageId},profiles:await s.service.profiles(),codes:['TH8A-170'],tags:s.service.tags()};
     const actions=[],patchRequests=[];
+    const publishResult={saved:Array.from({length:200},(_,i)=>`AS-${i}`),skipped:Array.from({length:1000},(_,i)=>({code:`SX-${i}`,reason:i<600?'Không có trong danh mục sản phẩm':'Đã có vị trí khác trên 360'}))};
     // Handle only our synthetic local URLs. The native fixture remains network-isolated.
     await s.context.route('http://127.0.0.1:4318/**',async route=>{
       const u=new URL(route.request().url());
       try{
-        if(u.pathname.startsWith('/api/mapping/')){const action=u.pathname.split('/').at(-1),body=route.request().postDataJSON();actions.push(action);if(action==='patch')patchRequests.push(body);const v=action==='connect'?conn:(action==='patch'||action==='viewport-patch')?patch:action==='scene'?await s.service.capture():action==='select-units'?{units:[{code:'TH8A-170',x:7300,y:7300,enabled:true,source:'VHUB 2D'}]}:await s.service.handle(action,body);return route.fulfill({json:v});}
+        if(u.pathname.startsWith('/api/mapping/')){const action=u.pathname.split('/').at(-1),body=route.request().postDataJSON();actions.push(action);if(action==='patch')patchRequests.push(body);const v=action==='connect'?conn:action==='publish'?publishResult:(action==='patch'||action==='viewport-patch')?patch:action==='scene'?await s.service.capture():action==='select-units'?{units:[{code:'TH8A-170',x:7300,y:7300,enabled:true,source:'VHUB 2D'}]}:await s.service.handle(action,body);return route.fulfill({json:v});}
         if(u.pathname.startsWith('/api/mapping-image/'))return route.fulfill({contentType:'image/png',body:await s.service.readImage(u.pathname.split('/').at(-1))});
-        const file=u.pathname==='/mapping'?'mapping.html':u.pathname.slice(1);if(!['mapping.html','mapping.js','mapping-core.mjs','mapping.css'].includes(file))return route.abort();
+        const file=u.pathname==='/mapping'?'mapping.html':u.pathname.slice(1);if(!['mapping.html','mapping.js','mapping-core.mjs','projects.mjs','mapping.css'].includes(file))return route.abort();
         return route.fulfill({contentType:file.endsWith('.html')?'text/html; charset=utf-8':file.endsWith('.css')?'text/css':'text/javascript; charset=utf-8',body:(await readFile(new URL('../public/'+file,import.meta.url),'utf8')).replace('__TOOL_KEY__','test')});
       }catch(e){return route.fulfill({status:400,json:{error:e.message}});}
     });
     const ui=await s.context.newPage(),errors=[];ui.on('pageerror',e=>errors.push(e.message));await ui.goto('http://127.0.0.1:4318/mapping');
+    assert.equal(await ui.locator('#project option').count(),11);
+    await ui.selectOption('#project','the-parkland-imperia-ocean-city');
+    assert.equal(await ui.locator('#connect').isDisabled(),true);assert.equal(await ui.locator('#project-note').isVisible(),true);
+    assert.match(await ui.locator('#project-360').getAttribute('href'),/the-parkland-imperia-ocean-city\/quy-can-360$/);
+    await ui.selectOption('#project','vinhomes-golden-city');
     await ui.locator('#connect').click();await ui.locator('#save').waitFor({state:'visible'});await ui.waitForFunction(()=>!document.getElementById('save').disabled);
     await ui.selectOption('#profiles',s.profile.id);await ui.click('#load');await ui.waitForFunction(()=>!document.getElementById('connect').disabled);assert.equal(await ui.locator('#controls tr').count(),11,await ui.locator('#message').textContent()+' '+errors.join('; '));
     await ui.click('#source-fit');assert.equal(await ui.locator('#source').getAttribute('viewBox'),'0 0 17664 9936');
@@ -135,6 +196,20 @@ test('mapping UI loads profile, renders controls, adjusts geometry, previews and
     await ui.click('#source-fit');
     await ui.click('#source-expand');assert.equal(await ui.locator('#source-pane').evaluate(el=>el.classList.contains('source-expanded')),true);await ui.keyboard.press('Escape');assert.equal(await ui.locator('#source-pane').evaluate(el=>el.classList.contains('source-expanded')),false);
     await ui.click('#fit');await ui.click('#preview');await ui.waitForFunction(()=>!document.getElementById('connect').disabled);assert.equal(await ui.locator('#publish').isDisabled(),false,await ui.locator('#message').textContent()+' '+errors.join('; '));
+    await ui.click('#publish');await ui.waitForFunction(()=>!document.getElementById('connect').disabled);
+    assert.match(await ui.locator('#message').textContent(),/Đã xác minh 200 căn\. Bỏ qua 1000 căn\./);
+    assert.match(await ui.locator('.publish-reasons').textContent(),/600 căn: Không có trong danh mục sản phẩm/);
+    assert.match(await ui.locator('.publish-reasons').textContent(),/400 căn: Đã có vị trí khác trên 360/);
+    assert.equal(await ui.locator('.publish-details').getAttribute('open'),null);
+    assert.equal(await ui.locator('.publish-rows tbody tr').count(),0);
+    assert.ok((await ui.locator('#message').boundingBox()).height<160);
+    await ui.locator('.publish-details summary').click();
+    await ui.waitForFunction(()=>document.querySelectorAll('.publish-rows tbody tr').length===1200);
+    assert.equal(await ui.locator('.publish-rows tbody tr').first().textContent(),'AS-0Đã xác minh');
+    assert.equal(await ui.locator('.publish-rows tbody tr').last().textContent(),'SX-999Đã có vị trí khác trên 360');
+    assert.ok((await ui.locator('#message').boundingBox()).height<=400);
+    assert.ok(await ui.locator('.publish-rows').evaluate(el=>el.scrollHeight>el.clientHeight));
+    await ui.locator('.publish-details summary').click();
     assert.equal(await ui.locator('#source polygon').count(),1);assert.match(await ui.locator('#quality').textContent(),/Kiểm tra|kiểm tra/);
     await ui.uncheck('#live');await ui.locator('#fine-offsetX').fill('5');await ui.locator('#fine-offsetX').dispatchEvent('input');assert.equal(await ui.locator('#publish').isDisabled(),true);
     await ui.click('#undo');assert.equal(await ui.locator('#fine-offsetX').inputValue(),'0');
@@ -154,6 +229,7 @@ test('mapping UI loads profile, renders controls, adjusts geometry, previews and
     assert.match(await ui.locator('#polygons').textContent(),/TH8A-170/);
     await ui.locator('#pano').click({position:{x:250,y:180}});await ui.waitForFunction(()=>!document.getElementById('connect').disabled);
     assert.match(await ui.locator('#message').textContent(),/1 tag/);
+    assert.equal(await ui.locator('.publish-details').count(),0);
     assert.equal(await ui.locator('#source .unit-dot title').first().textContent(),'TH8A-170');
     assert.equal(await ui.locator('#pano-unit-marks .unit-dot title').first().textContent(),'TH8A-170');
     assert.equal(await ui.locator('#pano-unit-marks text').count(),0);
@@ -174,6 +250,25 @@ test('mapping UI loads profile, renders controls, adjusts geometry, previews and
     assert.equal(await ui.locator('#publish').isEnabled(),true);assert.match(await ui.locator('#sync-status').textContent(),/sẵn sàng/);
     const demoStart=actions.length;await ui.click('#preview-native');await ui.waitForFunction(()=>!document.getElementById('connect').disabled);
     assert.ok(actions.slice(demoStart).includes('preview'));assert.ok(actions.slice(demoStart).includes('show-native'));assert.equal(await s.page.evaluate(()=>window.__vhubMappingPreviewNames.includes('vhub_mapping_preview_unit_0')),true);
+    const nativeSession=s.service.nativeSession,original=nativeSession.profile.units[0];
+    const adjusted={ath:s.service.output(nativeSession.profile).units[0].ath+.1,atv:s.service.output(nativeSession.profile).units[0].atv+.1};
+    await s.service.commitNativeMove({page:s.page,frame:s.page.mainFrame()},{token:nativeSession.token,kind:'move',code:original.code,position:adjusted});
+    await ui.waitForFunction(()=>document.getElementById('polygon-count').textContent.includes('1 căn đã chỉnh tay'));
+    assert.equal(await ui.locator('#pano-unit-marks circle').getAttribute('fill'),'#2563eb');
+    const pinned=await ui.locator('#pano-unit-marks circle').getAttribute('cx');
+    await ui.fill('#fine-yaw','1');await ui.locator('#fine-yaw').dispatchEvent('input');
+    assert.equal(await ui.locator('#pano-unit-marks circle').getAttribute('cx'),pinned);
+    await ui.getByRole('button',{name:'Về nhóm',exact:true}).click();
+    await ui.waitForFunction(()=>!document.getElementById('connect').disabled);
+    assert.equal((await s.service.load(nativeSession.profile.id)).profile.units[0].manual360,undefined);
+    // A second adjustment can be dragged directly on the local 360 image.
+    await ui.check('#drag-units');
+    const dot=ui.locator('#pano-unit-marks circle');await dot.scrollIntoViewIfNeeded();const bounds=await dot.boundingBox();
+    await ui.mouse.move(bounds.x+bounds.width/2,bounds.y+bounds.height/2);await ui.mouse.down();await ui.mouse.move(bounds.x+28,bounds.y+18,{steps:4});await ui.mouse.up();
+    await ui.waitForFunction(()=>document.getElementById('polygon-count').textContent.includes('1 căn đã chỉnh tay')&&!document.getElementById('connect').disabled);
+    assert.ok((await s.service.load(nativeSession.profile.id)).profile.units[0].manual360);
+    await ui.click('#reset-unit-positions');await ui.waitForFunction(()=>!document.getElementById('connect').disabled);
+    assert.equal((await s.service.load(nativeSession.profile.id)).profile.units[0].manual360,undefined);
     assert.equal(s.getPosts(),0);assert.deepEqual(errors,[]);
   }finally{await s.close();}
 });

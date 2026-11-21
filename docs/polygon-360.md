@@ -2,7 +2,7 @@
 
 Mở http://127.0.0.1:4318/mapping và kết nối dự án. Các tag đã gắn trên bản đồ 2D hiện ngay trên ảnh nguồn.
 
-Hỗ trợ Vinhomes Golden City, Vinhomes Sài Gòn Park và **Vinhomes Hải Vân Bay**, gồm bản đồ 2D và các cảnh Quỹ căn 360. Mỗi dự án/cảnh dùng profile riêng. Với bản đồ Hải Vân Bay có kích thước lớn, dùng **Toàn bản đồ** để chọn khu vực rồi **Tải nét vùng đang xem** khi cần chấm mốc chính xác.
+Hỗ trợ các dự án có mặt bằng 2D trong danh mục của tool; danh mục được dùng chung với màn hình gắn căn. Mỗi dự án/cảnh dùng profile riêng. Với bản đồ Hải Vân Bay có kích thước lớn, dùng **Toàn bản đồ** để chọn khu vực rồi **Tải nét vùng đang xem** khi cần chấm mốc chính xác.
 
 Tag được hiển thị bằng chấm nhỏ trên 2D và lớp xem trước 360. Rê chuột lên chấm để xem mã căn.
 
@@ -17,6 +17,17 @@ Khung trái luôn có nền **toàn bộ bản đồ**, cùng lớp ảnh nét �
 5. **Lưu profile trên máy** để giữ cụm và vị trí đặt; **Đồng bộ nhóm căn lên VHUB** để lưu vị trí các tag sản phẩm.
 
 Để xem tag giá trong trình xem VHUB thật, bấm **Demo trực tiếp trên VHUB**. Tag nhỏ, bo tròn, có mũi nhọn và nhấp nhô nhẹ; chỉ hiện giá (ví dụ **7,7 tỷ**). Hover làm tag sáng/phóng nhẹ và hiện mã căn, đồng thời tạm dừng nhấp nhô để dễ đọc. Giá lấy từ dữ liệu sản phẩm VHUB đã đồng bộ; căn thiếu giá hiện **—**. Nút này tạo lớp runtime tạm và mở tab VHUB đang kết nối; chưa ghi dữ liệu lên máy chủ. **Ẩn lớp xem trước** xóa lớp tạm. Khi quay lại local, các thanh chỉnh vẫn cập nhật realtime tại khung local; bấm demo lần nữa nếu muốn cập nhật lớp trên VHUB.
+
+**Chỉnh riêng từng căn bằng kéo thả:**
+
+1. Bấm **Demo trực tiếp trên VHUB**. Thanh công cụ “Kéo từng tag” xuất hiện trên bản demo 360. Kéo tag giá tới vị trí mong muốn; chỉ căn đó di chuyển. Trong lúc kéo, camera tạm dừng điều khiển để không quay theo chuột.
+2. Thả chuột để tự lưu vị trí chỉnh tay vào profile trên máy. Có **Hoàn tác kéo / Làm lại** ngay trên VHUB. Esc, thả ra ngoài trình xem hoặc đổi cảnh khi đang kéo sẽ hủy thao tác. Tag gốc của VHUB không bị di chuyển trong bước demo.
+3. Quay lại local, vị trí vừa kéo được lấy về tự động; chấm chỉnh tay có màu xanh dương. Cũng có thể bật **Kéo từng căn trên ảnh 360** để kéo chấm tại local. Bấm **Về nhóm** cạnh mã căn để trả riêng căn đó về phép chuyển chung; **Bỏ chỉnh tay** trả toàn bộ về nhóm.
+4. Bấm **Đồng bộ nhóm căn lên VHUB** khi đã đối chiếu xong. Tool lấy tọa độ chỉnh tay để lưu, chặn yêu cầu dùng bản profile cũ chưa nhận thay đổi từ VHUB. Kéo thả chỉ tự lưu profile cục bộ, không tự gọi API ghi hotspot lên VHUB.
+
+Vị trí chỉnh tay được lưu riêng trong `units[].manual360` dưới dạng `ath/atv`. Tọa độ 2D `x/y` giữ nguyên. Các căn đã chỉnh tay giữ nguyên vị trí cầu khi dịch/xoay nhóm, cho tới khi bấm **Về nhóm**. Nếu đổi căn chỉnh hoặc sửa nhóm ở local, lớp kéo trên VHUB tạm khóa; bấm **Demo trực tiếp trên VHUB** lần nữa để xem và kéo đúng bản mới. Vị trí chỉnh tay được giữ khi lưu và mở lại profile.
+
+Kéo trên VHUB dùng phép đổi tọa độ màn hình/cầu của [krpano](https://krpano.com/docu/js/#screentosphere), có tính đến kích thước stage và vị trí cầm tag; không cộng thẳng độ ngang/dọc vào góc cầu.
 
 Nếu muốn đặt cụm bằng tay, chọn **Khoanh cụm tag** rồi bấm một vị trí trên 360. Khi chuyển sang chấm mốc thật, các điểm đặt tự sinh của cách thủ công được loại bỏ. Luồng này chỉ lấy các tag đã có trên 2D.
 

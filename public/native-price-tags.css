@@ -8,3 +8,17 @@
 .vhub-demo-price-hit:hover .vhub-demo-price-float,.vhub-demo-price-hit.is-hovered .vhub-demo-price-float{animation-play-state:paused}
 @keyframes vhub-demo-price-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
 @media(prefers-reduced-motion:reduce){.vhub-demo-price-float{animation:none}.vhub-demo-price{transition:none}}
+.vhub-demo-price-hit[data-vhub-preview-code]{cursor:grab;touch-action:none}
+.vhub-demo-price-hit.is-dragging{cursor:grabbing}
+.vhub-demo-price-hit.is-dragging .vhub-demo-price-float{animation-play-state:paused}
+.vhub-demo-price-hit.is-dragging .vhub-demo-price{box-shadow:0 0 0 2px #60a5fa;filter:brightness(1.15)}
+.vhub-demo-drag-sprite{touch-action:none}
+.vhub-demo-drag-sprite.is-editable{cursor:grab!important}
+.vhub-demo-drag-sprite.is-dragging{cursor:grabbing!important}
+.vhub-demo-drag-sprite.is-dragging .vhub-demo-price-float{animation-play-state:paused}
+.vhub-demo-drag-sprite.is-dragging .vhub-demo-price{box-shadow:0 0 0 2px #60a5fa}
+#vhub-mapping-drag-toolbar{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:2147483000;display:flex;align-items:center;gap:10px;flex-wrap:wrap;max-width:calc(100vw - 24px);padding:10px 14px;border:1px solid #bfdbce;border-radius:10px;background:#f6fffaf5;color:#193238;box-shadow:0 3px 16px #19323838;font:12px/1.5 Arial,sans-serif}
+#vhub-mapping-drag-toolbar label{white-space:nowrap;display:flex;align-items:center;gap:4px}
+#vhub-mapping-drag-toolbar button{font:12px Arial,sans-serif;padding:6px 9px;border:1px solid #abc6b8;border-radius:6px;background:white;color:#193238;cursor:pointer}
+#vhub-mapping-drag-toolbar button:disabled{opacity:.4;cursor:default}
+#vhub-mapping-drag-toolbar span{flex-basis:100%;font-size:11px}

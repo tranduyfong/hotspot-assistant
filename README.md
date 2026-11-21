@@ -2,7 +2,11 @@
 
 **Mới: [Polygon 2D → 360](docs/polygon-360.md)** — mở `/mapping` để vẽ/nhập polygon, chấm cặp mốc, xem trước trên VHUB, chỉnh X/Y và yaw/pitch/roll, lưu profile và xuất tọa độ cầu.
 
-Tool Windows hỗ trợ công việc gắn mã căn lên mặt bằng VHUB. Tool hiện hỗ trợ **VINHOMES SÀI GÒN PARK**, **VINHOMES GOLDEN CITY** và **VINHOMES HẢI VÂN BAY**; scene và thông số ảnh được đọc từ dự án đang chọn. Cả ba dự án đều dùng được luồng lấy cụm tag 2D và ốp lên Quỹ căn 360 tại `/mapping`.
+Tool Windows hỗ trợ công việc gắn mã căn lên mặt bằng VHUB. Danh mục được đối chiếu với trang chủ và XML cảnh VHUB ngày **21/11/2026**: **11 dự án**, sau khi loại 8 dự án theo yêu cầu. Hai màn hình dùng chung danh mục trong `public/projects.mjs`.
+
+Các dự án gồm: Vinhomes Global Gate Hạ Long, Vinhomes Ocean Park 2-3 (slug VHUB là `vinhomes-ocean-park-3`), The Parkland - Imperia Ocean City, Vinhomes Green Paradise, Vinhomes Royal Island, Vinhomes Golden City, Vinhomes Hải Vân Bay, Vinhomes Global Gate, Vinhomes Wonder City, Happy Home Tràng Cát và Vinhomes Sài Gòn Park.
+
+**10 dự án có mặt bằng 2D** dùng được gắn căn và lấy cụm tag 2D → 360 tại `/mapping`. **The Parkland** chưa có cảnh mặt bằng 2D trong tour VHUB: tool ghi rõ “chỉ 360”, cung cấp **Mở 360** và không cho chạy gắn 2D nhầm lên ảnh cầu. Các dự án dùng tên scene riêng được đọc đúng; nếu VHUB trỏ tên cảnh cũ, tool lấy cảnh 2D thực tế hoặc mở cảnh nguồn đã xác minh.
 
 Tool đọc danh sách căn còn hàng chưa gắn, tìm mốc cùng dãy, tải vùng ảnh mặt bằng gốc, nhận diện mã bằng OCR cục bộ và lưu vị trí đã được người dùng xác nhận. Có thể gắn từ 1 tới 50 căn một lượt. Tool kiểm tra kết quả thực tế để nhận biết VHUB tạo nháp hay lưu ngay; với nháp, xem lại các tag rồi bấm Lưu lên VHUB.
 

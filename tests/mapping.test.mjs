@@ -76,6 +76,7 @@ test('read-only map sync works without manager access and preserves outstanding 
   d.ensureManager=async()=>{throw new Error('manager required');};
   d.nativeDraftCount=async()=>{throw new Error('must not open manager');};
   d.connect=async()=>{};
+  d.ensureFlatScene=async()=>{d.scene='scene_mb_quy_can';};
   d.page={reload:async()=>{},waitForResponse:async()=>({request:()=>({allHeaders:async()=>({})}),json:async()=>({data:{sceneName:'scene_mb_quy_can'}})})};
   d.refreshData=async()=>{};
   d.descriptor=async()=>({width:1000,height:1000,baseIndex:1,levels:[{url:'https://vhub.com.vn/tours/fixture/%v/%h.jpg'}]});
