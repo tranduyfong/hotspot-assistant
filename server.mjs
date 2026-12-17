@@ -1,5 +1,6 @@
 import http from 'node:http';
-import { randomUUID, randomBytes } from 'node:crypto';
+import { instance } from './lib/instance.mjs';
+import { createHash, randomUUID, randomBytes } from 'node:crypto';
 import { readFile, mkdir, writeFile, readdir } from 'node:fs/promises';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -12,7 +13,8 @@ import { ScanCache, scanRadius } from './lib/scan-cache.mjs';
 import { codeOf, nearestAnchors, worldToPixel, pixelToWorld,
   approvalKey, approvePosition } from './lib/domain.mjs';
 
-const root = dirname(fileURLToPath(import.meta.url)), dataRoot = join(root, '.data');
+const root = dirname(fileURLToPath(import.meta.url));
+const dataRoot = join(root, '.data', instance === 1 ? '' : `instance-${instance}`);
 const MAX_BATCH = 50;
 await mkdir(join(dataRoot, 'scans'), { recursive: true });
 const store = new Store(dataRoot); await store.init();
@@ -32,7 +34,7 @@ let anchorVersion = null, anchorOptions = {};
 const notify = message => { if (job?.status === 'running') { job.message = message; job.updatedAt = new Date().toISOString(); } };
 const driver = new VhubDriver(dataRoot, notify);
 const key = randomBytes(24).toString('hex');
-const port = Number(process.env.PORT || 4318), origin = `http://127.0.0.1:${port}`;
+const port = Number(process.env.PORT || 4318 + instance - 1), origin = `http://127.0.0.1:${port}`;
 if (!Number.isInteger(port) || port < 1024 || port > 65535) throw new Error('PORT không hợp lệ.');
 
 function state() {
@@ -74,7 +76,7 @@ async function reuseScan(source, code, signal) {
   return persistScan({ ...source, id: randomUUID(), code, reused: true,
     sourceScanId: source.id, sessionId: scanSessionId, reusedAt: new Date().toISOString() });
 }
-async function scanCode(body, signal, regions) {
+async function scanCode(body, signal) {
   if (!driver.map) throw new Error('Bấm Kết nối & đồng bộ trước.');
   const code = codeOf(body.code);
   if (!driver.pending.some(p => p.code === code)) throw new Error('Căn này không còn nằm trong danh sách chờ gắn.');
@@ -90,10 +92,14 @@ async function scanCode(body, signal, regions) {
     const world = await driver.page.evaluate(() => { const k = document.getElementById('krpanoSWFObject'); return { ath: k.get('view.hlookat'), atv: k.get('view.vlookat') }; });
     center = worldToMapPixel(world);
   }
-  const regionKey = JSON.stringify([driver.map.id, patchBounds(driver.map, center, body.radius)]);
-  // Only full passes made in this batch, with its unchanged catalog, can
-  // stand in for a not-found target. Early-stopped scans cannot do that.
-  if (regions?.has(regionKey)) return reuseScan(regions.get(regionKey), code, signal);
+  const knownCodes=[...new Set([...driver.products,...driver.hotspots].map(p=>p.code))].sort();
+  const catalog=createHash('sha256').update(JSON.stringify(knownCodes));
+  if(driver.projectId==='vinhomes-global-gate-ha-long')catalog.update('blue-label-v2');
+  const catalogHash=catalog.digest('hex');
+  if (!body.force && !body.currentView && body.ocr!==false) {
+    const region=scanCache.findRegion(driver.map.id,catalogHash,patchBounds(driver.map,center,body.radius));
+    if(region)return reuseScan(region,code,signal);
+  }
   const id = randomUUID(), output = join(dataRoot, 'scans', `${id}.png`);
   const bounds = await buildPatch({ context: driver.context, map: driver.map, center, radius: body.radius,
     root: dataRoot, output, notify, signal });
@@ -103,9 +109,10 @@ async function scanCode(body, signal, regions) {
   await persistScan(scan);
   if (body.ocr !== false && ocrConfig().ready) {
     scan.candidates = (await readLabels(output, notify, signal, code, {
-      project: driver.projectId, knownCodes: [...new Set([...driver.products, ...driver.hotspots].map(p => p.code))],
+      project: driver.projectId, knownCodes,
     })).map(c => ({ ...c, id: randomUUID() }));
-    if (ocrWasExhaustive(scan.candidates, code)) regions?.set(regionKey, scan);
+    scan.exhaustive=ocrWasExhaustive(scan.candidates,code);
+    scan.catalogHash=catalogHash;
   } else scan.warning = 'Vùng ảnh đã sẵn sàng. Có thể chọn vị trí trực tiếp; chạy CAI_OCR.bat để bật dò mã tự động.';
   return persistScan(scan);
 }
@@ -148,17 +155,26 @@ async function post(path, body) {
   if (path === '/api/scan-batch') return startJob('scan-batch', async signal => {
     const codes = [...new Set((body.codes || []).map(codeOf))];
     if (!codes.length || codes.length > MAX_BATCH) throw new Error(`Chọn từ 1 tới ${MAX_BATCH} căn mỗi lượt dò.`);
-    const results = [], regions = new Map(), started = performance.now();
+    const results = [], started = performance.now();
     for (const code of codes) {
       signal.throwIfAborted();
       notify(`Dò ${results.length + 1}/${codes.length}: ${code}`);
-      results.push(await scanCode({ code, radius: body.radius }, signal, regions));
+      results.push(await scanCode({ code, radius: body.radius }, signal));
     }
     const reusedCount = results.filter(s => s.reused).length;
     return { scanIds: results.map(s => s.id), codes, reusedCount, scannedCount: results.length - reusedCount,
       elapsedMs: Math.round(performance.now() - started) };
   }, true);
   if (job?.status === 'running') throw new Error('Tool đang xử lý. Hãy chờ công việc hiện tại hoàn tất.');
+  if (path === '/api/review-code') {
+    const code=codeOf(body.code);
+    if (!driver.map || body.mapId!==driver.map.id || !driver.pending.some(p=>p.code===code))
+      throw new Error('Căn hoặc mặt bằng đã thay đổi. Đồng bộ lại để duyệt.');
+    const source=scanCache.forReview(driver.map.id,code,body.imageId);
+    if (!source) throw new Error('Ảnh đã dò của mã này không còn trên máy. Bấm Dò mã để lấy lại.');
+    if (source.code===code && source.sessionId===scanSessionId) return source;
+    return reuseScan(source,code);
+  }
   if (path === '/api/approve') {
     reviewBusy = true;
     try {
@@ -186,6 +202,7 @@ async function post(path, body) {
     delete store.data.approvals[key];
     await store.log('unapprove', { codes: [code] }); return { code };
   }
+  if (path === '/api/flat-drag') return startJob('flat-drag', () => driver.moveFlatPin());
   if (path === '/api/zoom') return startJob('zoom', async () => {
     const code = codeOf(body.code);
     const position = store.data.approvals[approvalKey(driver.map?.id, code)];
@@ -201,15 +218,25 @@ async function post(path, body) {
     if (positions.some(p => !p)) throw new Error('Chỉ đặt các căn đã xác nhận vị trí.');
     for (const position of positions) {
       const scan = position.scanId && scans.get(position.scanId);
-      if (!scan || scan.sessionId !== scanSessionId || position.ocrVersion !== OCR_VERSION || !position.coordinateCalibration ||
-          !Number.isFinite(position.ath) || !Number.isFinite(position.atv))
+      if (!scan || scan.mapId !== driver.map.id || scan.code !== position.code ||
+          scan.ocrVersion !== OCR_VERSION || position.ocrVersion !== OCR_VERSION ||
+          position.coordinateCalibration?.mapId !== driver.map.id ||
+          !(position.x >= scan.left && position.x < scan.left + scan.width &&
+            position.y >= scan.top && position.y < scan.top + scan.height))
         throw new Error(`Vị trí ${position.code} cần được dò và xác nhận lại với ảnh đã sửa tọa độ.`);
     }
+    // A draft review must not silently turn into an immediate VHUB save.
+    const draftPage=body.draftOnly===true ? driver.page : null;
+    const hotspotUrl=`https://api.vhub.com.vn/tours/${driver.tour}/hotspots**`;
+    const readOnly=route=>['GET','HEAD','OPTIONS'].includes(route.request().method())?route.continue():route.abort();
+    if(draftPage)await draftPage.route(hotspotUrl,readOnly);
     try {
       const result = await driver.stage(positions);
+      if(draftPage)await driver.verifyOwnedDrafts();
       if (!result.saved?.length) await store.log('stage', { codes });
       return result;
     } finally {
+      if(draftPage)await draftPage.unroute(hotspotUrl,readOnly);
       if (driver.lastSaved?.length) await store.log('save', { codes: driver.lastSaved });
     }
   });
@@ -260,7 +287,10 @@ const server = http.createServer(async (req, res) => {
     if (!staticFiles[path] || req.method !== 'GET') return json(res, 404, { error: 'Không tìm thấy.' });
     const [file, type] = staticFiles[path];
     let content = await readFile(join(root, 'public', file), 'utf8');
-    if (file.endsWith('.html')) content = content.replace('__TOOL_KEY__', key);
+    if (file.endsWith('.html')) {
+      content = content.replace('__TOOL_KEY__', key);
+      if (instance > 1) content = content.replace('<title>', `<title>Phiên ${instance} · `).replace('<h1>', `<h1>Phiên ${instance} · `);
+    }
     res.writeHead(200, { 'Content-Type': `${type}; charset=utf-8`, 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff',
       'Content-Security-Policy': "default-src 'self'; img-src 'self' blob:; style-src 'self'; script-src 'self'; connect-src 'self'; frame-ancestors 'none'" });
     res.end(content);

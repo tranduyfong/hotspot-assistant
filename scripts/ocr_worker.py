@@ -73,6 +73,48 @@ def get_reader(models, download, readers):
     return readers[key]
 
 
+def small_blue_labels(image, reader, known_codes):
+    """Read the blue code line separately from black area text on Hạ Long parcels."""
+    import cv2
+    import numpy as np
+    b, g, r = cv2.split(image.astype('int16'))
+    mask = ((b-g > 38) & (b-r > 40) & (g < 165)).astype('uint8') * 255
+    contours, _ = cv2.findContours(cv2.dilate(mask, np.ones((3, 4), np.uint8)),
+                                   cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+    gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
+    for contour in contours:
+        center, (w, h), angle = cv2.minAreaRect(contour)
+        if w < h:
+            w, h, angle = h, w, angle-90
+        if not (20 < w < 50 and 6 < h < 17 and 2.1 < w/h < 6.5):
+            continue
+        theta = np.deg2rad(angle)
+        u = np.array([np.cos(theta), np.sin(theta)]) * w/2
+        v = np.array([-np.sin(theta), np.cos(theta)]) * h/2
+        box = np.float32([center-u-v, center+u-v, center+u+v, center-u+v])
+        if (box < 0).any() or (box[:,0] >= image.shape[1]).any() or (box[:,1] >= image.shape[0]).any():
+            continue
+        width, height = int(w*4), int(h*4)
+        transform = cv2.getAffineTransform(box[[0,1,3]], np.float32([[0,0],[width-1,0],[0,height-1]]))
+        crop = cv2.warpAffine(gray, transform, (width,height), flags=cv2.INTER_CUBIC)
+        crop = cv2.normalize(crop, None, 0, 255, cv2.NORM_MINMAX)
+        for upright in (crop, cv2.rotate(crop, cv2.ROTATE_180)):
+            items = reader.recognize(upright, allowlist='ABCDEFGHIJKLMNOPQRSTUVWXYZĐ0123456789-.', detail=1)
+            if len(items) != 1:
+                continue
+            _, code, confidence = items[0]
+            if code in known_codes and .45 <= confidence < .65:
+                enlarged = cv2.resize(upright, None, fx=1.35, fy=1.35, interpolation=cv2.INTER_CUBIC)
+                second = reader.recognize(enlarged, allowlist='ABCDEFGHIJKLMNOPQRSTUVWXYZĐ0123456789-.', detail=1)
+                if len(second)==1 and second[0][1]==code:
+                    confidence=max(confidence,second[0][2])
+            if code in known_codes and confidence >= .65:
+                yield dict(code=code, raw=code, confidence=round(float(confidence),4),
+                           x=center[0], y=center[1], polygon=None, angle=angle, textBox=box.tolist(),
+                           positionSource='text', preprocessing='blue-label', ocrVersion=3)
+                break
+
+
 def run(body=None, readers=None):
     import cv2
     import numpy as np
@@ -161,6 +203,12 @@ def run(body=None, readers=None):
                                       and p['polygon'] for p in results):
             emit('progress', message='Đã đọc được mã đích trong ô đất; chuẩn bị ảnh để duyệt')
             break
+    if body.get('project') == 'vinhomes-global-gate-ha-long' and known_codes:
+        emit('progress', message='Đọc mã in xanh trên từng ô đất')
+        for item in small_blue_labels(image, reader, known_codes):
+            if not any(other['code'] == item['code'] and
+                       (other['x']-item['x'])**2 + (other['y']-item['y'])**2 < 12**2 for other in results):
+                results.append(item)
     emit('result', candidates=results)
 
 

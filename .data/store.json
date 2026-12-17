@@ -6780,10 +6780,10 @@
     },
     "dd759cb38a4cf42f23305847b9ab4fe7968ee1b55a67e66eef915478f1b42e4f:TL-125": {
       "code": "TL-125",
-      "x": 49088,
-      "y": 7913,
+      "x": 49086,
+      "y": 7918.333333333333,
       "mapId": "dd759cb38a4cf42f23305847b9ab4fe7968ee1b55a67e66eef915478f1b42e4f",
-      "verifiedAt": "2026-11-20T02:29:47.736Z",
+      "verifiedAt": "2026-11-23T02:23:06.236Z",
       "source": "user-reviewed",
       "ocrVersion": 3,
       "coordinateCalibration": {
@@ -6791,9 +6791,9 @@
         "mapId": "dd759cb38a4cf42f23305847b9ab4fe7968ee1b55a67e66eef915478f1b42e4f",
         "ocrVersion": 3
       },
-      "ath": 0.25492604895351795,
-      "atv": -0.1561443790903483,
-      "scanId": "689fe644-d8ef-420e-9426-3975979a371c"
+      "ath": 0.2548952909075253,
+      "atv": -0.15606235780428268,
+      "scanId": "a4866d4c-4b6e-473e-94be-5beef79f7da6"
     },
     "dd759cb38a4cf42f23305847b9ab4fe7968ee1b55a67e66eef915478f1b42e4f:TL-115": {
       "code": "TL-115",
@@ -6814,10 +6814,10 @@
     },
     "dd759cb38a4cf42f23305847b9ab4fe7968ee1b55a67e66eef915478f1b42e4f:TL-87": {
       "code": "TL-87",
-      "x": 49630,
-      "y": 8052,
+      "x": 49629.333333333336,
+      "y": 8056,
       "mapId": "dd759cb38a4cf42f23305847b9ab4fe7968ee1b55a67e66eef915478f1b42e4f",
-      "verifiedAt": "2026-11-20T02:29:48.848Z",
+      "verifiedAt": "2026-11-23T02:28:12.580Z",
       "source": "user-reviewed",
       "ocrVersion": 3,
       "coordinateCalibration": {
@@ -6825,16 +6825,16 @@
         "mapId": "dd759cb38a4cf42f23305847b9ab4fe7968ee1b55a67e66eef915478f1b42e4f",
         "ocrVersion": 3
       },
-      "ath": 0.26326147394337174,
-      "atv": -0.15400658808342696,
-      "scanId": "3be3f086-7ab0-48ea-a3db-09fbea898831"
+      "ath": 0.2632512212748802,
+      "atv": -0.15394507199400592,
+      "scanId": "6f60ce4c-9c68-4503-99fb-93cac4554f77"
     },
     "dd759cb38a4cf42f23305847b9ab4fe7968ee1b55a67e66eef915478f1b42e4f:TL-915": {
       "code": "TL-915",
-      "x": 16821,
-      "y": 23639,
+      "x": 16823,
+      "y": 23640.333333333332,
       "mapId": "dd759cb38a4cf42f23305847b9ab4fe7968ee1b55a67e66eef915478f1b42e4f",
-      "verifiedAt": "2026-11-20T02:29:49.417Z",
+      "verifiedAt": "2026-11-23T02:52:50.280Z",
       "source": "user-reviewed",
       "ocrVersion": 3,
       "coordinateCalibration": {
@@ -6842,9 +6842,9 @@
         "mapId": "dd759cb38a4cf42f23305847b9ab4fe7968ee1b55a67e66eef915478f1b42e4f",
         "ocrVersion": 3
       },
-      "ath": -0.24131559950505685,
-      "atv": 0.08570816754240237,
-      "scanId": "006a7069-442c-45c8-9fa8-741453c1c586"
+      "ath": -0.24128484139578574,
+      "atv": 0.08572867327833392,
+      "scanId": "b5e4a6ea-8035-49e4-8def-ecd014d59871"
     },
     "dd759cb38a4cf42f23305847b9ab4fe7968ee1b55a67e66eef915478f1b42e4f:VT47-86": {
       "code": "VT47-86",
@@ -6896,9 +6896,4106 @@
       "ath": -0.23948549176198386,
       "atv": 0.08727685314690564,
       "scanId": "b4c6439c-42f6-4736-bccb-a69af165eb22"
+    },
+    "dd759cb38a4cf42f23305847b9ab4fe7968ee1b55a67e66eef915478f1b42e4f:VN66-19": {
+      "code": "VN66-19",
+      "x": 50159,
+      "y": 9005.333333333334,
+      "mapId": "dd759cb38a4cf42f23305847b9ab4fe7968ee1b55a67e66eef915478f1b42e4f",
+      "verifiedAt": "2026-11-23T02:37:29.515Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "dd759cb38a4cf42f23305847b9ab4fe7968ee1b55a67e66eef915478f1b42e4f",
+        "ocrVersion": 3
+      },
+      "ath": 0.27139696102229866,
+      "atv": -0.13934512123360318,
+      "scanId": "8aa5067a-09ea-416c-85ce-7ee937cdb480"
+    },
+    "dd759cb38a4cf42f23305847b9ab4fe7968ee1b55a67e66eef915478f1b42e4f:VN62-06": {
+      "code": "VN62-06",
+      "x": 47119,
+      "y": 9334.666666666666,
+      "mapId": "dd759cb38a4cf42f23305847b9ab4fe7968ee1b55a67e66eef915478f1b42e4f",
+      "verifiedAt": "2026-11-23T02:42:14.898Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "dd759cb38a4cf42f23305847b9ab4fe7968ee1b55a67e66eef915478f1b42e4f",
+        "ocrVersion": 3
+      },
+      "ath": 0.2246446843586201,
+      "atv": -0.1342807560828399,
+      "scanId": "58f1462d-30b5-465c-9450-5e97c189980a"
+    },
+    "dd759cb38a4cf42f23305847b9ab4fe7968ee1b55a67e66eef915478f1b42e4f:TL-955": {
+      "code": "TL-955",
+      "x": 16143,
+      "y": 23438,
+      "mapId": "dd759cb38a4cf42f23305847b9ab4fe7968ee1b55a67e66eef915478f1b42e4f",
+      "verifiedAt": "2026-11-23T02:52:41.336Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "dd759cb38a4cf42f23305847b9ab4fe7968ee1b55a67e66eef915478f1b42e4f",
+        "ocrVersion": 3
+      },
+      "ath": -0.2517425904171631,
+      "atv": 0.08261689212869021,
+      "scanId": "b8f8d8b9-ae5a-4965-9009-9b55375af951"
+    },
+    "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9:AS71-15": {
+      "code": "AS71-15",
+      "x": 24095.665974960226,
+      "y": 25822.496437711834,
+      "mapId": "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9",
+      "verifiedAt": "2026-11-30T07:43:10.231Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9",
+        "ocrVersion": 3
+      },
+      "ath": -0.09862204272633728,
+      "atv": 0.07646927378384358,
+      "scanId": "b7f12d0f-9007-4509-935a-cec0d74d6781"
+    },
+    "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44:BM1-04": {
+      "code": "BM1-04",
+      "x": 53643.333333333336,
+      "y": 26062.666666666668,
+      "mapId": "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44",
+      "verifiedAt": "2026-12-03T01:59:27.424Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44",
+        "ocrVersion": 3
+      },
+      "ath": 0.3249822088388353,
+      "atv": 0.038381051633808394,
+      "scanId": "3e5a4482-5665-45ae-80ba-37c167179691"
+    },
+    "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44:BM1-140": {
+      "code": "BM1-140",
+      "x": 50417.333333333336,
+      "y": 27752.333333333332,
+      "mapId": "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44",
+      "verifiedAt": "2026-12-03T02:06:32.194Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44",
+        "ocrVersion": 3
+      },
+      "ath": 0.27536986348412024,
+      "atv": 0.06436684117566402,
+      "scanId": "fd53c6f6-da95-4e5b-9827-d8594da5acb1"
+    },
+    "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44:BM2-21": {
+      "code": "BM2-21",
+      "x": 53301.72903442383,
+      "y": 26177.01010131836,
+      "mapId": "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44",
+      "verifiedAt": "2026-12-03T02:07:14.258Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44",
+        "ocrVersion": 3
+      },
+      "ath": 0.31972873078031677,
+      "atv": 0.040139568346333594,
+      "scanId": "1c494dcc-c188-40f2-acc4-5f2edda4d3a0"
+    },
+    "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44:BM2-23": {
+      "code": "BM2-23",
+      "x": 53290.5383605957,
+      "y": 26154.082153320312,
+      "mapId": "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44",
+      "verifiedAt": "2026-12-03T02:07:20.745Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44",
+        "ocrVersion": 3
+      },
+      "ath": 0.3195566310999711,
+      "atv": 0.039786958255696545,
+      "scanId": "8e9ec016-4959-4f42-8deb-e2e92f7b7ab4"
+    },
+    "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44:BM4-32": {
+      "code": "BM4-32",
+      "x": 53071.106506347656,
+      "y": 26274.955688476562,
+      "mapId": "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44",
+      "verifiedAt": "2026-12-03T02:07:47.544Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44",
+        "ocrVersion": 3
+      },
+      "ath": 0.3161820206387743,
+      "atv": 0.041645895684876866,
+      "scanId": "e39b2245-0cd7-42bb-9a79-c9ab303516e0"
+    },
+    "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44:BM6-06": {
+      "code": "BM6-06",
+      "x": 52924.333333333336,
+      "y": 26871,
+      "mapId": "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44",
+      "verifiedAt": "2026-12-03T02:13:13.642Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44",
+        "ocrVersion": 3
+      },
+      "ath": 0.3139248162061796,
+      "atv": 0.05081252174640968,
+      "scanId": "52618bcd-80be-4ddd-9ab2-bee0c994ccbd"
+    },
+    "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44:BM6-46": {
+      "code": "BM6-46",
+      "x": 52669.333333333336,
+      "y": 26361,
+      "mapId": "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44",
+      "verifiedAt": "2026-12-03T02:28:20.130Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44",
+        "ocrVersion": 3
+      },
+      "ath": 0.3100032039797396,
+      "atv": 0.042969203774653936,
+      "scanId": "d193f0e6-6064-4585-8b65-65c45bc3da2b"
+    },
+    "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44:BM7-35": {
+      "code": "BM7-35",
+      "x": 52471.666666666664,
+      "y": 26677.666666666668,
+      "mapId": "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44",
+      "verifiedAt": "2026-12-03T03:03:31.988Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44",
+        "ocrVersion": 3
+      },
+      "ath": 0.30696331171762437,
+      "atv": 0.0478392634412941,
+      "scanId": "6eeeb947-d66b-4b6c-93a1-816ace7c5ea4"
+    },
+    "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44:BM8-32": {
+      "code": "BM8-32",
+      "x": 52450.3095703125,
+      "y": 26770.212768554688,
+      "mapId": "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44",
+      "verifiedAt": "2026-12-03T03:03:39.715Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44",
+        "ocrVersion": 3
+      },
+      "ath": 0.30663486335780815,
+      "atv": 0.04926254030651971,
+      "scanId": "1252a1f2-5996-4632-9910-05b0394cda87"
+    },
+    "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44:BM8-18": {
+      "code": "BM8-18",
+      "x": 52541.67070770264,
+      "y": 26958.266357421875,
+      "mapId": "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44",
+      "verifiedAt": "2026-12-03T01:58:54.225Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44",
+        "ocrVersion": 3
+      },
+      "ath": 0.308039895774475,
+      "atv": 0.052154627476403974,
+      "scanId": "e7ddc716-d282-4ebd-8cec-70aa66adc91d"
+    },
+    "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44:BM7-19": {
+      "code": "BM7-19",
+      "x": 52565.89096069336,
+      "y": 26856.311889648438,
+      "mapId": "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44",
+      "verifiedAt": "2026-12-03T01:58:59.008Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44",
+        "ocrVersion": 3
+      },
+      "ath": 0.3084123761955193,
+      "atv": 0.05058665848801296,
+      "scanId": "4bfe4b5c-2bf6-4285-84ba-fba3b5ca5e8b"
+    },
+    "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44:BM6-13": {
+      "code": "BM6-13",
+      "x": 52766.86264038086,
+      "y": 26850.270629882812,
+      "mapId": "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44",
+      "verifiedAt": "2026-12-03T01:59:03.960Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44",
+        "ocrVersion": 3
+      },
+      "ath": 0.3115030950030011,
+      "atv": 0.050493734659141205,
+      "scanId": "3edc0433-c58a-46ff-bd70-ba683bda80f8"
+    },
+    "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44:BM22-57": {
+      "code": "BM22-57",
+      "x": 50655.846923828125,
+      "y": 26847.688232421875,
+      "mapId": "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44",
+      "verifiedAt": "2026-12-03T02:06:35.441Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44",
+        "ocrVersion": 3
+      },
+      "ath": 0.2790379562211007,
+      "atv": 0.05045416707118666,
+      "scanId": "3e0042ff-f881-4f9d-8db1-2c8120cba594"
+    },
+    "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44:BM8-44": {
+      "code": "BM8-44",
+      "x": 52369.12780761719,
+      "y": 26605.300537109375,
+      "mapId": "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44",
+      "verifiedAt": "2026-12-03T02:06:54.720Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44",
+        "ocrVersion": 3
+      },
+      "ath": 0.30538637806347346,
+      "atv": 0.046726344644033066,
+      "scanId": "f2d0d0db-5c3c-457a-9b46-2578078b460d"
+    },
+    "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44:BM8-48": {
+      "code": "BM8-48",
+      "x": 52346.600036621094,
+      "y": 26559.7001953125,
+      "mapId": "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44",
+      "verifiedAt": "2026-12-03T02:06:57.032Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44",
+        "ocrVersion": 3
+      },
+      "ath": 0.30503992592882984,
+      "atv": 0.046025053961052644,
+      "scanId": "96758f8a-7c20-4bb7-9391-33060ebd0d36"
+    },
+    "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44:BM11-21": {
+      "code": "BM11-21",
+      "x": 52032.83450317383,
+      "y": 27189.14501953125,
+      "mapId": "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44",
+      "verifiedAt": "2026-12-03T02:13:18.338Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44",
+        "ocrVersion": 3
+      },
+      "ath": 0.3002145576824956,
+      "atv": 0.0557053719339342,
+      "scanId": "f65701b8-4809-45b5-871f-bbfebcc8fb0d"
+    },
+    "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44:BM11-33": {
+      "code": "BM11-33",
+      "x": 51981.1756439209,
+      "y": 26923.053955078125,
+      "mapId": "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44",
+      "verifiedAt": "2026-12-03T02:13:21.801Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44",
+        "ocrVersion": 3
+      },
+      "ath": 0.29942010092675425,
+      "atv": 0.05161313384510468,
+      "scanId": "6e709eb4-b97e-45eb-b546-d1a905edf8d2"
+    },
+    "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44:BM11-35": {
+      "code": "BM11-35",
+      "x": 51976.42593383789,
+      "y": 26898.108520507812,
+      "mapId": "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44",
+      "verifiedAt": "2026-12-03T02:13:23.864Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44",
+        "ocrVersion": 3
+      },
+      "ath": 0.29934705557467634,
+      "atv": 0.05122949572830545,
+      "scanId": "68046b94-b507-4b03-aa03-95e68e3a7c61"
+    },
+    "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44:BM11-37": {
+      "code": "BM11-37",
+      "x": 51971.294342041016,
+      "y": 26873.06982421875,
+      "mapId": "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44",
+      "verifiedAt": "2026-12-03T02:13:26.089Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44",
+        "ocrVersion": 3
+      },
+      "ath": 0.2992681372979467,
+      "atv": 0.05084442334712876,
+      "scanId": "d1cab39e-f18f-4400-bdbb-c0f356cc4c02"
+    },
+    "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44:BM7-50": {
+      "code": "BM7-50",
+      "x": 52484,
+      "y": 26416,
+      "mapId": "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44",
+      "verifiedAt": "2026-12-03T04:08:36.546Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44",
+        "ocrVersion": 3
+      },
+      "ath": 0.3071529846413682,
+      "atv": 0.04533150892514016,
+      "scanId": "b4cc697b-3696-4184-b681-863516aa420a"
+    },
+    "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44:BM12-28": {
+      "code": "BM12-28",
+      "x": 51970.666666666664,
+      "y": 27150.333333333332,
+      "mapId": "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44",
+      "verifiedAt": "2026-12-03T04:08:44.857Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44",
+        "ocrVersion": 3
+      },
+      "ath": 0.29925848433620494,
+      "atv": 0.05701579701658478,
+      "scanId": "8ee183dc-540d-4bdf-9888-63d16c945366"
+    },
+    "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44:BM18-62": {
+      "code": "BM18-62",
+      "x": 51092.04476928711,
+      "y": 26843.490295410156,
+      "mapId": "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44",
+      "verifiedAt": "2026-12-03T04:09:05.097Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44",
+        "ocrVersion": 3
+      },
+      "ath": 0.2857462227360834,
+      "atv": 0.05213356482813957,
+      "scanId": "d04aa181-3e6f-4056-b4e7-0f46289a9d7d"
+    },
+    "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44:BM81-28": {
+      "code": "BM81-28",
+      "x": 47361.325927734375,
+      "y": 29763.761840820312,
+      "mapId": "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44",
+      "verifiedAt": "2026-12-03T04:09:15.417Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44",
+        "ocrVersion": 3
+      },
+      "ath": 0.22837143589527148,
+      "atv": 0.0985995616336231,
+      "scanId": "e2fcddad-df65-4163-a103-4f2aa35da821"
+    },
+    "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44:BM81-40": {
+      "code": "BM81-40",
+      "x": 47451.46862792969,
+      "y": 29887.773010253906,
+      "mapId": "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44",
+      "verifiedAt": "2026-12-03T04:09:18.353Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44",
+        "ocrVersion": 3
+      },
+      "ath": 0.22975774783690833,
+      "atv": 0.10057274732338317,
+      "scanId": "46edf1cb-67d0-4e1e-a012-e40d25e523fd"
+    },
+    "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44:BM84-23": {
+      "code": "BM84-23",
+      "x": 47263.99011230469,
+      "y": 29733.781311035156,
+      "mapId": "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44",
+      "verifiedAt": "2026-12-03T04:09:21.888Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44",
+        "ocrVersion": 3
+      },
+      "ath": 0.2268745001473095,
+      "atv": 0.09812253859080719,
+      "scanId": "5bdad601-0bd6-4ea2-8623-d0833bdbd866"
+    },
+    "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44:BM79-23": {
+      "code": "BM79-23",
+      "x": 47937.60009765625,
+      "y": 29597.199951171875,
+      "mapId": "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44",
+      "verifiedAt": "2026-12-03T04:09:28.017Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44",
+        "ocrVersion": 3
+      },
+      "ath": 0.2372339986981529,
+      "atv": 0.09594926260861587,
+      "scanId": "c98bab5a-6080-4a66-bbba-768ec3cade6d"
+    },
+    "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44:TĐ3-14": {
+      "code": "TĐ3-14",
+      "x": 26841.264404296875,
+      "y": 16418.149169921875,
+      "mapId": "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44",
+      "verifiedAt": "2026-12-03T04:09:41.953Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44",
+        "ocrVersion": 3
+      },
+      "ath": -0.08721203203230324,
+      "atv": -0.11374942727648119,
+      "scanId": "6cfeb346-a895-4a15-b93f-63d207c74096"
+    },
+    "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44:TĐ4-18": {
+      "code": "TĐ4-18",
+      "x": 26651.619384765625,
+      "y": 16363.268188476562,
+      "mapId": "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44",
+      "verifiedAt": "2026-12-03T04:09:45.057Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44",
+        "ocrVersion": 3
+      },
+      "ath": -0.0901286378934901,
+      "atv": -0.11462265840276742,
+      "scanId": "f0584dae-d70b-4732-899b-7a8614f0388d"
+    },
+    "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44:BM67-24": {
+      "code": "BM67-24",
+      "x": 49949.32373046875,
+      "y": 29378.0615234375,
+      "mapId": "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44",
+      "verifiedAt": "2026-12-03T04:09:54.145Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44",
+        "ocrVersion": 3
+      },
+      "ath": 0.2681723525182603,
+      "atv": 0.0924622370680408,
+      "scanId": "15c9b091-d241-4f0b-bd93-b6a6d4359732"
+    },
+    "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44:BM77-33": {
+      "code": "BM77-33",
+      "x": 48516.800048828125,
+      "y": 29551.099975585938,
+      "mapId": "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44",
+      "verifiedAt": "2026-12-03T04:09:56.928Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44",
+        "ocrVersion": 3
+      },
+      "ath": 0.24614154586627826,
+      "atv": 0.09521568377819341,
+      "scanId": "156d9057-b2a5-491e-85eb-e60b2fcbb0af"
+    },
+    "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44:BM73-40": {
+      "code": "BM73-40",
+      "x": 48866.60021972656,
+      "y": 29486.200073242188,
+      "mapId": "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44",
+      "verifiedAt": "2026-12-03T04:09:59.648Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44",
+        "ocrVersion": 3
+      },
+      "ath": 0.25152113575315566,
+      "atv": 0.0941829959507163,
+      "scanId": "bf4ec5ea-8bb3-4ef5-bddd-2abfab0b3bb8"
+    },
+    "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44:BM65-11": {
+      "code": "BM65-11",
+      "x": 50523.20001220703,
+      "y": 28433.10009765625,
+      "mapId": "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44",
+      "verifiedAt": "2026-12-03T04:10:05.784Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44",
+        "ocrVersion": 3
+      },
+      "ath": 0.2769979839695643,
+      "atv": 0.07742652284548115,
+      "scanId": "ec328d5d-e263-4a17-b62b-5531c2826681"
+    },
+    "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44:BM59-46": {
+      "code": "BM59-46",
+      "x": 51642.43005371094,
+      "y": 29381.132568359375,
+      "mapId": "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44",
+      "verifiedAt": "2026-12-03T04:10:09.576Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44",
+        "ocrVersion": 3
+      },
+      "ath": 0.2942105613983461,
+      "atv": 0.09251089533608477,
+      "scanId": "611e8095-0635-4498-8cd7-b2cadb8e7fef"
+    },
+    "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44:BM15-24": {
+      "code": "BM15-24",
+      "x": 51799.333333333336,
+      "y": 27280,
+      "mapId": "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44",
+      "verifiedAt": "2026-12-03T06:57:14.404Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44",
+        "ocrVersion": 3
+      },
+      "ath": 0.2966235641579035,
+      "atv": 0.059078985990735106,
+      "scanId": "3aeb0149-58f5-410a-99b3-9d3713796c19"
+    },
+    "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44:BM15-26": {
+      "code": "BM15-26",
+      "x": 51800.666666666664,
+      "y": 27250.666666666668,
+      "mapId": "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44",
+      "verifiedAt": "2026-12-03T06:57:26.100Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44",
+        "ocrVersion": 3
+      },
+      "ath": 0.29664406937815724,
+      "atv": 0.05861225214251046,
+      "scanId": "416b1b64-0f46-4894-b68e-b3f466da6b31"
+    },
+    "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44:BM15-41": {
+      "code": "BM15-41",
+      "x": 51606,
+      "y": 27001.333333333332,
+      "mapId": "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44",
+      "verifiedAt": "2026-12-03T07:07:05.888Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44",
+        "ocrVersion": 3
+      },
+      "ath": 0.2936503064194804,
+      "atv": 0.054645029763624446,
+      "scanId": "5b2fd3f7-55af-41e5-a45d-bc3182224022"
+    },
+    "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44:BM18-38": {
+      "code": "BM18-38",
+      "x": 51169.333333333336,
+      "y": 27181.333333333332,
+      "mapId": "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44",
+      "verifiedAt": "2026-12-03T07:14:25.563Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44",
+        "ocrVersion": 3
+      },
+      "ath": 0.2869348391804085,
+      "atv": 0.05750911290518039,
+      "scanId": "02927799-4810-4c8c-8bdb-4e8da0d7b0f5"
+    },
+    "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44:NĐ5-08": {
+      "code": "NĐ5-08",
+      "x": 24131.999877929688,
+      "y": 14294.5,
+      "mapId": "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44",
+      "verifiedAt": "2026-12-03T07:19:28.970Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44",
+        "ocrVersion": 3
+      },
+      "ath": -0.12887854822134037,
+      "atv": -0.14753968120261193,
+      "scanId": "45e1f6b7-8a98-49bd-99f8-f6a34c558de3"
+    },
+    "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44:NĐ5-10": {
+      "code": "NĐ5-10",
+      "x": 24145.9794921875,
+      "y": 14273.032348632812,
+      "mapId": "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44",
+      "verifiedAt": "2026-12-03T07:19:31.491Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44",
+        "ocrVersion": 3
+      },
+      "ath": -0.12866355224257636,
+      "atv": -0.14788126415789354,
+      "scanId": "4dfe812b-5bb7-4618-81dc-638bde1233b0"
+    },
+    "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44:NĐ5-20": {
+      "code": "NĐ5-20",
+      "x": 24232.705810546875,
+      "y": 14140.676513671875,
+      "mapId": "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44",
+      "verifiedAt": "2026-12-03T07:19:33.924Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44",
+        "ocrVersion": 3
+      },
+      "ath": -0.12732976645385852,
+      "atv": -0.1499872465142668,
+      "scanId": "5f156dae-8af3-48bb-86af-9ea20cf4130c"
+    },
+    "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44:TĐ55-26": {
+      "code": "TĐ55-26",
+      "x": 21712.403442382812,
+      "y": 16935.819702148438,
+      "mapId": "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44",
+      "verifiedAt": "2026-12-03T07:19:46.899Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44",
+        "ocrVersion": 3
+      },
+      "ath": -0.16609006613580538,
+      "atv": -0.10551217557893319,
+      "scanId": "d201351c-c53e-466e-82c0-daf91d1ed75d"
+    },
+    "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44:TĐ54-14": {
+      "code": "TĐ54-14",
+      "x": 22011.5458984375,
+      "y": 16989.013793945312,
+      "mapId": "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44",
+      "verifiedAt": "2026-12-03T07:19:48.979Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44",
+        "ocrVersion": 3
+      },
+      "ath": -0.16148949396022727,
+      "atv": -0.10466580249719562,
+      "scanId": "b1c32f6e-ea05-4691-a650-ea162489a9c2"
+    },
+    "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44:BM66-37": {
+      "code": "BM66-37",
+      "x": 50363.03690338135,
+      "y": 29219.905883789062,
+      "mapId": "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44",
+      "verifiedAt": "2026-12-03T08:07:37.726Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44",
+        "ocrVersion": 3
+      },
+      "ath": 0.27453484014047286,
+      "atv": 0.0899457132428795,
+      "scanId": "a7bf71f3-2b77-404e-8d0f-7ff111e6b95b"
+    },
+    "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44:BM67-45": {
+      "code": "BM67-45",
+      "x": 50102.42578125,
+      "y": 29322.443359375,
+      "mapId": "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44",
+      "verifiedAt": "2026-12-03T08:07:42.126Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44",
+        "ocrVersion": 3
+      },
+      "ath": 0.27052690704830495,
+      "atv": 0.09157725695603568,
+      "scanId": "e5ecddf7-99b8-4019-a9b5-87c37c0af4b3"
+    },
+    "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44:NĐ1-154": {
+      "code": "NĐ1-154",
+      "x": 27169.611328125,
+      "y": 14493.36376953125,
+      "mapId": "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44",
+      "verifiedAt": "2026-12-03T08:07:46.270Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44",
+        "ocrVersion": 3
+      },
+      "ath": -0.0821622882218405,
+      "atv": -0.14437568429158232,
+      "scanId": "931775c9-13fd-43ee-99e0-f30b6384aba6"
+    },
+    "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44:NĐ1-162": {
+      "code": "NĐ1-162",
+      "x": 27091.19677734375,
+      "y": 14426.822265625,
+      "mapId": "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44",
+      "verifiedAt": "2026-12-03T08:07:48.590Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44",
+        "ocrVersion": 3
+      },
+      "ath": -0.08336824875560067,
+      "atv": -0.14543445430166177,
+      "scanId": "450feef9-e333-4f85-ba46-7f3d4da17043"
+    },
+    "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44:NĐ1-166": {
+      "code": "NĐ1-166",
+      "x": 27051.639282226562,
+      "y": 14394.532836914062,
+      "mapId": "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44",
+      "verifiedAt": "2026-12-03T08:07:50.942Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44",
+        "ocrVersion": 3
+      },
+      "ath": -0.08397661512711814,
+      "atv": -0.14594822488883327,
+      "scanId": "b0cbe0e8-5c28-449b-a095-7e2fbb42093c"
+    },
+    "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44:NĐ1-172": {
+      "code": "NĐ1-172",
+      "x": 26963,
+      "y": 14328.500122070312,
+      "mapId": "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44",
+      "verifiedAt": "2026-12-03T08:07:53.470Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44",
+        "ocrVersion": 3
+      },
+      "ath": -0.08533982469371242,
+      "atv": -0.14699889836675065,
+      "scanId": "4977af94-8621-4d80-a5bc-43a300390c0b"
+    },
+    "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44:NĐ1-178": {
+      "code": "NĐ1-178",
+      "x": 26898.762145996094,
+      "y": 14286.363647460938,
+      "mapId": "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44",
+      "verifiedAt": "2026-12-03T08:07:55.909Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44",
+        "ocrVersion": 3
+      },
+      "ath": -0.0863277574654077,
+      "atv": -0.1476693484207418,
+      "scanId": "1986ce28-fc8e-4d5d-8a78-028ddf91f02f"
+    },
+    "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44:NĐ1-186": {
+      "code": "NĐ1-186",
+      "x": 26693.517639160156,
+      "y": 14184.00634765625,
+      "mapId": "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44",
+      "verifiedAt": "2026-12-03T08:07:58.501Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44",
+        "ocrVersion": 3
+      },
+      "ath": -0.08948427250430306,
+      "atv": -0.14929799219397988,
+      "scanId": "978118b1-1d29-4e1b-9e7c-f318b685514b"
+    },
+    "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44:NĐ1-210": {
+      "code": "NĐ1-210",
+      "x": 26363.27993774414,
+      "y": 14099.460021972656,
+      "mapId": "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44",
+      "verifiedAt": "2026-12-03T08:08:00.901Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44",
+        "ocrVersion": 3
+      },
+      "ath": -0.09456309313304023,
+      "atv": -0.15064322783958636,
+      "scanId": "c6c5c2d2-1614-44b1-aa16-f1959037447a"
+    },
+    "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44:NĐ3-83": {
+      "code": "NĐ3-83",
+      "x": 26936.312744140625,
+      "y": 14233.4033203125,
+      "mapId": "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44",
+      "verifiedAt": "2026-12-03T08:08:04.094Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44",
+        "ocrVersion": 3
+      },
+      "ath": -0.08575025582434244,
+      "atv": -0.14851202802123423,
+      "scanId": "f24841d2-53e6-4ad6-a208-f55d93b90b1a"
+    },
+    "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44:TĐ41-08": {
+      "code": "TĐ41-08",
+      "x": 24848.718688964844,
+      "y": 18707.544189453125,
+      "mapId": "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44",
+      "verifiedAt": "2026-12-03T08:08:06.253Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44",
+        "ocrVersion": 3
+      },
+      "ath": -0.11785594610120767,
+      "atv": -0.0773215430095304,
+      "scanId": "10a11730-6814-40b5-8bc8-45749af726e5"
+    },
+    "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44:TĐ42-22": {
+      "code": "TĐ42-22",
+      "x": 24488.81427001953,
+      "y": 18857.272705078125,
+      "mapId": "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44",
+      "verifiedAt": "2026-12-03T08:08:08.589Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44",
+        "ocrVersion": 3
+      },
+      "ath": -0.12339100945991964,
+      "atv": -0.0749391156426677,
+      "scanId": "3da0cdc3-847a-47c0-97c1-da2f18973efc"
+    },
+    "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44:TĐ43-01": {
+      "code": "TĐ43-01",
+      "x": 24619.89306640625,
+      "y": 18406.705078125,
+      "mapId": "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44",
+      "verifiedAt": "2026-12-03T08:08:10.654Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44",
+        "ocrVersion": 3
+      },
+      "ath": -0.12137511493131588,
+      "atv": -0.08210834694606718,
+      "scanId": "7753d1e2-1a09-4677-97d3-6d38a8f5158e"
+    },
+    "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44:TĐ43-04": {
+      "code": "TĐ43-04",
+      "x": 24462.761596679688,
+      "y": 18366.37158203125,
+      "mapId": "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44",
+      "verifiedAt": "2026-12-03T08:08:12.741Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44",
+        "ocrVersion": 3
+      },
+      "ath": -0.12379168018882018,
+      "atv": -0.0827501074696369,
+      "scanId": "13ea6512-7815-46b8-91e3-794c741090c2"
+    },
+    "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44:TĐ45-04": {
+      "code": "TĐ45-04",
+      "x": 24252.375610351562,
+      "y": 18228.665588378906,
+      "mapId": "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44",
+      "verifiedAt": "2026-12-03T08:08:15.865Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44",
+        "ocrVersion": 3
+      },
+      "ath": -0.12702725965301326,
+      "atv": -0.08494121088536903,
+      "scanId": "1d9139dc-2d6f-4f52-93be-16dc37cc0c09"
+    },
+    "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44:TĐ45-18": {
+      "code": "TĐ45-18",
+      "x": 24104.09945678711,
+      "y": 18513.751220703125,
+      "mapId": "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44",
+      "verifiedAt": "2026-12-03T08:08:17.984Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44",
+        "ocrVersion": 3
+      },
+      "ath": -0.1293076357547367,
+      "atv": -0.08040505363598664,
+      "scanId": "0c2be392-aad9-4d1b-99aa-9a34dc4b0c52"
+    },
+    "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44:TĐ45-22": {
+      "code": "TĐ45-22",
+      "x": 24061.268173217773,
+      "y": 18595.3095703125,
+      "mapId": "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44",
+      "verifiedAt": "2026-12-03T08:08:19.680Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "7a5997681d01ea03f89d337b233ee77fb8f16cd45918938d1f2cd4a6ed2cce44",
+        "ocrVersion": 3
+      },
+      "ath": -0.12996634871598933,
+      "atv": -0.07910733295027013,
+      "scanId": "410c527b-f202-43fc-b4f8-57ccd038b39c"
+    },
+    "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9:AS61-13": {
+      "code": "AS61-13",
+      "x": 26688.289395285632,
+      "y": 23733.410216205855,
+      "mapId": "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9",
+      "verifiedAt": "2026-12-03T08:45:20.114Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9",
+        "ocrVersion": 3
+      },
+      "ath": -0.05543366941250007,
+      "atv": 0.041667090339673724,
+      "scanId": "54fd28be-1cda-4ccb-ba94-63123ec324a7"
+    },
+    "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9:AS62-13": {
+      "code": "AS62-13",
+      "x": 26399.940934334027,
+      "y": 23954.297510690016,
+      "mapId": "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9",
+      "verifiedAt": "2026-12-03T08:45:22.315Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9",
+        "ocrVersion": 3
+      },
+      "ath": -0.060237032399857796,
+      "atv": 0.04534650186048105,
+      "scanId": "0b9bb339-1cd2-4d8e-873c-86b89dddff68"
+    },
+    "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9:AS63-01": {
+      "code": "AS63-01",
+      "x": 25906.890859843857,
+      "y": 23900.6052543063,
+      "mapId": "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9",
+      "verifiedAt": "2026-12-03T08:45:28.786Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9",
+        "ocrVersion": 3
+      },
+      "ath": -0.06845035143256847,
+      "atv": 0.04445211963795799,
+      "scanId": "8b357ec7-6e8c-43fe-8d3d-cfe9894f5ae5"
+    },
+    "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9:AS63-27": {
+      "code": "AS63-27",
+      "x": 26370.072691893394,
+      "y": 24512.406859168143,
+      "mapId": "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9",
+      "verifiedAt": "2026-12-03T08:45:31.881Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9",
+        "ocrVersion": 3
+      },
+      "ath": -0.060734583162365664,
+      "atv": 0.05464316804240271,
+      "scanId": "10e77429-1807-4e01-8293-70c7b8e1c8c9"
+    },
+    "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9:AS71-19": {
+      "code": "AS71-19",
+      "x": 24168.54083510262,
+      "y": 25917.690389242747,
+      "mapId": "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9",
+      "verifiedAt": "2026-12-03T08:45:34.122Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9",
+        "ocrVersion": 3
+      },
+      "ath": -0.09740808189146262,
+      "atv": 0.07805149525694845,
+      "scanId": "266efe76-c4de-48e0-9a18-802d48396618"
+    },
+    "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9:AS72-21": {
+      "code": "AS72-21",
+      "x": 23912.104308390022,
+      "y": 26179.276140085665,
+      "mapId": "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9",
+      "verifiedAt": "2026-12-03T08:45:36.914Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9",
+        "ocrVersion": 3
+      },
+      "ath": -0.10167984132505542,
+      "atv": 0.08240882147007941,
+      "scanId": "29ad54ca-f307-4ce2-a96c-15413bec372c"
+    },
+    "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9:AS72-35": {
+      "code": "AS72-35",
+      "x": 24169.824483903565,
+      "y": 26515.547538617007,
+      "mapId": "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9",
+      "verifiedAt": "2026-12-03T08:45:39.298Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9",
+        "ocrVersion": 3
+      },
+      "ath": -0.09738669866788746,
+      "atv": 0.08801023593223563,
+      "scanId": "c8ad805e-98d1-461b-9757-2876fd510e4f"
+    },
+    "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9:AS72-41": {
+      "code": "AS72-41",
+      "x": 24274.581364415975,
+      "y": 26651.610574398823,
+      "mapId": "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9",
+      "verifiedAt": "2026-12-03T08:45:42.594Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9",
+        "ocrVersion": 3
+      },
+      "ath": -0.09564164198877315,
+      "atv": 0.09027669510461113,
+      "scanId": "e35067c1-3e16-4851-8d38-0ab66128dc60"
+    },
+    "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9:AS73-18": {
+      "code": "AS73-18",
+      "x": 23346.27195270388,
+      "y": 26545.584280994608,
+      "mapId": "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9",
+      "verifiedAt": "2026-12-03T08:45:45.266Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9",
+        "ocrVersion": 3
+      },
+      "ath": -0.11110556039643239,
+      "atv": 0.08851053101635835,
+      "scanId": "8433bbea-34b6-4e7b-8af4-4cd90ff1663b"
+    },
+    "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9:AS73-29": {
+      "code": "AS73-29",
+      "x": 23790.99079047029,
+      "y": 26616.76946911795,
+      "mapId": "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9",
+      "verifiedAt": "2026-12-03T08:45:47.618Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9",
+        "ocrVersion": 3
+      },
+      "ath": -0.10369736870035809,
+      "atv": 0.08969631141561833,
+      "scanId": "77c5f78f-3403-4025-8f09-ada3f6332c4d"
+    },
+    "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9:TL-30": {
+      "code": "TL-30",
+      "x": 21090.5,
+      "y": 17574.5,
+      "mapId": "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9",
+      "verifiedAt": "2026-12-03T08:45:59.242Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9",
+        "ocrVersion": 3
+      },
+      "ath": -0.14868247840243132,
+      "atv": -0.06092439759038922,
+      "scanId": "8ed6c23a-91f4-49b5-ad9b-3e87297d2ae0"
+    },
+    "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9:TL2-53": {
+      "code": "TL2-53",
+      "x": 29945,
+      "y": 18206,
+      "mapId": "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9",
+      "verifiedAt": "2026-12-03T08:46:04.810Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9",
+        "ocrVersion": 3
+      },
+      "ath": -0.0011827325820321201,
+      "atv": -0.05040543259753231,
+      "scanId": "1f30b8ac-a817-4683-bda7-f5afb2473ffc"
+    },
+    "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9:TL3-39": {
+      "code": "TL3-39",
+      "x": 29519,
+      "y": 17374,
+      "mapId": "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9",
+      "verifiedAt": "2026-12-03T08:46:08.954Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9",
+        "ocrVersion": 3
+      },
+      "ath": -0.008279128017778936,
+      "atv": -0.06426441691753797,
+      "scanId": "d3f1b5b0-4907-4959-adf9-5cd4ecbd32a0"
+    },
+    "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9:TL3A-29": {
+      "code": "TL3A-29",
+      "x": 29120.781337094122,
+      "y": 17122.71182969007,
+      "mapId": "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9",
+      "verifiedAt": "2026-12-03T08:46:11.106Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9",
+        "ocrVersion": 3
+      },
+      "ath": -0.014912736012722097,
+      "atv": -0.06845022994482862,
+      "scanId": "f3dc913f-190b-4999-858f-894a8ee5cfb2"
+    },
+    "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9:TL3A-35": {
+      "code": "TL3A-35",
+      "x": 29127.634411926352,
+      "y": 17277.636747732893,
+      "mapId": "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9",
+      "verifiedAt": "2026-12-03T08:46:13.266Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9",
+        "ocrVersion": 3
+      },
+      "ath": -0.01479857609233563,
+      "atv": -0.06586957943848604,
+      "scanId": "8c2e896f-aa9f-4063-b783-98011d5224d6"
+    },
+    "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9:TL5-09": {
+      "code": "TL5-09",
+      "x": 28708.668473259026,
+      "y": 16561.81899989774,
+      "mapId": "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9",
+      "verifiedAt": "2026-12-03T08:46:15.466Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9",
+        "ocrVersion": 3
+      },
+      "ath": -0.021777796027495105,
+      "atv": -0.07779325602797965,
+      "scanId": "d7547a62-de1a-4be6-80fc-4cfc6883754e"
+    },
+    "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9:TL5-13": {
+      "code": "TL5-13",
+      "x": 28713.86849745534,
+      "y": 16664.46200088807,
+      "mapId": "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9",
+      "verifiedAt": "2026-12-03T08:46:17.474Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9",
+        "ocrVersion": 3
+      },
+      "ath": -0.021691172968900673,
+      "atv": -0.07608348855658158,
+      "scanId": "770af87f-65a2-4496-8b68-4f8884cf0396"
+    },
+    "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9:TL5-21": {
+      "code": "TL5-21",
+      "x": 28726.29453417971,
+      "y": 16918.481700291202,
+      "mapId": "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9",
+      "verifiedAt": "2026-12-03T08:46:19.371Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9",
+        "ocrVersion": 3
+      },
+      "ath": -0.021484177526433515,
+      "atv": -0.07185217540927741,
+      "scanId": "a85cd3bb-9abd-4c19-a49a-f2e3f3515733"
+    },
+    "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9:TL6-23": {
+      "code": "TL6-23",
+      "x": 28351.434800361654,
+      "y": 17113.49432729606,
+      "mapId": "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9",
+      "verifiedAt": "2026-12-03T08:46:21.834Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9",
+        "ocrVersion": 3
+      },
+      "ath": -0.02772866680432324,
+      "atv": -0.06860376410083625,
+      "scanId": "b0cc37a8-1666-4d53-b61c-5d5391ec297c"
+    },
+    "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9:TL6-37": {
+      "code": "TL6-37",
+      "x": 28381.279446787754,
+      "y": 17744.437003242376,
+      "mapId": "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9",
+      "verifiedAt": "2026-12-03T08:46:23.714Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9",
+        "ocrVersion": 3
+      },
+      "ath": -0.02723150866893739,
+      "atv": -0.0580938819745989,
+      "scanId": "cff0e86e-8508-4468-92e1-6d707bbe2224"
+    },
+    "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9:TL6-53": {
+      "code": "TL6-53",
+      "x": 28411,
+      "y": 18280,
+      "mapId": "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9",
+      "verifiedAt": "2026-12-03T08:46:26.050Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9",
+        "ocrVersion": 3
+      },
+      "ath": -0.02673641769924389,
+      "atv": -0.049172776838657735,
+      "scanId": "800a0d2d-974e-4445-9360-f6c21a3921d0"
+    },
+    "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9:TL6-100": {
+      "code": "TL6-100",
+      "x": 28134,
+      "y": 20062,
+      "mapId": "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9",
+      "verifiedAt": "2026-12-03T08:46:28.322Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9",
+        "ocrVersion": 3
+      },
+      "ath": -0.031350739402201094,
+      "atv": -0.019489213570069944,
+      "scanId": "48ad9a6a-f8e4-490b-94af-8c4cfa2f3c17"
+    },
+    "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9:TL7-114": {
+      "code": "TL7-114",
+      "x": 27747.83721209501,
+      "y": 20064.030477700122,
+      "mapId": "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9",
+      "verifiedAt": "2026-12-03T08:46:30.226Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9",
+        "ocrVersion": 3
+      },
+      "ath": -0.03778351608625258,
+      "atv": -0.019455389679169766,
+      "scanId": "3b9f23f3-e43a-4a53-8dd8-e85dc74f39ca"
+    },
+    "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9:TL8-104": {
+      "code": "TL8-104",
+      "x": 27349.076375356017,
+      "y": 19761.737620546646,
+      "mapId": "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9",
+      "verifiedAt": "2026-12-03T08:46:32.194Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9",
+        "ocrVersion": 3
+      },
+      "ath": -0.04442615257708836,
+      "atv": -0.02449081414785594,
+      "scanId": "8a23c1c5-a99b-4ee0-a624-390df264deb8"
+    },
+    "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9:TL11-107": {
+      "code": "TL11-107",
+      "x": 26468.330114587356,
+      "y": 20006.63995107506,
+      "mapId": "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9",
+      "verifiedAt": "2026-12-03T08:46:34.531Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9",
+        "ocrVersion": 3
+      },
+      "ath": -0.059097792624758776,
+      "atv": -0.0204113627999749,
+      "scanId": "2bcc6a0a-2c8b-4566-904b-1fac5cce4c53"
+    },
+    "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9:TL11-123": {
+      "code": "TL11-123",
+      "x": 26522.04627024323,
+      "y": 20668.061151753893,
+      "mapId": "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9",
+      "verifiedAt": "2026-12-03T08:46:36.851Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9",
+        "ocrVersion": 3
+      },
+      "ath": -0.05820297880909643,
+      "atv": -0.009393778593057617,
+      "scanId": "f004947d-31cd-449d-a377-6695bb732019"
+    },
+    "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9:TL11-126": {
+      "code": "TL11-126",
+      "x": 26162.885189039196,
+      "y": 20708.546305931322,
+      "mapId": "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9",
+      "verifiedAt": "2026-12-03T08:46:38.962Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9",
+        "ocrVersion": 3
+      },
+      "ath": -0.0641859510350723,
+      "atv": -0.008719398528376904,
+      "scanId": "a1e62d95-5877-4caa-ae28-77e56fcd5cb1"
+    },
+    "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9:TL12-26": {
+      "code": "TL12-26",
+      "x": 25625.555129133478,
+      "y": 17161.757856625634,
+      "mapId": "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9",
+      "verifiedAt": "2026-12-03T08:46:41.130Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9",
+        "ocrVersion": 3
+      },
+      "ath": -0.07313689265896017,
+      "atv": -0.0677997706803636,
+      "scanId": "78869824-ce3f-40fe-9e26-03e6a979913a"
+    },
+    "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9:TL12-108": {
+      "code": "TL12-108",
+      "x": 25762,
+      "y": 19950,
+      "mapId": "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9",
+      "verifiedAt": "2026-12-03T08:46:44.716Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9",
+        "ocrVersion": 3
+      },
+      "ath": -0.0708639695661962,
+      "atv": -0.021354834387946997,
+      "scanId": "42fdf9c5-ef4b-4460-a449-9a3523eeeaa1"
+    },
+    "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9:TL12-140": {
+      "code": "TL12-140",
+      "x": 25732.73963297478,
+      "y": 21068.343651189884,
+      "mapId": "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9",
+      "verifiedAt": "2026-12-03T08:46:46.771Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9",
+        "ocrVersion": 3
+      },
+      "ath": -0.07135139401893392,
+      "atv": -0.002726095434999201,
+      "scanId": "7356e331-9e95-4280-b4e3-9b578ea1d216"
+    },
+    "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9:TL12A-15": {
+      "code": "TL12A-15",
+      "x": 25484.7365004122,
+      "y": 16846.90811349272,
+      "mapId": "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9",
+      "verifiedAt": "2026-12-03T08:46:49.371Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9",
+        "ocrVersion": 3
+      },
+      "ath": -0.07548267435184045,
+      "atv": -0.07304434865512813,
+      "scanId": "3e99b8ad-99d9-4512-a125-1c11d5922473"
+    },
+    "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9:TL12A-17": {
+      "code": "TL12A-17",
+      "x": 25487.268118206757,
+      "y": 16898.491752613118,
+      "mapId": "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9",
+      "verifiedAt": "2026-12-03T08:46:51.683Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9",
+        "ocrVersion": 3
+      },
+      "ath": -0.07544050221582031,
+      "atv": -0.07218509892886342,
+      "scanId": "1981a3c6-16da-46ef-86ac-198c2c43237e"
+    },
+    "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9:TL12A-23": {
+      "code": "TL12A-23",
+      "x": 25498.30641264582,
+      "y": 17116.002588527645,
+      "mapId": "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9",
+      "verifiedAt": "2026-12-03T08:46:54.723Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9",
+        "ocrVersion": 3
+      },
+      "ath": -0.07525662435798093,
+      "atv": -0.06856193181487935,
+      "scanId": "b6658f8f-b077-4185-8053-862078d32b55"
+    },
+    "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9:TL12A-97": {
+      "code": "TL12A-97",
+      "x": 25622.831177027452,
+      "y": 19688.97321272045,
+      "mapId": "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9",
+      "verifiedAt": "2026-12-03T08:46:56.987Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9",
+        "ocrVersion": 3
+      },
+      "ath": -0.07318226873861433,
+      "atv": -0.025702869842408046,
+      "scanId": "1bc648c7-298e-48cc-928f-556cab758f7b"
+    },
+    "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9:TL12A-133": {
+      "code": "TL12A-133",
+      "x": 25630.333333333332,
+      "y": 20906.333333333332,
+      "mapId": "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9",
+      "verifiedAt": "2026-12-03T08:47:05.708Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9",
+        "ocrVersion": 3
+      },
+      "ath": -0.07305729648158968,
+      "atv": -0.005424771996273973,
+      "scanId": "29e19946-cdb8-4f9c-9d23-efe9e0a36112"
+    },
+    "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9:TL14-14": {
+      "code": "TL14-14",
+      "x": 24842.395815127682,
+      "y": 16852.65474803379,
+      "mapId": "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9",
+      "verifiedAt": "2026-12-03T08:47:07.746Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9",
+        "ocrVersion": 3
+      },
+      "ath": -0.08618289608489897,
+      "atv": -0.07294860539246961,
+      "scanId": "5a0f79fc-f3eb-4b0e-908a-f076730f24e1"
+    },
+    "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9:TL14-100": {
+      "code": "TL14-100",
+      "x": 24986.35646861464,
+      "y": 19823.251934199656,
+      "mapId": "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9",
+      "verifiedAt": "2026-12-03T08:47:09.962Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9",
+        "ocrVersion": 3
+      },
+      "ath": -0.0837847752283089,
+      "atv": -0.023466124956916596,
+      "scanId": "7bbd4ccd-3d74-492b-9e61-b9ab8c6d3365"
+    },
+    "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9:TL15-03": {
+      "code": "TL15-03",
+      "x": 24705.439395533114,
+      "y": 16600.35023316153,
+      "mapId": "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9",
+      "verifiedAt": "2026-12-03T08:47:12.003Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9",
+        "ocrVersion": 3
+      },
+      "ath": -0.08846433895131665,
+      "atv": -0.07715133874383608,
+      "scanId": "95a9dd27-4bcc-4787-9171-98d4d5e918d6"
+    },
+    "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9:AS85-27": {
+      "code": "AS85-27",
+      "x": 20460.111840049984,
+      "y": 29036.667864209103,
+      "mapId": "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9",
+      "verifiedAt": "2026-12-03T09:30:25.804Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9",
+        "ocrVersion": 3
+      },
+      "ath": -0.15918353801530524,
+      "atv": 0.13000514479171815,
+      "scanId": "3c8818ba-9190-4bfd-bc61-2a7af6c4bde3"
+    },
+    "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9:AS85-31": {
+      "code": "AS85-31",
+      "x": 20551.05523726852,
+      "y": 29154.830671296295,
+      "mapId": "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9",
+      "verifiedAt": "2026-12-03T09:30:28.244Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9",
+        "ocrVersion": 3
+      },
+      "ath": -0.15766859580889658,
+      "atv": 0.13197342768166237,
+      "scanId": "5e9554db-df1c-4dcb-aa0d-b17448200c20"
+    },
+    "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9:AS86-07": {
+      "code": "AS86-07",
+      "x": 19809.74363694807,
+      "y": 28782.939978375853,
+      "mapId": "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9",
+      "verifiedAt": "2026-12-03T09:30:35.772Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9",
+        "ocrVersion": 3
+      },
+      "ath": -0.1700174156714066,
+      "atv": 0.12577865410647446,
+      "scanId": "bf7e7247-5315-45bd-85cd-72bd5a97c754"
+    },
+    "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9:AS86-13": {
+      "code": "AS86-13",
+      "x": 19914.0424684461,
+      "y": 28919.015104489965,
+      "mapId": "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9",
+      "verifiedAt": "2026-12-03T09:30:39.531Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9",
+        "ocrVersion": 3
+      },
+      "ath": -0.16827999945776012,
+      "atv": 0.12804530916416274,
+      "scanId": "2737cbd9-d08e-4a3b-ae8e-e0c5fad5d777"
+    },
+    "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9:AS86-15": {
+      "code": "AS86-15",
+      "x": 19964.850855104396,
+      "y": 28985.37582625118,
+      "mapId": "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9",
+      "verifiedAt": "2026-12-03T09:30:42.188Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9",
+        "ocrVersion": 3
+      },
+      "ath": -0.16743363018195928,
+      "atv": 0.12915070486373795,
+      "scanId": "f34c5c7b-0fb3-4c3b-a1ad-23e339003c1a"
+    },
+    "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9:AS86-51": {
+      "code": "AS86-51",
+      "x": 20616.147917531478,
+      "y": 29837.176670817767,
+      "mapId": "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9",
+      "verifiedAt": "2026-12-03T09:30:44.268Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9",
+        "ocrVersion": 3
+      },
+      "ath": -0.1565842767269575,
+      "atv": 0.14333947124056387,
+      "scanId": "fc3c8d8f-6bb1-4750-adde-8d1d70ce10ee"
+    },
+    "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9:TL7-10": {
+      "code": "TL7-10",
+      "x": 27579.988894522103,
+      "y": 16589.599333671325,
+      "mapId": "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9",
+      "verifiedAt": "2026-12-03T09:30:46.414Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9",
+        "ocrVersion": 3
+      },
+      "ath": -0.04057956652547118,
+      "atv": -0.07733049356206341,
+      "scanId": "aef1c98c-3547-4724-8db2-498e2735eb43"
+    },
+    "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9:TL8-10": {
+      "code": "TL8-10",
+      "x": 27196.5,
+      "y": 16600.75,
+      "mapId": "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9",
+      "verifiedAt": "2026-12-03T09:30:49.646Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9",
+        "ocrVersion": 3
+      },
+      "ath": -0.04696779955720288,
+      "atv": -0.07714474570095546,
+      "scanId": "e9e59d2f-d7b9-42ec-9810-a68ed7b3224e"
+    },
+    "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9:TL11-13": {
+      "code": "TL11-13",
+      "x": 26312.2371269385,
+      "y": 16780.46552397175,
+      "mapId": "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9",
+      "verifiedAt": "2026-12-03T09:30:51.982Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9",
+        "ocrVersion": 3
+      },
+      "ath": -0.061698018782013746,
+      "atv": -0.07415113137983476,
+      "scanId": "38c03fb1-8e34-46d9-8e60-bb35552030ee"
+    },
+    "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9:TL11-29": {
+      "code": "TL11-29",
+      "x": 26335.268987899955,
+      "y": 17257.128796698064,
+      "mapId": "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9",
+      "verifiedAt": "2026-12-03T09:30:54.166Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9",
+        "ocrVersion": 3
+      },
+      "ath": -0.06131434975389364,
+      "atv": -0.06621115345137674,
+      "scanId": "3658df22-6c77-42b1-9579-d4dc39796cc8"
+    },
+    "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9:TL12-46": {
+      "code": "TL12-46",
+      "x": 25660.30218091335,
+      "y": 17871.30057084309,
+      "mapId": "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9",
+      "verifiedAt": "2026-12-03T09:30:58.310Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9",
+        "ocrVersion": 3
+      },
+      "ath": -0.07255807006964397,
+      "atv": -0.055980622127796635,
+      "scanId": "8260ca17-1063-4d6a-907c-d38e5a1bfe61"
+    },
+    "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9:TL12-85": {
+      "code": "TL12-85",
+      "x": 25990.537271594683,
+      "y": 19350.05668604651,
+      "mapId": "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9",
+      "verifiedAt": "2026-12-03T09:31:01.430Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9",
+        "ocrVersion": 3
+      },
+      "ath": -0.06705695427461045,
+      "atv": -0.03134835324624236,
+      "scanId": "0de4c73b-83df-459b-9ab7-71f6e7081e9a"
+    },
+    "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9:TL12A-25": {
+      "code": "TL12A-25",
+      "x": 25501.070444626297,
+      "y": 17167.523629296236,
+      "mapId": "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9",
+      "verifiedAt": "2026-12-03T09:31:11.783Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9",
+        "ocrVersion": 3
+      },
+      "ath": -0.0752105806249517,
+      "atv": -0.0677037246470893,
+      "scanId": "5771ed32-f16c-4d61-9a68-94d1b0f85dc2"
+    },
+    "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9:TL12A-27": {
+      "code": "TL12A-27",
+      "x": 25503.385842704083,
+      "y": 17220.138056854747,
+      "mapId": "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9",
+      "verifiedAt": "2026-12-03T09:31:25.623Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9",
+        "ocrVersion": 3
+      },
+      "ath": -0.07517201031465512,
+      "atv": -0.0668273044396109,
+      "scanId": "2fc1297a-4863-40aa-8baf-5537051bdc33"
+    },
+    "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9:TL12A-53": {
+      "code": "TL12A-53",
+      "x": 25544.93106926006,
+      "y": 18099.872738499536,
+      "mapId": "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9",
+      "verifiedAt": "2026-12-03T09:31:28.671Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9",
+        "ocrVersion": 3
+      },
+      "ath": -0.07447994257835072,
+      "atv": -0.05217319672972951,
+      "scanId": "ef7fc461-f841-413c-93ab-fc5ff6985ffa"
+    },
+    "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9:TL12A-95": {
+      "code": "TL12A-95",
+      "x": 25619.761849686223,
+      "y": 19621.90248238343,
+      "mapId": "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9",
+      "verifiedAt": "2026-12-03T09:31:43.406Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9",
+        "ocrVersion": 3
+      },
+      "ath": -0.07323339814038043,
+      "atv": -0.0268200960451759,
+      "scanId": "554572f9-7b7f-4643-b15c-9f04feae8a64"
+    },
+    "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9:TL14-04": {
+      "code": "TL14-04",
+      "x": 24830.284957810607,
+      "y": 16593.90344691065,
+      "mapId": "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9",
+      "verifiedAt": "2026-12-03T09:31:45.469Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9",
+        "ocrVersion": 3
+      },
+      "ath": -0.0863846407759261,
+      "atv": -0.0772587297234934,
+      "scanId": "a8290131-1c5e-478f-a553-573e20e0f55a"
+    },
+    "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9:TL14-18": {
+      "code": "TL14-18",
+      "x": 24847.6050111989,
+      "y": 16955.72573777351,
+      "mapId": "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9",
+      "verifiedAt": "2026-12-03T09:31:47.501Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9",
+        "ocrVersion": 3
+      },
+      "ath": -0.08609612042300019,
+      "atv": -0.07123171029191509,
+      "scanId": "80339f90-6726-4f8e-8f36-06eb09469536"
+    },
+    "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9:AS79-19": {
+      "code": "AS79-19",
+      "x": 22102.406555574842,
+      "y": 27498.13831510733,
+      "mapId": "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9",
+      "verifiedAt": "2026-12-03T09:31:51.196Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9",
+        "ocrVersion": 3
+      },
+      "ath": -0.13182603230046838,
+      "atv": 0.10437749789891869,
+      "scanId": "d1b98a98-b4c1-47be-96db-ab0e9d37aff0"
+    },
+    "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9:AS79-33": {
+      "code": "AS79-33",
+      "x": 22351.485793055916,
+      "y": 27824.18585336435,
+      "mapId": "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9",
+      "verifiedAt": "2026-12-03T09:31:53.885Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9",
+        "ocrVersion": 3
+      },
+      "ath": -0.12767684048630648,
+      "atv": 0.10980860332548847,
+      "scanId": "3c070698-382b-41ac-9e10-8c1e87e24460"
+    },
+    "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9:AS79-41": {
+      "code": "AS79-41",
+      "x": 22496.82738714375,
+      "y": 28012.96061299494,
+      "mapId": "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9",
+      "verifiedAt": "2026-12-03T09:31:59.029Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9",
+        "ocrVersion": 3
+      },
+      "ath": -0.12525572215728847,
+      "atv": 0.11295310040867165,
+      "scanId": "592df7d9-1430-49eb-aac7-6734d9f1e506"
+    },
+    "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9:AS80-09": {
+      "code": "AS80-09",
+      "x": 21619.67955585314,
+      "y": 27463.972464010712,
+      "mapId": "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9",
+      "verifiedAt": "2026-12-03T09:32:01.428Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9",
+        "ocrVersion": 3
+      },
+      "ath": -0.13986735258808058,
+      "atv": 0.1038083507625136,
+      "scanId": "aa1fac71-3324-4dca-b889-e0f24ada9e42"
+    },
+    "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9:AS80-13": {
+      "code": "AS80-13",
+      "x": 21691.569582174652,
+      "y": 27558.62528639138,
+      "mapId": "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9",
+      "verifiedAt": "2026-12-03T09:32:03.589Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9",
+        "ocrVersion": 3
+      },
+      "ath": -0.13866980084016195,
+      "atv": 0.10538502088006942,
+      "scanId": "03f0160b-12d2-49ff-8d7d-647ab29d41be"
+    },
+    "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9:AS80-29": {
+      "code": "AS80-29",
+      "x": 22000.68693992981,
+      "y": 27962.188933183414,
+      "mapId": "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9",
+      "verifiedAt": "2026-12-03T09:32:06.493Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9",
+        "ocrVersion": 3
+      },
+      "ath": -0.13352048946364828,
+      "atv": 0.11210734242339158,
+      "scanId": "b07e0556-15a4-47c6-8bbd-c35fe49196ce"
+    },
+    "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9:AS80-31": {
+      "code": "AS80-31",
+      "x": 22041.920432863448,
+      "y": 28015.49021785562,
+      "mapId": "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9",
+      "verifiedAt": "2026-12-03T09:32:09.044Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9",
+        "ocrVersion": 3
+      },
+      "ath": -0.13283361718070652,
+      "atv": 0.11299520325310122,
+      "scanId": "bb752c52-d241-4d81-a40b-d4d5e573e995"
+    },
+    "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9:AS82-09": {
+      "code": "AS82-09",
+      "x": 20992.88738854964,
+      "y": 27942.525013617727,
+      "mapId": "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9",
+      "verifiedAt": "2026-12-03T09:32:11.269Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9",
+        "ocrVersion": 3
+      },
+      "ath": -0.1503085182619322,
+      "atv": 0.11177971267071836,
+      "scanId": "7e7712d6-0fcd-4a8a-b0a6-15ac8dbc33a2"
+    },
+    "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9:AS82-27": {
+      "code": "AS82-27",
+      "x": 21324.22091937325,
+      "y": 28374.90493237868,
+      "mapId": "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9",
+      "verifiedAt": "2026-12-03T09:32:13.309Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9",
+        "ocrVersion": 3
+      },
+      "ath": -0.14478913286261916,
+      "atv": 0.11898203533734887,
+      "scanId": "1760ebfd-06a9-4027-b4bc-e8305651b826"
+    },
+    "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9:AS83-21": {
+      "code": "AS83-21",
+      "x": 20932.945695738075,
+      "y": 28459.59311318092,
+      "mapId": "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9",
+      "verifiedAt": "2026-12-03T09:32:15.564Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9",
+        "ocrVersion": 3
+      },
+      "ath": -0.15130703237412535,
+      "atv": 0.12039267847930646,
+      "scanId": "ace68729-b593-41af-9724-4c75a2d32bdd"
+    },
+    "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9:AS84-23": {
+      "code": "AS84-23",
+      "x": 20676.936509306408,
+      "y": 28720.960012657863,
+      "mapId": "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9",
+      "verifiedAt": "2026-12-03T09:32:18.389Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9",
+        "ocrVersion": 3
+      },
+      "ath": -0.15557165539452375,
+      "atv": 0.12474632473135369,
+      "scanId": "07f759cb-6b81-4f61-955a-2475a699b1ba"
+    },
+    "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9:TL14-50": {
+      "code": "TL14-50",
+      "x": 24900.790557018827,
+      "y": 18063.65454589796,
+      "mapId": "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9",
+      "verifiedAt": "2026-12-03T09:32:20.365Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9",
+        "ocrVersion": 3
+      },
+      "ath": -0.0852101466573261,
+      "atv": -0.05277648469546294,
+      "scanId": "7729c363-ef02-4b14-a268-fcbccb8c4002"
+    },
+    "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9:TL14-58": {
+      "code": "TL14-58",
+      "x": 24915,
+      "y": 18327,
+      "mapId": "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9",
+      "verifiedAt": "2026-12-03T09:32:24.709Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9",
+        "ocrVersion": 3
+      },
+      "ath": -0.08497344335984419,
+      "atv": -0.04838982936380222,
+      "scanId": "f12d5f14-0763-445f-9774-670000dba6cd"
+    },
+    "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9:TL14-80": {
+      "code": "TL14-80",
+      "x": 24936.243949631913,
+      "y": 18981.949601680953,
+      "mapId": "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9",
+      "verifiedAt": "2026-12-03T09:32:26.693Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9",
+        "ocrVersion": 3
+      },
+      "ath": -0.08461955805885725,
+      "atv": -0.03748005720721062,
+      "scanId": "d4b96180-1d40-4a12-90e4-06bb567acccd"
+    },
+    "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9:TL38-16": {
+      "code": "TL38-16",
+      "x": 20227.666666666668,
+      "y": 20911,
+      "mapId": "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9",
+      "verifiedAt": "2026-12-03T09:32:34.757Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "53eea428b26827d31ad8c9c8a822c4bbeeec7d27db6213f3bce99e00e7b152c9",
+        "ocrVersion": 3
+      },
+      "ath": -0.16305562683279798,
+      "atv": -0.005347019984719182,
+      "scanId": "ddb7c04c-5ef9-4114-920a-f59130470a6b"
+    },
+    "8f8af313c7a76ea7ebef1b3004267656dde92249340463463bea4d0a5a30bf8a:AN4-10": {
+      "code": "AN4-10",
+      "x": 40798.89099121094,
+      "y": 23539.893676757812,
+      "mapId": "8f8af313c7a76ea7ebef1b3004267656dde92249340463463bea4d0a5a30bf8a",
+      "verifiedAt": "2026-12-17T08:40:40.711Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "8f8af313c7a76ea7ebef1b3004267656dde92249340463463bea4d0a5a30bf8a",
+        "ocrVersion": 3
+      },
+      "ath": 0.12744659957782878,
+      "atv": -0.04496882544907325,
+      "scanId": "b16792a5-997d-44a3-ba07-6d8868f97908"
+    },
+    "8f8af313c7a76ea7ebef1b3004267656dde92249340463463bea4d0a5a30bf8a:TK-101": {
+      "code": "TK-101",
+      "x": 13063.188598632812,
+      "y": 42635.113525390625,
+      "mapId": "8f8af313c7a76ea7ebef1b3004267656dde92249340463463bea4d0a5a30bf8a",
+      "verifiedAt": "2026-12-17T08:40:43.561Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "8f8af313c7a76ea7ebef1b3004267656dde92249340463463bea4d0a5a30bf8a",
+        "ocrVersion": 3
+      },
+      "ath": -0.29910692111710185,
+      "atv": 0.24868570903544737,
+      "scanId": "dade57af-c3e8-4dfd-94d4-1e8e443e2263"
+    },
+    "8f8af313c7a76ea7ebef1b3004267656dde92249340463463bea4d0a5a30bf8a:VM-13": {
+      "code": "VM-13",
+      "x": 27027.333333333332,
+      "y": 44361.333333333336,
+      "mapId": "8f8af313c7a76ea7ebef1b3004267656dde92249340463463bea4d0a5a30bf8a",
+      "verifiedAt": "2026-12-17T08:40:51.303Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "8f8af313c7a76ea7ebef1b3004267656dde92249340463463bea4d0a5a30bf8a",
+        "ocrVersion": 3
+      },
+      "ath": -0.08435042346658672,
+      "atv": 0.27523525586837627,
+      "scanId": "eb9ee593-24f5-4d71-b87c-d86876ef2422"
+    },
+    "aa1b4ec8ce89818d023d1407b77f508deee90c0efe2ecd6a534cfb35b29d870e:HG-285": {
+      "code": "HG-285",
+      "x": 15922,
+      "y": 7693.479166666667,
+      "mapId": "aa1b4ec8ce89818d023d1407b77f508deee90c0efe2ecd6a534cfb35b29d870e",
+      "verifiedAt": "2026-12-17T10:09:33.535Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "aa1b4ec8ce89818d023d1407b77f508deee90c0efe2ecd6a534cfb35b29d870e",
+        "ocrVersion": 3
+      },
+      "ath": 0.03501432533711922,
+      "atv": -0.09504620264982538,
+      "scanId": "0ebbba82-f635-46e8-bd3d-ea490c1fd2f1"
+    },
+    "aa1b4ec8ce89818d023d1407b77f508deee90c0efe2ecd6a534cfb35b29d870e:HG-289": {
+      "code": "HG-289",
+      "x": 15938,
+      "y": 7738.8125,
+      "mapId": "aa1b4ec8ce89818d023d1407b77f508deee90c0efe2ecd6a534cfb35b29d870e",
+      "verifiedAt": "2026-12-17T10:09:37.929Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "aa1b4ec8ce89818d023d1407b77f508deee90c0efe2ecd6a534cfb35b29d870e",
+        "ocrVersion": 3
+      },
+      "ath": 0.03555197318998101,
+      "atv": -0.09352287817968281,
+      "scanId": "8affc670-3785-4b8e-ae77-cb3108eb0af4"
+    },
+    "aa1b4ec8ce89818d023d1407b77f508deee90c0efe2ecd6a534cfb35b29d870e:KĐ1-48": {
+      "code": "KĐ1-48",
+      "x": 6011.842988043834,
+      "y": 6168.594791919019,
+      "mapId": "aa1b4ec8ce89818d023d1407b77f508deee90c0efe2ecd6a534cfb35b29d870e",
+      "verifiedAt": "2026-12-17T10:10:59.314Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "aa1b4ec8ce89818d023d1407b77f508deee90c0efe2ecd6a534cfb35b29d870e",
+        "ocrVersion": 3
+      },
+      "ath": -0.2979940245701775,
+      "atv": -0.14628444315238318,
+      "scanId": "39948736-c01d-4547-854f-3ff197d31bef"
+    },
+    "aa1b4ec8ce89818d023d1407b77f508deee90c0efe2ecd6a534cfb35b29d870e:TĐ2-16": {
+      "code": "TĐ2-16",
+      "x": 20078.909466603964,
+      "y": 13557.214892717522,
+      "mapId": "aa1b4ec8ce89818d023d1407b77f508deee90c0efe2ecd6a534cfb35b29d870e",
+      "verifiedAt": "2026-12-17T10:11:04.186Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "aa1b4ec8ce89818d023d1407b77f508deee90c0efe2ecd6a534cfb35b29d870e",
+        "ocrVersion": 3
+      },
+      "ath": 0.17469843186686138,
+      "atv": 0.10199123130723547,
+      "scanId": "e733284e-42ca-4168-b5b5-539a94ea7741"
+    },
+    "aa1b4ec8ce89818d023d1407b77f508deee90c0efe2ecd6a534cfb35b29d870e:TL33-22": {
+      "code": "TL33-22",
+      "x": 13214.42626953125,
+      "y": 14058.696899414062,
+      "mapId": "aa1b4ec8ce89818d023d1407b77f508deee90c0efe2ecd6a534cfb35b29d870e",
+      "verifiedAt": "2026-12-17T10:11:07.039Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "aa1b4ec8ce89818d023d1407b77f508deee90c0efe2ecd6a534cfb35b29d870e",
+        "ocrVersion": 3
+      },
+      "ath": -0.05596826217110324,
+      "atv": 0.11884280112636282,
+      "scanId": "7d6dc07d-cf04-4e0e-8738-344f89db5d02"
+    },
+    "aa1b4ec8ce89818d023d1407b77f508deee90c0efe2ecd6a534cfb35b29d870e:TL33-26": {
+      "code": "TL33-26",
+      "x": 13167.660586455379,
+      "y": 14114.871603038206,
+      "mapId": "aa1b4ec8ce89818d023d1407b77f508deee90c0efe2ecd6a534cfb35b29d870e",
+      "verifiedAt": "2026-12-17T10:11:14.782Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "aa1b4ec8ce89818d023d1407b77f508deee90c0efe2ecd6a534cfb35b29d870e",
+        "ocrVersion": 3
+      },
+      "ath": -0.05753972804339233,
+      "atv": 0.1207304177681389,
+      "scanId": "dbf3e348-142c-476f-ba97-b6fd61e2ce16"
+    },
+    "aa1b4ec8ce89818d023d1407b77f508deee90c0efe2ecd6a534cfb35b29d870e:TL33-28": {
+      "code": "TL33-28",
+      "x": 13150.872211059333,
+      "y": 14139.68920144975,
+      "mapId": "aa1b4ec8ce89818d023d1407b77f508deee90c0efe2ecd6a534cfb35b29d870e",
+      "verifiedAt": "2026-12-17T10:11:18.714Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "aa1b4ec8ce89818d023d1407b77f508deee90c0efe2ecd6a534cfb35b29d870e",
+        "ocrVersion": 3
+      },
+      "ath": -0.05810386730682355,
+      "atv": 0.12156435397691612,
+      "scanId": "4e8604cf-f2b1-463e-8cb0-365a2a65ff32"
+    },
+    "aa1b4ec8ce89818d023d1407b77f508deee90c0efe2ecd6a534cfb35b29d870e:TL34-23": {
+      "code": "TL34-23",
+      "x": 13463.945107092472,
+      "y": 14293.062360167016,
+      "mapId": "aa1b4ec8ce89818d023d1407b77f508deee90c0efe2ecd6a534cfb35b29d870e",
+      "verifiedAt": "2026-12-17T10:11:25.443Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "aa1b4ec8ce89818d023d1407b77f508deee90c0efe2ecd6a534cfb35b29d870e",
+        "ocrVersion": 3
+      },
+      "ath": -0.047583686649335336,
+      "atv": 0.12671812092261445,
+      "scanId": "a4e02e76-6fb0-481d-80a7-98d97036aab8"
+    },
+    "aa1b4ec8ce89818d023d1407b77f508deee90c0efe2ecd6a534cfb35b29d870e:TL34-25": {
+      "code": "TL34-25",
+      "x": 13443.694580078125,
+      "y": 14317.03857421875,
+      "mapId": "aa1b4ec8ce89818d023d1407b77f508deee90c0efe2ecd6a534cfb35b29d870e",
+      "verifiedAt": "2026-12-17T10:11:28.727Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "aa1b4ec8ce89818d023d1407b77f508deee90c0efe2ecd6a534cfb35b29d870e",
+        "ocrVersion": 3
+      },
+      "ath": -0.04826416470434542,
+      "atv": 0.12752378408116144,
+      "scanId": "a4315d34-4d16-493e-ad1d-136cd9722049"
+    },
+    "aa1b4ec8ce89818d023d1407b77f508deee90c0efe2ecd6a534cfb35b29d870e:TL35-47": {
+      "code": "TL35-47",
+      "x": 13404.389546786751,
+      "y": 14705.97566015419,
+      "mapId": "aa1b4ec8ce89818d023d1407b77f508deee90c0efe2ecd6a534cfb35b29d870e",
+      "verifiedAt": "2026-12-17T10:11:38.191Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "aa1b4ec8ce89818d023d1407b77f508deee90c0efe2ecd6a534cfb35b29d870e",
+        "ocrVersion": 3
+      },
+      "ath": -0.04958493091437303,
+      "atv": 0.14059309224599872,
+      "scanId": "bf01e3fb-bec7-4b17-825b-eee61e8181e1"
+    },
+    "aa1b4ec8ce89818d023d1407b77f508deee90c0efe2ecd6a534cfb35b29d870e:TL37-03": {
+      "code": "TL37-03",
+      "x": 14106.376711840736,
+      "y": 14508.024458599937,
+      "mapId": "aa1b4ec8ce89818d023d1407b77f508deee90c0efe2ecd6a534cfb35b29d870e",
+      "verifiedAt": "2026-12-17T10:11:45.795Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "aa1b4ec8ce89818d023d1407b77f508deee90c0efe2ecd6a534cfb35b29d870e",
+        "ocrVersion": 3
+      },
+      "ath": -0.02599606431220413,
+      "atv": 0.13394144851948656,
+      "scanId": "4934b4c5-2b77-450b-bc9f-f93d990fad0a"
+    },
+    "aa1b4ec8ce89818d023d1407b77f508deee90c0efe2ecd6a534cfb35b29d870e:TL42-11": {
+      "code": "TL42-11",
+      "x": 14942.383452324968,
+      "y": 15106.215215728747,
+      "mapId": "aa1b4ec8ce89818d023d1407b77f508deee90c0efe2ecd6a534cfb35b29d870e",
+      "verifiedAt": "2026-12-17T10:11:49.664Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "aa1b4ec8ce89818d023d1407b77f508deee90c0efe2ecd6a534cfb35b29d870e",
+        "ocrVersion": 3
+      },
+      "ath": 0.0020962713688137077,
+      "atv": 0.1540422379690069,
+      "scanId": "7a0f949d-0521-4b57-a1db-290ae3ed508b"
+    },
+    "aa1b4ec8ce89818d023d1407b77f508deee90c0efe2ecd6a534cfb35b29d870e:TL42-21": {
+      "code": "TL42-21",
+      "x": 14882.244723754151,
+      "y": 15213.96698160261,
+      "mapId": "aa1b4ec8ce89818d023d1407b77f508deee90c0efe2ecd6a534cfb35b29d870e",
+      "verifiedAt": "2026-12-17T10:11:55.938Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "aa1b4ec8ce89818d023d1407b77f508deee90c0efe2ecd6a534cfb35b29d870e",
+        "ocrVersion": 3
+      },
+      "ath": 0.00007542946027269314,
+      "atv": 0.15766297566031226,
+      "scanId": "986d2245-3ceb-4703-9719-8d8faf010428"
+    },
+    "aa1b4ec8ce89818d023d1407b77f508deee90c0efe2ecd6a534cfb35b29d870e:TL44-29": {
+      "code": "TL44-29",
+      "x": 15209.434511849287,
+      "y": 15459.894085569475,
+      "mapId": "aa1b4ec8ce89818d023d1407b77f508deee90c0efe2ecd6a534cfb35b29d870e",
+      "verifiedAt": "2026-12-17T10:12:02.016Z",
+      "source": "user-reviewed",
+      "ocrVersion": 3,
+      "coordinateCalibration": {
+        "method": "flat-projection",
+        "mapId": "aa1b4ec8ce89818d023d1407b77f508deee90c0efe2ecd6a534cfb35b29d870e",
+        "ocrVersion": 3
+      },
+      "ath": 0.0110699889324261,
+      "atv": 0.16592675356860226,
+      "scanId": "5345e9f0-d30e-4771-85fc-39a88f1c92f8"
     }
   },
   "history": [
+    {
+      "at": "2026-12-17T10:12:42.944Z",
+      "action": "stage",
+      "codes": [
+        "TL34-23",
+        "TL34-25",
+        "TĐ2-16",
+        "TL35-47",
+        "KĐ1-48",
+        "TL37-03",
+        "TL44-29",
+        "TL42-21",
+        "TL33-28",
+        "TL33-26",
+        "TL33-22",
+        "HG-289",
+        "HG-285",
+        "TL42-11"
+      ]
+    },
+    {
+      "at": "2026-12-17T10:12:02.016Z",
+      "action": "approve",
+      "codes": [
+        "TL44-29"
+      ]
+    },
+    {
+      "at": "2026-12-17T10:11:55.938Z",
+      "action": "approve",
+      "codes": [
+        "TL42-21"
+      ]
+    },
+    {
+      "at": "2026-12-17T10:11:49.664Z",
+      "action": "approve",
+      "codes": [
+        "TL42-11"
+      ]
+    },
+    {
+      "at": "2026-12-17T10:11:45.796Z",
+      "action": "approve",
+      "codes": [
+        "TL37-03"
+      ]
+    },
+    {
+      "at": "2026-12-17T10:11:38.191Z",
+      "action": "approve",
+      "codes": [
+        "TL35-47"
+      ]
+    },
+    {
+      "at": "2026-12-17T10:11:28.727Z",
+      "action": "approve",
+      "codes": [
+        "TL34-25"
+      ]
+    },
+    {
+      "at": "2026-12-17T10:11:25.443Z",
+      "action": "approve",
+      "codes": [
+        "TL34-23"
+      ]
+    },
+    {
+      "at": "2026-12-17T10:11:18.714Z",
+      "action": "approve",
+      "codes": [
+        "TL33-28"
+      ]
+    },
+    {
+      "at": "2026-12-17T10:11:14.782Z",
+      "action": "approve",
+      "codes": [
+        "TL33-26"
+      ]
+    },
+    {
+      "at": "2026-12-17T10:11:07.039Z",
+      "action": "approve",
+      "codes": [
+        "TL33-22"
+      ]
+    },
+    {
+      "at": "2026-12-17T10:11:04.186Z",
+      "action": "approve",
+      "codes": [
+        "TĐ2-16"
+      ]
+    },
+    {
+      "at": "2026-12-17T10:10:59.314Z",
+      "action": "approve",
+      "codes": [
+        "KĐ1-48"
+      ]
+    },
+    {
+      "at": "2026-12-17T10:09:37.929Z",
+      "action": "approve",
+      "codes": [
+        "HG-289"
+      ]
+    },
+    {
+      "at": "2026-12-17T10:09:33.535Z",
+      "action": "approve",
+      "codes": [
+        "HG-285"
+      ]
+    },
+    {
+      "at": "2026-12-17T08:44:58.637Z",
+      "action": "sync",
+      "pending": 15,
+      "assigned": 670
+    },
+    {
+      "at": "2026-12-17T08:41:19.089Z",
+      "action": "sync",
+      "pending": 0,
+      "assigned": 891
+    },
+    {
+      "at": "2026-12-17T08:41:00.435Z",
+      "action": "stage",
+      "codes": [
+        "AN4-10",
+        "TK-101",
+        "VM-13"
+      ]
+    },
+    {
+      "at": "2026-12-17T08:40:51.303Z",
+      "action": "approve",
+      "codes": [
+        "VM-13"
+      ]
+    },
+    {
+      "at": "2026-12-17T08:40:43.562Z",
+      "action": "approve",
+      "codes": [
+        "TK-101"
+      ]
+    },
+    {
+      "at": "2026-12-17T08:40:40.711Z",
+      "action": "approve",
+      "codes": [
+        "AN4-10"
+      ]
+    },
+    {
+      "at": "2026-12-17T07:34:33.073Z",
+      "action": "sync",
+      "pending": 3,
+      "assigned": 888
+    },
+    {
+      "at": "2026-12-17T07:31:24.987Z",
+      "action": "sync",
+      "pending": 3,
+      "assigned": 888
+    },
+    {
+      "at": "2026-12-17T07:23:40.450Z",
+      "action": "sync",
+      "pending": 3,
+      "assigned": 888
+    },
+    {
+      "at": "2026-12-17T07:21:07.943Z",
+      "action": "sync",
+      "pending": 3,
+      "assigned": 888
+    },
+    {
+      "at": "2026-12-17T07:14:37.371Z",
+      "action": "sync",
+      "pending": 3,
+      "assigned": 888
+    },
+    {
+      "at": "2026-12-03T09:35:46.578Z",
+      "action": "sync",
+      "pending": 44,
+      "assigned": 1205
+    },
+    {
+      "at": "2026-12-03T09:34:18.436Z",
+      "action": "stage",
+      "codes": [
+        "AS61-13",
+        "AS62-13",
+        "AS63-01",
+        "AS63-27",
+        "AS71-19",
+        "AS72-21",
+        "AS72-35",
+        "AS72-41",
+        "AS73-18",
+        "AS73-29",
+        "AS79-19",
+        "AS79-33",
+        "AS79-41",
+        "AS80-09",
+        "AS80-13",
+        "AS80-29",
+        "AS80-31",
+        "AS82-09",
+        "AS82-27",
+        "AS83-21",
+        "AS84-23",
+        "AS85-27",
+        "AS85-31",
+        "AS86-07",
+        "AS86-13",
+        "AS86-15",
+        "AS86-51",
+        "TL-30",
+        "TL2-53",
+        "TL3-39",
+        "TL3A-29",
+        "TL3A-35",
+        "TL5-09",
+        "TL5-13",
+        "TL5-21",
+        "TL6-23",
+        "TL6-37",
+        "TL6-53",
+        "TL6-100",
+        "TL7-10",
+        "TL7-114",
+        "TL8-10",
+        "TL8-104",
+        "TL11-13",
+        "TL11-29",
+        "TL11-107",
+        "TL11-123",
+        "TL11-126",
+        "TL12-26",
+        "TL12-46"
+      ]
+    },
+    {
+      "at": "2026-12-03T09:32:34.757Z",
+      "action": "approve",
+      "codes": [
+        "TL38-16"
+      ]
+    },
+    {
+      "at": "2026-12-03T09:32:26.693Z",
+      "action": "approve",
+      "codes": [
+        "TL14-80"
+      ]
+    },
+    {
+      "at": "2026-12-03T09:32:24.709Z",
+      "action": "approve",
+      "codes": [
+        "TL14-58"
+      ]
+    },
+    {
+      "at": "2026-12-03T09:32:20.365Z",
+      "action": "approve",
+      "codes": [
+        "TL14-50"
+      ]
+    },
+    {
+      "at": "2026-12-03T09:32:18.389Z",
+      "action": "approve",
+      "codes": [
+        "AS84-23"
+      ]
+    },
+    {
+      "at": "2026-12-03T09:32:15.564Z",
+      "action": "approve",
+      "codes": [
+        "AS83-21"
+      ]
+    },
+    {
+      "at": "2026-12-03T09:32:13.309Z",
+      "action": "approve",
+      "codes": [
+        "AS82-27"
+      ]
+    },
+    {
+      "at": "2026-12-03T09:32:11.269Z",
+      "action": "approve",
+      "codes": [
+        "AS82-09"
+      ]
+    },
+    {
+      "at": "2026-12-03T09:32:09.044Z",
+      "action": "approve",
+      "codes": [
+        "AS80-31"
+      ]
+    },
+    {
+      "at": "2026-12-03T09:32:06.493Z",
+      "action": "approve",
+      "codes": [
+        "AS80-29"
+      ]
+    },
+    {
+      "at": "2026-12-03T09:32:03.589Z",
+      "action": "approve",
+      "codes": [
+        "AS80-13"
+      ]
+    },
+    {
+      "at": "2026-12-03T09:32:01.428Z",
+      "action": "approve",
+      "codes": [
+        "AS80-09"
+      ]
+    },
+    {
+      "at": "2026-12-03T09:31:59.029Z",
+      "action": "approve",
+      "codes": [
+        "AS79-41"
+      ]
+    },
+    {
+      "at": "2026-12-03T09:31:53.885Z",
+      "action": "approve",
+      "codes": [
+        "AS79-33"
+      ]
+    },
+    {
+      "at": "2026-12-03T09:31:51.197Z",
+      "action": "approve",
+      "codes": [
+        "AS79-19"
+      ]
+    },
+    {
+      "at": "2026-12-03T09:31:47.501Z",
+      "action": "approve",
+      "codes": [
+        "TL14-18"
+      ]
+    },
+    {
+      "at": "2026-12-03T09:31:45.469Z",
+      "action": "approve",
+      "codes": [
+        "TL14-04"
+      ]
+    },
+    {
+      "at": "2026-12-03T09:31:43.406Z",
+      "action": "approve",
+      "codes": [
+        "TL12A-95"
+      ]
+    },
+    {
+      "at": "2026-12-03T09:31:31.350Z",
+      "action": "approve",
+      "codes": [
+        "TL12A-95"
+      ]
+    },
+    {
+      "at": "2026-12-03T09:31:28.671Z",
+      "action": "approve",
+      "codes": [
+        "TL12A-53"
+      ]
+    },
+    {
+      "at": "2026-12-03T09:31:25.623Z",
+      "action": "approve",
+      "codes": [
+        "TL12A-27"
+      ]
+    },
+    {
+      "at": "2026-12-03T09:31:15.038Z",
+      "action": "approve",
+      "codes": [
+        "TL12A-27"
+      ]
+    },
+    {
+      "at": "2026-12-03T09:31:11.783Z",
+      "action": "approve",
+      "codes": [
+        "TL12A-25"
+      ]
+    },
+    {
+      "at": "2026-12-03T09:31:01.430Z",
+      "action": "approve",
+      "codes": [
+        "TL12-85"
+      ]
+    },
+    {
+      "at": "2026-12-03T09:30:58.310Z",
+      "action": "approve",
+      "codes": [
+        "TL12-46"
+      ]
+    },
+    {
+      "at": "2026-12-03T09:30:54.166Z",
+      "action": "approve",
+      "codes": [
+        "TL11-29"
+      ]
+    },
+    {
+      "at": "2026-12-03T09:30:51.982Z",
+      "action": "approve",
+      "codes": [
+        "TL11-13"
+      ]
+    },
+    {
+      "at": "2026-12-03T09:30:49.646Z",
+      "action": "approve",
+      "codes": [
+        "TL8-10"
+      ]
+    },
+    {
+      "at": "2026-12-03T09:30:46.414Z",
+      "action": "approve",
+      "codes": [
+        "TL7-10"
+      ]
+    },
+    {
+      "at": "2026-12-03T09:30:44.268Z",
+      "action": "approve",
+      "codes": [
+        "AS86-51"
+      ]
+    },
+    {
+      "at": "2026-12-03T09:30:42.188Z",
+      "action": "approve",
+      "codes": [
+        "AS86-15"
+      ]
+    },
+    {
+      "at": "2026-12-03T09:30:39.531Z",
+      "action": "approve",
+      "codes": [
+        "AS86-13"
+      ]
+    },
+    {
+      "at": "2026-12-03T09:30:35.772Z",
+      "action": "approve",
+      "codes": [
+        "AS86-07"
+      ]
+    },
+    {
+      "at": "2026-12-03T09:30:30.291Z",
+      "action": "approve",
+      "codes": [
+        "AS86-07"
+      ]
+    },
+    {
+      "at": "2026-12-03T09:30:28.244Z",
+      "action": "approve",
+      "codes": [
+        "AS85-31"
+      ]
+    },
+    {
+      "at": "2026-12-03T09:30:25.804Z",
+      "action": "approve",
+      "codes": [
+        "AS85-27"
+      ]
+    },
+    {
+      "at": "2026-12-03T08:47:12.003Z",
+      "action": "approve",
+      "codes": [
+        "TL15-03"
+      ]
+    },
+    {
+      "at": "2026-12-03T08:47:09.962Z",
+      "action": "approve",
+      "codes": [
+        "TL14-100"
+      ]
+    },
+    {
+      "at": "2026-12-03T08:47:07.746Z",
+      "action": "approve",
+      "codes": [
+        "TL14-14"
+      ]
+    },
+    {
+      "at": "2026-12-03T08:47:05.708Z",
+      "action": "approve",
+      "codes": [
+        "TL12A-133"
+      ]
+    },
+    {
+      "at": "2026-12-03T08:46:56.987Z",
+      "action": "approve",
+      "codes": [
+        "TL12A-97"
+      ]
+    },
+    {
+      "at": "2026-12-03T08:46:54.724Z",
+      "action": "approve",
+      "codes": [
+        "TL12A-23"
+      ]
+    },
+    {
+      "at": "2026-12-03T08:46:51.683Z",
+      "action": "approve",
+      "codes": [
+        "TL12A-17"
+      ]
+    },
+    {
+      "at": "2026-12-03T08:46:49.371Z",
+      "action": "approve",
+      "codes": [
+        "TL12A-15"
+      ]
+    },
+    {
+      "at": "2026-12-03T08:46:46.771Z",
+      "action": "approve",
+      "codes": [
+        "TL12-140"
+      ]
+    },
+    {
+      "at": "2026-12-03T08:46:44.716Z",
+      "action": "approve",
+      "codes": [
+        "TL12-108"
+      ]
+    },
+    {
+      "at": "2026-12-03T08:46:41.130Z",
+      "action": "approve",
+      "codes": [
+        "TL12-26"
+      ]
+    },
+    {
+      "at": "2026-12-03T08:46:38.962Z",
+      "action": "approve",
+      "codes": [
+        "TL11-126"
+      ]
+    },
+    {
+      "at": "2026-12-03T08:46:36.851Z",
+      "action": "approve",
+      "codes": [
+        "TL11-123"
+      ]
+    },
+    {
+      "at": "2026-12-03T08:46:34.531Z",
+      "action": "approve",
+      "codes": [
+        "TL11-107"
+      ]
+    },
+    {
+      "at": "2026-12-03T08:46:32.194Z",
+      "action": "approve",
+      "codes": [
+        "TL8-104"
+      ]
+    },
+    {
+      "at": "2026-12-03T08:46:30.226Z",
+      "action": "approve",
+      "codes": [
+        "TL7-114"
+      ]
+    },
+    {
+      "at": "2026-12-03T08:46:28.322Z",
+      "action": "approve",
+      "codes": [
+        "TL6-100"
+      ]
+    },
+    {
+      "at": "2026-12-03T08:46:26.050Z",
+      "action": "approve",
+      "codes": [
+        "TL6-53"
+      ]
+    },
+    {
+      "at": "2026-12-03T08:46:23.714Z",
+      "action": "approve",
+      "codes": [
+        "TL6-37"
+      ]
+    },
+    {
+      "at": "2026-12-03T08:46:21.834Z",
+      "action": "approve",
+      "codes": [
+        "TL6-23"
+      ]
+    },
+    {
+      "at": "2026-12-03T08:46:19.371Z",
+      "action": "approve",
+      "codes": [
+        "TL5-21"
+      ]
+    },
+    {
+      "at": "2026-12-03T08:46:17.474Z",
+      "action": "approve",
+      "codes": [
+        "TL5-13"
+      ]
+    },
+    {
+      "at": "2026-12-03T08:46:15.466Z",
+      "action": "approve",
+      "codes": [
+        "TL5-09"
+      ]
+    },
+    {
+      "at": "2026-12-03T08:46:13.266Z",
+      "action": "approve",
+      "codes": [
+        "TL3A-35"
+      ]
+    },
+    {
+      "at": "2026-12-03T08:46:11.106Z",
+      "action": "approve",
+      "codes": [
+        "TL3A-29"
+      ]
+    },
+    {
+      "at": "2026-12-03T08:46:08.955Z",
+      "action": "approve",
+      "codes": [
+        "TL3-39"
+      ]
+    },
+    {
+      "at": "2026-12-03T08:46:04.810Z",
+      "action": "approve",
+      "codes": [
+        "TL2-53"
+      ]
+    },
+    {
+      "at": "2026-12-03T08:45:59.242Z",
+      "action": "approve",
+      "codes": [
+        "TL-30"
+      ]
+    },
+    {
+      "at": "2026-12-03T08:45:47.618Z",
+      "action": "approve",
+      "codes": [
+        "AS73-29"
+      ]
+    },
+    {
+      "at": "2026-12-03T08:45:45.266Z",
+      "action": "approve",
+      "codes": [
+        "AS73-18"
+      ]
+    },
+    {
+      "at": "2026-12-03T08:45:42.594Z",
+      "action": "approve",
+      "codes": [
+        "AS72-41"
+      ]
+    },
+    {
+      "at": "2026-12-03T08:45:39.299Z",
+      "action": "approve",
+      "codes": [
+        "AS72-35"
+      ]
+    },
+    {
+      "at": "2026-12-03T08:45:36.914Z",
+      "action": "approve",
+      "codes": [
+        "AS72-21"
+      ]
+    },
+    {
+      "at": "2026-12-03T08:45:34.122Z",
+      "action": "approve",
+      "codes": [
+        "AS71-19"
+      ]
+    },
+    {
+      "at": "2026-12-03T08:45:31.881Z",
+      "action": "approve",
+      "codes": [
+        "AS63-27"
+      ]
+    },
+    {
+      "at": "2026-12-03T08:45:28.786Z",
+      "action": "approve",
+      "codes": [
+        "AS63-01"
+      ]
+    },
+    {
+      "at": "2026-12-03T08:45:22.315Z",
+      "action": "approve",
+      "codes": [
+        "AS62-13"
+      ]
+    },
+    {
+      "at": "2026-12-03T08:45:20.114Z",
+      "action": "approve",
+      "codes": [
+        "AS61-13"
+      ]
+    },
+    {
+      "at": "2026-12-03T08:11:58.859Z",
+      "action": "sync",
+      "pending": 92,
+      "assigned": 1155
+    },
+    {
+      "at": "2026-12-03T08:11:36.329Z",
+      "action": "sync",
+      "pending": 112,
+      "assigned": 1694
+    },
+    {
+      "at": "2026-12-03T08:09:58.149Z",
+      "action": "stage",
+      "codes": [
+        "BM7-50",
+        "BM12-28",
+        "BM15-24",
+        "BM15-26",
+        "BM15-41",
+        "BM18-38",
+        "BM18-62",
+        "BM59-46",
+        "BM65-11",
+        "BM66-37",
+        "BM67-24",
+        "BM67-45",
+        "BM73-40",
+        "BM77-33",
+        "BM79-23",
+        "BM81-28",
+        "BM81-40",
+        "BM84-23",
+        "NĐ1-154",
+        "NĐ1-162",
+        "NĐ1-166",
+        "NĐ1-172",
+        "NĐ1-178",
+        "NĐ1-186",
+        "NĐ1-210",
+        "NĐ3-83",
+        "NĐ5-08",
+        "NĐ5-10",
+        "NĐ5-20",
+        "TĐ3-14",
+        "TĐ4-18",
+        "TĐ41-08",
+        "TĐ42-22",
+        "TĐ43-01",
+        "TĐ43-04",
+        "TĐ45-04",
+        "TĐ45-18",
+        "TĐ45-22",
+        "TĐ54-14",
+        "TĐ55-26"
+      ]
+    },
+    {
+      "at": "2026-12-03T08:08:19.680Z",
+      "action": "approve",
+      "codes": [
+        "TĐ45-22"
+      ]
+    },
+    {
+      "at": "2026-12-03T08:08:17.984Z",
+      "action": "approve",
+      "codes": [
+        "TĐ45-18"
+      ]
+    },
+    {
+      "at": "2026-12-03T08:08:15.865Z",
+      "action": "approve",
+      "codes": [
+        "TĐ45-04"
+      ]
+    },
+    {
+      "at": "2026-12-03T08:08:12.741Z",
+      "action": "approve",
+      "codes": [
+        "TĐ43-04"
+      ]
+    },
+    {
+      "at": "2026-12-03T08:08:10.654Z",
+      "action": "approve",
+      "codes": [
+        "TĐ43-01"
+      ]
+    },
+    {
+      "at": "2026-12-03T08:08:08.589Z",
+      "action": "approve",
+      "codes": [
+        "TĐ42-22"
+      ]
+    },
+    {
+      "at": "2026-12-03T08:08:06.253Z",
+      "action": "approve",
+      "codes": [
+        "TĐ41-08"
+      ]
+    },
+    {
+      "at": "2026-12-03T08:08:04.094Z",
+      "action": "approve",
+      "codes": [
+        "NĐ3-83"
+      ]
+    },
+    {
+      "at": "2026-12-03T08:08:00.901Z",
+      "action": "approve",
+      "codes": [
+        "NĐ1-210"
+      ]
+    },
+    {
+      "at": "2026-12-03T08:07:58.501Z",
+      "action": "approve",
+      "codes": [
+        "NĐ1-186"
+      ]
+    },
+    {
+      "at": "2026-12-03T08:07:55.909Z",
+      "action": "approve",
+      "codes": [
+        "NĐ1-178"
+      ]
+    },
+    {
+      "at": "2026-12-03T08:07:53.470Z",
+      "action": "approve",
+      "codes": [
+        "NĐ1-172"
+      ]
+    },
+    {
+      "at": "2026-12-03T08:07:50.942Z",
+      "action": "approve",
+      "codes": [
+        "NĐ1-166"
+      ]
+    },
+    {
+      "at": "2026-12-03T08:07:48.590Z",
+      "action": "approve",
+      "codes": [
+        "NĐ1-162"
+      ]
+    },
+    {
+      "at": "2026-12-03T08:07:46.270Z",
+      "action": "approve",
+      "codes": [
+        "NĐ1-154"
+      ]
+    },
+    {
+      "at": "2026-12-03T08:07:42.126Z",
+      "action": "approve",
+      "codes": [
+        "BM67-45"
+      ]
+    },
+    {
+      "at": "2026-12-03T08:07:37.726Z",
+      "action": "approve",
+      "codes": [
+        "BM66-37"
+      ]
+    },
+    {
+      "at": "2026-12-03T07:19:48.979Z",
+      "action": "approve",
+      "codes": [
+        "TĐ54-14"
+      ]
+    },
+    {
+      "at": "2026-12-03T07:19:46.899Z",
+      "action": "approve",
+      "codes": [
+        "TĐ55-26"
+      ]
+    },
+    {
+      "at": "2026-12-03T07:19:33.924Z",
+      "action": "approve",
+      "codes": [
+        "NĐ5-20"
+      ]
+    },
+    {
+      "at": "2026-12-03T07:19:31.491Z",
+      "action": "approve",
+      "codes": [
+        "NĐ5-10"
+      ]
+    },
+    {
+      "at": "2026-12-03T07:19:28.970Z",
+      "action": "approve",
+      "codes": [
+        "NĐ5-08"
+      ]
+    },
+    {
+      "at": "2026-12-03T07:14:25.563Z",
+      "action": "approve",
+      "codes": [
+        "BM18-38"
+      ]
+    },
+    {
+      "at": "2026-12-03T07:07:05.888Z",
+      "action": "approve",
+      "codes": [
+        "BM15-41"
+      ]
+    },
+    {
+      "at": "2026-12-03T06:57:26.100Z",
+      "action": "approve",
+      "codes": [
+        "BM15-26"
+      ]
+    },
+    {
+      "at": "2026-12-03T06:57:14.404Z",
+      "action": "approve",
+      "codes": [
+        "BM15-24"
+      ]
+    },
+    {
+      "at": "2026-12-03T04:10:09.576Z",
+      "action": "approve",
+      "codes": [
+        "BM59-46"
+      ]
+    },
+    {
+      "at": "2026-12-03T04:10:05.784Z",
+      "action": "approve",
+      "codes": [
+        "BM65-11"
+      ]
+    },
+    {
+      "at": "2026-12-03T04:09:59.648Z",
+      "action": "approve",
+      "codes": [
+        "BM73-40"
+      ]
+    },
+    {
+      "at": "2026-12-03T04:09:56.928Z",
+      "action": "approve",
+      "codes": [
+        "BM77-33"
+      ]
+    },
+    {
+      "at": "2026-12-03T04:09:54.145Z",
+      "action": "approve",
+      "codes": [
+        "BM67-24"
+      ]
+    },
+    {
+      "at": "2026-12-03T04:09:45.057Z",
+      "action": "approve",
+      "codes": [
+        "TĐ4-18"
+      ]
+    },
+    {
+      "at": "2026-12-03T04:09:41.953Z",
+      "action": "approve",
+      "codes": [
+        "TĐ3-14"
+      ]
+    },
+    {
+      "at": "2026-12-03T04:09:28.017Z",
+      "action": "approve",
+      "codes": [
+        "BM79-23"
+      ]
+    },
+    {
+      "at": "2026-12-03T04:09:21.888Z",
+      "action": "approve",
+      "codes": [
+        "BM84-23"
+      ]
+    },
+    {
+      "at": "2026-12-03T04:09:18.353Z",
+      "action": "approve",
+      "codes": [
+        "BM81-40"
+      ]
+    },
+    {
+      "at": "2026-12-03T04:09:15.417Z",
+      "action": "approve",
+      "codes": [
+        "BM81-28"
+      ]
+    },
+    {
+      "at": "2026-12-03T04:09:05.097Z",
+      "action": "approve",
+      "codes": [
+        "BM18-62"
+      ]
+    },
+    {
+      "at": "2026-12-03T04:08:47.417Z",
+      "action": "approve",
+      "codes": [
+        "BM18-62"
+      ]
+    },
+    {
+      "at": "2026-12-03T04:08:44.857Z",
+      "action": "approve",
+      "codes": [
+        "BM12-28"
+      ]
+    },
+    {
+      "at": "2026-12-03T04:08:36.546Z",
+      "action": "approve",
+      "codes": [
+        "BM7-50"
+      ]
+    },
+    {
+      "at": "2026-12-03T04:08:09.400Z",
+      "action": "sync",
+      "pending": 140,
+      "assigned": 1654
+    },
+    {
+      "at": "2026-12-03T03:16:54.311Z",
+      "action": "sync",
+      "pending": 139,
+      "assigned": 1654
+    },
+    {
+      "at": "2026-12-03T03:16:24.832Z",
+      "action": "save",
+      "codes": [
+        "BM22-57"
+      ]
+    },
+    {
+      "at": "2026-12-03T03:15:57.064Z",
+      "action": "stage",
+      "codes": [
+        "BM22-57"
+      ]
+    },
+    {
+      "at": "2026-12-03T03:15:46.280Z",
+      "action": "save",
+      "codes": [
+        "BM11-37"
+      ]
+    },
+    {
+      "at": "2026-12-03T03:15:34.734Z",
+      "action": "stage",
+      "codes": [
+        "BM11-37"
+      ]
+    },
+    {
+      "at": "2026-12-03T03:14:49.833Z",
+      "action": "sync",
+      "pending": 141,
+      "assigned": 1652
+    },
+    {
+      "at": "2026-12-03T03:13:39.334Z",
+      "action": "sync",
+      "pending": 154,
+      "assigned": 1639
+    },
+    {
+      "at": "2026-12-03T03:12:39.183Z",
+      "action": "sync",
+      "pending": 155,
+      "assigned": 1638
+    },
+    {
+      "at": "2026-12-03T03:10:54.902Z",
+      "action": "stage",
+      "codes": [
+        "BM1-04",
+        "BM1-140",
+        "BM2-21"
+      ]
+    },
+    {
+      "at": "2026-12-03T03:10:37.971Z",
+      "action": "sync",
+      "pending": 158,
+      "assigned": 1635
+    },
+    {
+      "at": "2026-12-03T03:03:39.715Z",
+      "action": "approve",
+      "codes": [
+        "BM8-32"
+      ]
+    },
+    {
+      "at": "2026-12-03T03:03:31.988Z",
+      "action": "approve",
+      "codes": [
+        "BM7-35"
+      ]
+    },
+    {
+      "at": "2026-12-03T02:28:20.130Z",
+      "action": "approve",
+      "codes": [
+        "BM6-46"
+      ]
+    },
+    {
+      "at": "2026-12-03T02:13:26.089Z",
+      "action": "approve",
+      "codes": [
+        "BM11-37"
+      ]
+    },
+    {
+      "at": "2026-12-03T02:13:23.864Z",
+      "action": "approve",
+      "codes": [
+        "BM11-35"
+      ]
+    },
+    {
+      "at": "2026-12-03T02:13:21.801Z",
+      "action": "approve",
+      "codes": [
+        "BM11-33"
+      ]
+    },
+    {
+      "at": "2026-12-03T02:13:18.338Z",
+      "action": "approve",
+      "codes": [
+        "BM11-21"
+      ]
+    },
+    {
+      "at": "2026-12-03T02:13:13.642Z",
+      "action": "approve",
+      "codes": [
+        "BM6-06"
+      ]
+    },
+    {
+      "at": "2026-12-03T02:07:47.544Z",
+      "action": "approve",
+      "codes": [
+        "BM4-32"
+      ]
+    },
+    {
+      "at": "2026-12-03T02:07:26.488Z",
+      "action": "approve",
+      "codes": [
+        "BM4-32"
+      ]
+    },
+    {
+      "at": "2026-12-03T02:07:20.745Z",
+      "action": "approve",
+      "codes": [
+        "BM2-23"
+      ]
+    },
+    {
+      "at": "2026-12-03T02:07:14.258Z",
+      "action": "approve",
+      "codes": [
+        "BM2-21"
+      ]
+    },
+    {
+      "at": "2026-12-03T02:06:57.032Z",
+      "action": "approve",
+      "codes": [
+        "BM8-48"
+      ]
+    },
+    {
+      "at": "2026-12-03T02:06:54.720Z",
+      "action": "approve",
+      "codes": [
+        "BM8-44"
+      ]
+    },
+    {
+      "at": "2026-12-03T02:06:35.441Z",
+      "action": "approve",
+      "codes": [
+        "BM22-57"
+      ]
+    },
+    {
+      "at": "2026-12-03T02:06:32.194Z",
+      "action": "approve",
+      "codes": [
+        "BM1-140"
+      ]
+    },
+    {
+      "at": "2026-12-03T01:59:27.424Z",
+      "action": "approve",
+      "codes": [
+        "BM1-04"
+      ]
+    },
+    {
+      "at": "2026-12-03T01:59:03.960Z",
+      "action": "approve",
+      "codes": [
+        "BM6-13"
+      ]
+    },
+    {
+      "at": "2026-12-03T01:58:59.008Z",
+      "action": "approve",
+      "codes": [
+        "BM7-19"
+      ]
+    },
+    {
+      "at": "2026-12-03T01:58:54.225Z",
+      "action": "approve",
+      "codes": [
+        "BM8-18"
+      ]
+    },
+    {
+      "at": "2026-12-03T01:58:51.425Z",
+      "action": "approve",
+      "codes": [
+        "BM7-19"
+      ]
+    },
+    {
+      "at": "2026-12-03T01:58:48.408Z",
+      "action": "approve",
+      "codes": [
+        "BM8-18"
+      ]
+    },
+    {
+      "at": "2026-12-03T01:42:21.921Z",
+      "action": "sync",
+      "pending": 155,
+      "assigned": 1635
+    },
+    {
+      "at": "2026-12-01T02:32:08.332Z",
+      "action": "sync",
+      "pending": 118,
+      "assigned": 1635
+    },
+    {
+      "at": "2026-12-01T02:25:14.338Z",
+      "action": "approve",
+      "codes": [
+        "BM8-32"
+      ]
+    },
+    {
+      "at": "2026-12-01T02:20:36.842Z",
+      "action": "approve",
+      "codes": [
+        "BM7-35"
+      ]
+    },
+    {
+      "at": "2026-12-01T02:20:26.082Z",
+      "action": "approve",
+      "codes": [
+        "BM6-46"
+      ]
+    },
+    {
+      "at": "2026-12-01T02:20:20.330Z",
+      "action": "approve",
+      "codes": [
+        "BM6-06"
+      ]
+    },
+    {
+      "at": "2026-12-01T02:20:10.443Z",
+      "action": "approve",
+      "codes": [
+        "BM4-32"
+      ]
+    },
+    {
+      "at": "2026-12-01T02:19:55.314Z",
+      "action": "approve",
+      "codes": [
+        "BM2-23"
+      ]
+    },
+    {
+      "at": "2026-12-01T02:12:14.603Z",
+      "action": "approve",
+      "codes": [
+        "BM2-21"
+      ]
+    },
+    {
+      "at": "2026-12-01T02:12:05.507Z",
+      "action": "approve",
+      "codes": [
+        "BM1-140"
+      ]
+    },
+    {
+      "at": "2026-12-01T02:11:58.070Z",
+      "action": "approve",
+      "codes": [
+        "BM1-04"
+      ]
+    },
+    {
+      "at": "2026-12-01T01:41:48.144Z",
+      "action": "sync",
+      "pending": 113,
+      "assigned": 1635
+    },
+    {
+      "at": "2026-11-30T07:43:25.691Z",
+      "action": "sync",
+      "pending": 43,
+      "assigned": 1138
+    },
+    {
+      "at": "2026-11-30T07:43:18.107Z",
+      "action": "save",
+      "codes": [
+        "AS71-15"
+      ]
+    },
+    {
+      "at": "2026-11-30T07:43:14.005Z",
+      "action": "stage",
+      "codes": [
+        "AS71-15"
+      ]
+    },
+    {
+      "at": "2026-11-30T07:43:10.233Z",
+      "action": "approve",
+      "codes": [
+        "AS71-15"
+      ]
+    },
+    {
+      "at": "2026-11-30T07:43:09.520Z",
+      "action": "sync",
+      "pending": 44,
+      "assigned": 1137
+    },
+    {
+      "at": "2026-11-30T07:39:40.657Z",
+      "action": "approve",
+      "codes": [
+        "AS71-15"
+      ]
+    },
+    {
+      "at": "2026-11-30T07:39:39.999Z",
+      "action": "sync",
+      "pending": 44,
+      "assigned": 1137
+    },
+    {
+      "at": "2026-11-30T07:36:31.207Z",
+      "action": "sync",
+      "pending": 42,
+      "assigned": 1137
+    },
+    {
+      "at": "2026-11-23T02:52:50.280Z",
+      "action": "approve",
+      "codes": [
+        "TL-915"
+      ]
+    },
+    {
+      "at": "2026-11-23T02:52:41.336Z",
+      "action": "approve",
+      "codes": [
+        "TL-955"
+      ]
+    },
+    {
+      "at": "2026-11-23T02:48:23.505Z",
+      "action": "approve",
+      "codes": [
+        "TL-915"
+      ]
+    },
+    {
+      "at": "2026-11-23T02:42:14.898Z",
+      "action": "approve",
+      "codes": [
+        "VN62-06"
+      ]
+    },
+    {
+      "at": "2026-11-23T02:37:29.515Z",
+      "action": "approve",
+      "codes": [
+        "VN66-19"
+      ]
+    },
+    {
+      "at": "2026-11-23T02:28:12.580Z",
+      "action": "approve",
+      "codes": [
+        "TL-87"
+      ]
+    },
+    {
+      "at": "2026-11-23T02:23:06.236Z",
+      "action": "approve",
+      "codes": [
+        "TL-125"
+      ]
+    },
+    {
+      "at": "2026-11-23T02:16:44.101Z",
+      "action": "sync",
+      "pending": 24,
+      "assigned": 1032
+    },
     {
       "at": "2026-11-20T02:42:15.918Z",
       "action": "sync",
@@ -7604,1729 +11701,6 @@
       "action": "approve",
       "codes": [
         "TH16-17"
-      ]
-    },
-    {
-      "at": "2026-11-12T07:09:42.227Z",
-      "action": "approve",
-      "codes": [
-        "MT12-27"
-      ]
-    },
-    {
-      "at": "2026-11-12T07:09:41.194Z",
-      "action": "approve",
-      "codes": [
-        "MT12-17"
-      ]
-    },
-    {
-      "at": "2026-11-12T07:09:40.159Z",
-      "action": "approve",
-      "codes": [
-        "MT12-03"
-      ]
-    },
-    {
-      "at": "2026-11-12T07:09:37.100Z",
-      "action": "approve",
-      "codes": [
-        "TH15B-29"
-      ]
-    },
-    {
-      "at": "2026-11-12T07:09:36.062Z",
-      "action": "approve",
-      "codes": [
-        "TH15B-25"
-      ]
-    },
-    {
-      "at": "2026-11-12T07:09:35.018Z",
-      "action": "approve",
-      "codes": [
-        "TH15B-23"
-      ]
-    },
-    {
-      "at": "2026-11-12T07:09:33.978Z",
-      "action": "approve",
-      "codes": [
-        "TH15B-21"
-      ]
-    },
-    {
-      "at": "2026-11-12T07:09:32.923Z",
-      "action": "approve",
-      "codes": [
-        "TH15-10"
-      ]
-    },
-    {
-      "at": "2026-11-12T07:09:31.879Z",
-      "action": "approve",
-      "codes": [
-        "TH15-08"
-      ]
-    },
-    {
-      "at": "2026-11-12T07:08:06.966Z",
-      "action": "save",
-      "codes": [
-        "AS8A-64",
-        "AS9-99",
-        "AS10-129",
-        "BM17-14",
-        "BM17-20",
-        "BM17-24"
-      ]
-    },
-    {
-      "at": "2026-11-12T07:07:56.515Z",
-      "action": "stage",
-      "codes": [
-        "AS8A-64",
-        "AS9-99",
-        "AS10-129",
-        "BM17-14",
-        "BM17-20",
-        "BM17-24"
-      ]
-    },
-    {
-      "at": "2026-11-12T07:07:36.195Z",
-      "action": "approve",
-      "codes": [
-        "BM17-24"
-      ]
-    },
-    {
-      "at": "2026-11-12T07:07:35.133Z",
-      "action": "approve",
-      "codes": [
-        "BM17-20"
-      ]
-    },
-    {
-      "at": "2026-11-12T07:07:34.053Z",
-      "action": "approve",
-      "codes": [
-        "BM17-14"
-      ]
-    },
-    {
-      "at": "2026-11-12T07:07:32.977Z",
-      "action": "approve",
-      "codes": [
-        "AS10-129"
-      ]
-    },
-    {
-      "at": "2026-11-12T07:07:31.918Z",
-      "action": "approve",
-      "codes": [
-        "AS9-99"
-      ]
-    },
-    {
-      "at": "2026-11-12T07:07:30.850Z",
-      "action": "approve",
-      "codes": [
-        "AS8A-64"
-      ]
-    },
-    {
-      "at": "2026-11-12T07:02:55.053Z",
-      "action": "save",
-      "codes": [
-        "MT5-14",
-        "MT5-32",
-        "MT6-13",
-        "MT6-21",
-        "MT9-24",
-        "MT17-49",
-        "MT20-02",
-        "ST-16",
-        "ST-83",
-        "TH5-59",
-        "TH6-93",
-        "TH8-39",
-        "TH8A-79",
-        "TH8A-81",
-        "TH8A-83",
-        "TH8A-85",
-        "TH8A-123",
-        "TH8A-165",
-        "TH16-15",
-        "TH16-19",
-        "TH18-33"
-      ]
-    },
-    {
-      "at": "2026-11-12T07:02:21.299Z",
-      "action": "stage",
-      "codes": [
-        "MT5-14",
-        "MT5-32",
-        "MT6-13",
-        "MT6-21",
-        "MT9-24",
-        "MT17-49",
-        "MT20-02",
-        "ST-16",
-        "ST-83",
-        "TH5-59",
-        "TH6-93",
-        "TH8-39",
-        "TH8A-79",
-        "TH8A-81",
-        "TH8A-83",
-        "TH8A-85",
-        "TH8A-123",
-        "TH8A-165",
-        "TH16-15",
-        "TH16-19",
-        "TH18-33"
-      ]
-    },
-    {
-      "at": "2026-11-12T07:01:23.756Z",
-      "action": "approve",
-      "codes": [
-        "TH18-33"
-      ]
-    },
-    {
-      "at": "2026-11-12T07:01:22.709Z",
-      "action": "approve",
-      "codes": [
-        "TH16-19"
-      ]
-    },
-    {
-      "at": "2026-11-12T07:01:21.673Z",
-      "action": "approve",
-      "codes": [
-        "TH16-15"
-      ]
-    },
-    {
-      "at": "2026-11-12T07:01:20.642Z",
-      "action": "approve",
-      "codes": [
-        "TH8A-165"
-      ]
-    },
-    {
-      "at": "2026-11-12T07:01:19.610Z",
-      "action": "approve",
-      "codes": [
-        "TH8A-123"
-      ]
-    },
-    {
-      "at": "2026-11-12T07:01:18.582Z",
-      "action": "approve",
-      "codes": [
-        "TH8A-85"
-      ]
-    },
-    {
-      "at": "2026-11-12T07:01:17.546Z",
-      "action": "approve",
-      "codes": [
-        "TH8A-83"
-      ]
-    },
-    {
-      "at": "2026-11-12T07:01:16.486Z",
-      "action": "approve",
-      "codes": [
-        "TH8A-81"
-      ]
-    },
-    {
-      "at": "2026-11-12T07:01:15.461Z",
-      "action": "approve",
-      "codes": [
-        "TH8A-79"
-      ]
-    },
-    {
-      "at": "2026-11-12T07:01:14.422Z",
-      "action": "approve",
-      "codes": [
-        "TH8-39"
-      ]
-    },
-    {
-      "at": "2026-11-12T07:01:13.393Z",
-      "action": "approve",
-      "codes": [
-        "TH6-93"
-      ]
-    },
-    {
-      "at": "2026-11-12T07:01:12.358Z",
-      "action": "approve",
-      "codes": [
-        "TH5-59"
-      ]
-    },
-    {
-      "at": "2026-11-12T07:01:11.338Z",
-      "action": "approve",
-      "codes": [
-        "ST-83"
-      ]
-    },
-    {
-      "at": "2026-11-12T07:01:10.300Z",
-      "action": "approve",
-      "codes": [
-        "ST-16"
-      ]
-    },
-    {
-      "at": "2026-11-12T07:01:09.255Z",
-      "action": "approve",
-      "codes": [
-        "MT20-02"
-      ]
-    },
-    {
-      "at": "2026-11-12T07:01:08.214Z",
-      "action": "approve",
-      "codes": [
-        "MT17-49"
-      ]
-    },
-    {
-      "at": "2026-11-12T07:01:07.172Z",
-      "action": "approve",
-      "codes": [
-        "MT9-24"
-      ]
-    },
-    {
-      "at": "2026-11-12T07:01:06.131Z",
-      "action": "approve",
-      "codes": [
-        "MT6-21"
-      ]
-    },
-    {
-      "at": "2026-11-12T07:01:05.094Z",
-      "action": "approve",
-      "codes": [
-        "MT6-13"
-      ]
-    },
-    {
-      "at": "2026-11-12T07:01:04.037Z",
-      "action": "approve",
-      "codes": [
-        "MT5-32"
-      ]
-    },
-    {
-      "at": "2026-11-12T07:01:03.003Z",
-      "action": "approve",
-      "codes": [
-        "MT5-14"
-      ]
-    },
-    {
-      "at": "2026-11-12T06:58:35.720Z",
-      "action": "save",
-      "codes": [
-        "MT6-25",
-        "MT9-22",
-        "MT9-26",
-        "MT9-28",
-        "MT19-25",
-        "MT19-31",
-        "MT21-04",
-        "ST-24",
-        "ST-49",
-        "ST-71",
-        "TH2-46",
-        "TH5-73",
-        "TH5-84",
-        "TH6-89",
-        "TH6-178",
-        "TH6-190",
-        "TH6-192",
-        "TH6-194",
-        "TH8-29",
-        "TH8-57",
-        "TH8-159",
-        "TH8A-103",
-        "TH8A-106",
-        "TH8A-109"
-      ]
-    },
-    {
-      "at": "2026-11-12T06:58:00.949Z",
-      "action": "stage",
-      "codes": [
-        "MT6-25",
-        "MT9-22",
-        "MT9-26",
-        "MT9-28",
-        "MT19-25",
-        "MT19-31",
-        "MT21-04",
-        "ST-24",
-        "ST-49",
-        "ST-71",
-        "TH2-46",
-        "TH5-73",
-        "TH5-84",
-        "TH6-89",
-        "TH6-178",
-        "TH6-190",
-        "TH6-192",
-        "TH6-194",
-        "TH8-29",
-        "TH8-57",
-        "TH8-159",
-        "TH8A-103",
-        "TH8A-106",
-        "TH8A-109"
-      ]
-    },
-    {
-      "at": "2026-11-12T06:56:54.986Z",
-      "action": "approve",
-      "codes": [
-        "TH8A-109"
-      ]
-    },
-    {
-      "at": "2026-11-12T06:56:53.927Z",
-      "action": "approve",
-      "codes": [
-        "TH8A-106"
-      ]
-    },
-    {
-      "at": "2026-11-12T06:56:52.875Z",
-      "action": "approve",
-      "codes": [
-        "TH8A-103"
-      ]
-    },
-    {
-      "at": "2026-11-12T06:56:51.845Z",
-      "action": "approve",
-      "codes": [
-        "TH8-159"
-      ]
-    },
-    {
-      "at": "2026-11-12T06:56:50.812Z",
-      "action": "approve",
-      "codes": [
-        "TH8-57"
-      ]
-    },
-    {
-      "at": "2026-11-12T06:56:49.778Z",
-      "action": "approve",
-      "codes": [
-        "TH8-29"
-      ]
-    },
-    {
-      "at": "2026-11-12T06:56:48.739Z",
-      "action": "approve",
-      "codes": [
-        "TH6-194"
-      ]
-    },
-    {
-      "at": "2026-11-12T06:56:47.681Z",
-      "action": "approve",
-      "codes": [
-        "TH6-192"
-      ]
-    },
-    {
-      "at": "2026-11-12T06:56:46.643Z",
-      "action": "approve",
-      "codes": [
-        "TH6-190"
-      ]
-    },
-    {
-      "at": "2026-11-12T06:56:45.605Z",
-      "action": "approve",
-      "codes": [
-        "TH6-178"
-      ]
-    },
-    {
-      "at": "2026-11-12T06:56:44.569Z",
-      "action": "approve",
-      "codes": [
-        "TH6-89"
-      ]
-    },
-    {
-      "at": "2026-11-12T06:56:43.500Z",
-      "action": "approve",
-      "codes": [
-        "TH5-84"
-      ]
-    },
-    {
-      "at": "2026-11-12T06:56:42.460Z",
-      "action": "approve",
-      "codes": [
-        "TH5-73"
-      ]
-    },
-    {
-      "at": "2026-11-12T06:56:41.429Z",
-      "action": "approve",
-      "codes": [
-        "TH2-46"
-      ]
-    },
-    {
-      "at": "2026-11-12T06:56:40.392Z",
-      "action": "approve",
-      "codes": [
-        "ST-71"
-      ]
-    },
-    {
-      "at": "2026-11-12T06:56:39.357Z",
-      "action": "approve",
-      "codes": [
-        "ST-49"
-      ]
-    },
-    {
-      "at": "2026-11-12T06:56:38.313Z",
-      "action": "approve",
-      "codes": [
-        "ST-24"
-      ]
-    },
-    {
-      "at": "2026-11-12T06:56:37.282Z",
-      "action": "approve",
-      "codes": [
-        "MT21-04"
-      ]
-    },
-    {
-      "at": "2026-11-12T06:56:36.245Z",
-      "action": "approve",
-      "codes": [
-        "MT19-31"
-      ]
-    },
-    {
-      "at": "2026-11-12T06:56:35.216Z",
-      "action": "approve",
-      "codes": [
-        "MT19-25"
-      ]
-    },
-    {
-      "at": "2026-11-12T06:56:32.144Z",
-      "action": "approve",
-      "codes": [
-        "MT9-28"
-      ]
-    },
-    {
-      "at": "2026-11-12T06:56:31.097Z",
-      "action": "approve",
-      "codes": [
-        "MT9-26"
-      ]
-    },
-    {
-      "at": "2026-11-12T06:56:30.049Z",
-      "action": "approve",
-      "codes": [
-        "MT9-22"
-      ]
-    },
-    {
-      "at": "2026-11-12T06:56:29.006Z",
-      "action": "approve",
-      "codes": [
-        "MT6-25"
-      ]
-    },
-    {
-      "at": "2026-11-12T06:55:17.397Z",
-      "action": "approve",
-      "codes": [
-        "MT9-28"
-      ]
-    },
-    {
-      "at": "2026-11-12T06:55:15.350Z",
-      "action": "approve",
-      "codes": [
-        "MT9-26"
-      ]
-    },
-    {
-      "at": "2026-11-12T06:55:13.292Z",
-      "action": "approve",
-      "codes": [
-        "MT9-22"
-      ]
-    },
-    {
-      "at": "2026-11-12T06:55:10.236Z",
-      "action": "approve",
-      "codes": [
-        "MT6-25"
-      ]
-    },
-    {
-      "at": "2026-11-12T06:54:43.479Z",
-      "action": "save",
-      "codes": [
-        "ĐLHH-183"
-      ]
-    },
-    {
-      "at": "2026-11-12T06:54:38.268Z",
-      "action": "stage",
-      "codes": [
-        "ĐLHH-183"
-      ]
-    },
-    {
-      "at": "2026-11-12T06:54:32.131Z",
-      "action": "approve",
-      "codes": [
-        "ĐLHH-183"
-      ]
-    },
-    {
-      "at": "2026-11-12T06:54:17.234Z",
-      "action": "sync",
-      "pending": 246,
-      "assigned": 480
-    },
-    {
-      "at": "2026-11-12T06:52:03.113Z",
-      "action": "sync",
-      "pending": 246,
-      "assigned": 480
-    },
-    {
-      "at": "2026-11-12T06:44:29.552Z",
-      "action": "sync",
-      "pending": 246,
-      "assigned": 480
-    },
-    {
-      "at": "2026-11-12T06:44:06.253Z",
-      "action": "save",
-      "codes": [
-        "AS15A-04",
-        "BM3-20",
-        "BM3-28",
-        "BM3-40",
-        "BM3-72",
-        "BM5-35",
-        "BM5-71",
-        "BM6-32",
-        "BM6-38",
-        "BM6-44",
-        "BM6-64",
-        "BM6-107",
-        "BM6-121",
-        "BM6-123",
-        "BM6-125",
-        "BM6-133",
-        "ĐLBM-05",
-        "ĐLBM-07",
-        "ĐLBM-53",
-        "ĐLBM-59",
-        "ĐLBM-75",
-        "ĐLBM-94",
-        "ĐLBM-116",
-        "ĐLBM-124",
-        "ĐLHH-10",
-        "ĐLHH-27",
-        "ĐLHH-57",
-        "ĐLHH-59",
-        "ĐLHH-67",
-        "MT1-05",
-        "MT2-02",
-        "MT2-07",
-        "MT2-14",
-        "MT2-19",
-        "MT2-20",
-        "MT3-02",
-        "MT3-14",
-        "MT3-15",
-        "MT3-19",
-        "MT3-21",
-        "MT3-23",
-        "MT3-25",
-        "MT3-27",
-        "MT3-34",
-        "MT5-04",
-        "MT5-09",
-        "TH19-35"
-      ]
-    },
-    {
-      "at": "2026-11-12T06:42:56.379Z",
-      "action": "stage",
-      "codes": [
-        "AS15A-04",
-        "BM3-20",
-        "BM3-28",
-        "BM3-40",
-        "BM3-72",
-        "BM5-35",
-        "BM5-71",
-        "BM6-32",
-        "BM6-38",
-        "BM6-44",
-        "BM6-64",
-        "BM6-107",
-        "BM6-121",
-        "BM6-123",
-        "BM6-125",
-        "BM6-133",
-        "ĐLBM-05",
-        "ĐLBM-07",
-        "ĐLBM-53",
-        "ĐLBM-59",
-        "ĐLBM-75",
-        "ĐLBM-94",
-        "ĐLBM-116",
-        "ĐLBM-124",
-        "ĐLHH-10",
-        "ĐLHH-27",
-        "ĐLHH-57",
-        "ĐLHH-59",
-        "ĐLHH-67",
-        "MT1-05",
-        "MT2-02",
-        "MT2-07",
-        "MT2-14",
-        "MT2-19",
-        "MT2-20",
-        "MT3-02",
-        "MT3-14",
-        "MT3-15",
-        "MT3-19",
-        "MT3-21",
-        "MT3-23",
-        "MT3-25",
-        "MT3-27",
-        "MT3-34",
-        "MT5-04",
-        "MT5-09",
-        "TH19-35"
-      ]
-    },
-    {
-      "at": "2026-11-12T06:40:58.301Z",
-      "action": "approve",
-      "codes": [
-        "ĐLBM-75"
-      ]
-    },
-    {
-      "at": "2026-11-12T06:40:35.796Z",
-      "action": "approve",
-      "codes": [
-        "BM6-133"
-      ]
-    },
-    {
-      "at": "2026-11-12T06:40:27.809Z",
-      "action": "approve",
-      "codes": [
-        "BM6-125"
-      ]
-    },
-    {
-      "at": "2026-11-12T06:40:20.242Z",
-      "action": "approve",
-      "codes": [
-        "BM6-123"
-      ]
-    },
-    {
-      "at": "2026-11-12T06:40:04.253Z",
-      "action": "approve",
-      "codes": [
-        "BM6-121"
-      ]
-    },
-    {
-      "at": "2026-11-12T06:39:44.452Z",
-      "action": "approve",
-      "codes": [
-        "BM6-107"
-      ]
-    },
-    {
-      "at": "2026-11-12T06:39:23.371Z",
-      "action": "approve",
-      "codes": [
-        "TH19-35"
-      ]
-    },
-    {
-      "at": "2026-11-12T06:39:01.190Z",
-      "action": "approve",
-      "codes": [
-        "MT5-09"
-      ]
-    },
-    {
-      "at": "2026-11-12T06:38:53.837Z",
-      "action": "approve",
-      "codes": [
-        "MT5-04"
-      ]
-    },
-    {
-      "at": "2026-11-12T06:38:46.077Z",
-      "action": "approve",
-      "codes": [
-        "MT3-34"
-      ]
-    },
-    {
-      "at": "2026-11-12T06:38:36.658Z",
-      "action": "approve",
-      "codes": [
-        "MT3-27"
-      ]
-    },
-    {
-      "at": "2026-11-12T06:38:28.894Z",
-      "action": "approve",
-      "codes": [
-        "MT3-25"
-      ]
-    },
-    {
-      "at": "2026-11-12T06:38:20.237Z",
-      "action": "approve",
-      "codes": [
-        "MT3-23"
-      ]
-    },
-    {
-      "at": "2026-11-12T06:38:13.281Z",
-      "action": "approve",
-      "codes": [
-        "MT3-21"
-      ]
-    },
-    {
-      "at": "2026-11-12T06:37:49.437Z",
-      "action": "approve",
-      "codes": [
-        "MT3-19"
-      ]
-    },
-    {
-      "at": "2026-11-12T06:37:41.425Z",
-      "action": "approve",
-      "codes": [
-        "MT3-15"
-      ]
-    },
-    {
-      "at": "2026-11-12T06:37:33.267Z",
-      "action": "approve",
-      "codes": [
-        "MT3-14"
-      ]
-    },
-    {
-      "at": "2026-11-12T06:37:24.213Z",
-      "action": "approve",
-      "codes": [
-        "MT3-02"
-      ]
-    },
-    {
-      "at": "2026-11-12T06:37:15.982Z",
-      "action": "approve",
-      "codes": [
-        "MT2-20"
-      ]
-    },
-    {
-      "at": "2026-11-12T06:37:08.839Z",
-      "action": "approve",
-      "codes": [
-        "MT2-19"
-      ]
-    },
-    {
-      "at": "2026-11-12T06:37:00.940Z",
-      "action": "approve",
-      "codes": [
-        "MT2-14"
-      ]
-    },
-    {
-      "at": "2026-11-12T06:36:51.442Z",
-      "action": "approve",
-      "codes": [
-        "MT2-07"
-      ]
-    },
-    {
-      "at": "2026-11-12T06:36:42.718Z",
-      "action": "approve",
-      "codes": [
-        "MT2-02"
-      ]
-    },
-    {
-      "at": "2026-11-12T06:36:16.832Z",
-      "action": "approve",
-      "codes": [
-        "MT1-05"
-      ]
-    },
-    {
-      "at": "2026-11-12T06:35:50.167Z",
-      "action": "approve",
-      "codes": [
-        "ĐLHH-67"
-      ]
-    },
-    {
-      "at": "2026-11-12T06:35:41.925Z",
-      "action": "approve",
-      "codes": [
-        "ĐLHH-59"
-      ]
-    },
-    {
-      "at": "2026-11-12T06:35:34.738Z",
-      "action": "approve",
-      "codes": [
-        "ĐLHH-57"
-      ]
-    },
-    {
-      "at": "2026-11-12T06:35:27.288Z",
-      "action": "approve",
-      "codes": [
-        "ĐLHH-27"
-      ]
-    },
-    {
-      "at": "2026-11-12T06:35:12.511Z",
-      "action": "approve",
-      "codes": [
-        "ĐLHH-10"
-      ]
-    },
-    {
-      "at": "2026-11-12T06:34:58.889Z",
-      "action": "approve",
-      "codes": [
-        "AS15A-04"
-      ]
-    },
-    {
-      "at": "2026-11-12T06:34:31.551Z",
-      "action": "sync",
-      "pending": 293,
-      "assigned": 433
-    },
-    {
-      "at": "2026-11-12T03:51:49.678Z",
-      "action": "approve",
-      "codes": [
-        "BM6-44"
-      ]
-    },
-    {
-      "at": "2026-11-12T03:50:49.775Z",
-      "action": "approve",
-      "codes": [
-        "ĐLBM-124"
-      ]
-    },
-    {
-      "at": "2026-11-12T03:50:38.405Z",
-      "action": "approve",
-      "codes": [
-        "ĐLBM-116"
-      ]
-    },
-    {
-      "at": "2026-11-12T03:50:30.242Z",
-      "action": "approve",
-      "codes": [
-        "ĐLBM-94"
-      ]
-    },
-    {
-      "at": "2026-11-12T03:50:20.129Z",
-      "action": "approve",
-      "codes": [
-        "ĐLBM-59"
-      ]
-    },
-    {
-      "at": "2026-11-12T03:50:13.078Z",
-      "action": "approve",
-      "codes": [
-        "ĐLBM-53"
-      ]
-    },
-    {
-      "at": "2026-11-12T03:50:01.408Z",
-      "action": "approve",
-      "codes": [
-        "ĐLBM-07"
-      ]
-    },
-    {
-      "at": "2026-11-12T03:49:52.741Z",
-      "action": "approve",
-      "codes": [
-        "ĐLBM-05"
-      ]
-    },
-    {
-      "at": "2026-11-12T03:49:43.969Z",
-      "action": "approve",
-      "codes": [
-        "BM6-133"
-      ]
-    },
-    {
-      "at": "2026-11-12T03:49:27.653Z",
-      "action": "approve",
-      "codes": [
-        "BM6-64"
-      ]
-    },
-    {
-      "at": "2026-11-12T03:49:17.670Z",
-      "action": "approve",
-      "codes": [
-        "BM6-38"
-      ]
-    },
-    {
-      "at": "2026-11-12T03:49:05.461Z",
-      "action": "approve",
-      "codes": [
-        "BM6-32"
-      ]
-    },
-    {
-      "at": "2026-11-12T03:48:55.743Z",
-      "action": "approve",
-      "codes": [
-        "BM5-71"
-      ]
-    },
-    {
-      "at": "2026-11-12T03:28:43.221Z",
-      "action": "approve",
-      "codes": [
-        "BM5-35"
-      ]
-    },
-    {
-      "at": "2026-11-12T03:28:33.288Z",
-      "action": "approve",
-      "codes": [
-        "BM3-72"
-      ]
-    },
-    {
-      "at": "2026-11-12T03:28:19.876Z",
-      "action": "approve",
-      "codes": [
-        "BM3-40"
-      ]
-    },
-    {
-      "at": "2026-11-12T03:28:09.504Z",
-      "action": "approve",
-      "codes": [
-        "BM3-28"
-      ]
-    },
-    {
-      "at": "2026-11-12T03:27:57.652Z",
-      "action": "approve",
-      "codes": [
-        "BM3-20"
-      ]
-    },
-    {
-      "at": "2026-11-12T03:09:54.142Z",
-      "action": "sync",
-      "pending": 293,
-      "assigned": 433
-    },
-    {
-      "at": "2026-11-12T02:22:49.275Z",
-      "action": "approve",
-      "codes": [
-        "ĐLBM-75"
-      ]
-    },
-    {
-      "at": "2026-11-12T02:22:35.139Z",
-      "action": "approve",
-      "codes": [
-        "BM6-123"
-      ]
-    },
-    {
-      "at": "2026-11-12T02:22:13.869Z",
-      "action": "approve",
-      "codes": [
-        "BM6-125"
-      ]
-    },
-    {
-      "at": "2026-11-12T02:15:17.349Z",
-      "action": "approve",
-      "codes": [
-        "BM6-121"
-      ]
-    },
-    {
-      "at": "2026-11-12T02:15:12.861Z",
-      "action": "approve",
-      "codes": [
-        "BM6-107"
-      ]
-    },
-    {
-      "at": "2026-11-12T02:14:56.733Z",
-      "action": "approve",
-      "codes": [
-        "BM6-44"
-      ]
-    },
-    {
-      "at": "2026-11-12T02:03:46.618Z",
-      "action": "sync",
-      "pending": 292,
-      "assigned": 433
-    },
-    {
-      "at": "2026-11-12T01:59:24.256Z",
-      "action": "sync",
-      "pending": 295,
-      "assigned": 430
-    },
-    {
-      "at": "2026-11-12T00:02:39.532Z",
-      "action": "sync",
-      "pending": 295,
-      "assigned": 430
-    },
-    {
-      "at": "2026-11-12T00:02:00.304Z",
-      "action": "save",
-      "codes": [
-        "AS10-85",
-        "AS10-87"
-      ]
-    },
-    {
-      "at": "2026-11-12T00:01:40.325Z",
-      "action": "stage",
-      "codes": [
-        "AS10-85",
-        "AS10-87"
-      ]
-    },
-    {
-      "at": "2026-11-12T00:01:31.642Z",
-      "action": "approve",
-      "codes": [
-        "AS10-87"
-      ]
-    },
-    {
-      "at": "2026-11-12T00:01:10.130Z",
-      "action": "approve",
-      "codes": [
-        "AS10-85"
-      ]
-    },
-    {
-      "at": "2026-11-11T18:36:58.486Z",
-      "action": "sync",
-      "pending": 297,
-      "assigned": 428
-    },
-    {
-      "at": "2026-11-11T18:34:25.658Z",
-      "action": "sync",
-      "pending": 297,
-      "assigned": 428
-    },
-    {
-      "at": "2026-11-11T18:31:55.847Z",
-      "action": "approve",
-      "codes": [
-        "AS10-03"
-      ]
-    },
-    {
-      "at": "2026-11-11T18:17:45.301Z",
-      "action": "sync",
-      "pending": 298,
-      "assigned": 427
-    },
-    {
-      "at": "2026-11-11T18:13:58.164Z",
-      "action": "sync",
-      "pending": 298,
-      "assigned": 427
-    },
-    {
-      "at": "2026-11-11T17:55:15.798Z",
-      "action": "sync",
-      "pending": 298,
-      "assigned": 427
-    },
-    {
-      "at": "2026-11-11T10:44:10.341Z",
-      "action": "sync",
-      "pending": 298,
-      "assigned": 427
-    },
-    {
-      "at": "2026-11-11T10:43:36.269Z",
-      "action": "approve",
-      "codes": [
-        "ĐLBM-75"
-      ]
-    },
-    {
-      "at": "2026-11-11T10:43:18.312Z",
-      "action": "sync",
-      "pending": 298,
-      "assigned": 427
-    },
-    {
-      "at": "2026-11-11T10:42:45.710Z",
-      "action": "approve",
-      "codes": [
-        "BM6-123"
-      ]
-    },
-    {
-      "at": "2026-11-11T10:18:56.602Z",
-      "action": "sync",
-      "pending": 298,
-      "assigned": 427
-    },
-    {
-      "at": "2026-11-11T03:44:42.204Z",
-      "action": "approve",
-      "codes": [
-        "AS50-14"
-      ]
-    },
-    {
-      "at": "2026-11-11T03:40:16.829Z",
-      "action": "sync",
-      "pending": 38,
-      "assigned": 975
-    },
-    {
-      "at": "2026-11-11T03:38:24.687Z",
-      "action": "stage",
-      "codes": [
-        "AS48A-01",
-        "ĐLCV3-102",
-        "TL3-29",
-        "TL3A-37",
-        "TL5-29",
-        "TL6-09",
-        "TL10-111",
-        "TL12-111",
-        "TL12A-85",
-        "TL14-95",
-        "TL14-135",
-        "TL14-141",
-        "TL15-15"
-      ]
-    },
-    {
-      "at": "2026-11-11T03:37:19.004Z",
-      "action": "approve",
-      "codes": [
-        "TL10-111"
-      ]
-    },
-    {
-      "at": "2026-11-11T03:37:11.147Z",
-      "action": "approve",
-      "codes": [
-        "TL15-15"
-      ]
-    },
-    {
-      "at": "2026-11-11T03:24:19.428Z",
-      "action": "approve",
-      "codes": [
-        "TL14-141"
-      ]
-    },
-    {
-      "at": "2026-11-11T03:24:13.700Z",
-      "action": "approve",
-      "codes": [
-        "TL14-135"
-      ]
-    },
-    {
-      "at": "2026-11-11T03:19:19.668Z",
-      "action": "approve",
-      "codes": [
-        "TL14-95"
-      ]
-    },
-    {
-      "at": "2026-11-11T03:19:16.356Z",
-      "action": "approve",
-      "codes": [
-        "TL12A-85"
-      ]
-    },
-    {
-      "at": "2026-11-11T03:19:12.428Z",
-      "action": "approve",
-      "codes": [
-        "TL12-111"
-      ]
-    },
-    {
-      "at": "2026-11-11T03:12:19.933Z",
-      "action": "approve",
-      "codes": [
-        "TL6-09"
-      ]
-    },
-    {
-      "at": "2026-11-11T03:12:10.156Z",
-      "action": "approve",
-      "codes": [
-        "TL3-29"
-      ]
-    },
-    {
-      "at": "2026-11-11T03:12:06.196Z",
-      "action": "approve",
-      "codes": [
-        "TL3A-37"
-      ]
-    },
-    {
-      "at": "2026-11-11T03:11:59.909Z",
-      "action": "approve",
-      "codes": [
-        "TL5-29"
-      ]
-    },
-    {
-      "at": "2026-11-11T03:06:04.326Z",
-      "action": "approve",
-      "codes": [
-        "ĐLCV3-102"
-      ]
-    },
-    {
-      "at": "2026-11-11T03:05:49.678Z",
-      "action": "approve",
-      "codes": [
-        "AS48A-01"
-      ]
-    },
-    {
-      "at": "2026-11-11T01:56:42.905Z",
-      "action": "sync",
-      "pending": 53,
-      "assigned": 962
-    },
-    {
-      "at": "2026-11-10T09:56:00.812Z",
-      "action": "save",
-      "codes": [
-        "TL9-39",
-        "TL10-07",
-        "TL12-49",
-        "TL12A-83",
-        "TL14-53",
-        "TL15-61",
-        "TL38-34",
-        "TL38-62"
-      ]
-    },
-    {
-      "at": "2026-11-10T09:55:41.709Z",
-      "action": "stage",
-      "codes": [
-        "TL9-39",
-        "TL10-07",
-        "TL12-49",
-        "TL12A-83",
-        "TL14-53",
-        "TL15-61",
-        "TL38-34",
-        "TL38-62"
-      ]
-    },
-    {
-      "at": "2026-11-10T09:55:12.316Z",
-      "action": "save",
-      "codes": [
-        "AS84-25",
-        "AS84-38",
-        "AS85-02",
-        "AS85-07",
-        "AS85-09",
-        "AS85-11",
-        "AS85-13",
-        "AS85-14",
-        "AS85-18",
-        "AS85-22",
-        "AS85-28",
-        "AS85-32",
-        "AS85-34",
-        "AS85-36",
-        "AS86-01",
-        "AS86-03",
-        "AS86-11",
-        "AS86-19",
-        "AS86-55",
-        "TL9-37"
-      ]
-    },
-    {
-      "at": "2026-11-10T09:54:34.995Z",
-      "action": "stage",
-      "codes": [
-        "AS84-25",
-        "AS84-38",
-        "AS85-02",
-        "AS85-07",
-        "AS85-09",
-        "AS85-11",
-        "AS85-13",
-        "AS85-14",
-        "AS85-18",
-        "AS85-22",
-        "AS85-28",
-        "AS85-32",
-        "AS85-34",
-        "AS85-36",
-        "AS86-01",
-        "AS86-03",
-        "AS86-11",
-        "AS86-19",
-        "AS86-55",
-        "TL9-37"
-      ]
-    },
-    {
-      "at": "2026-11-10T09:53:33.298Z",
-      "action": "save",
-      "codes": [
-        "AS82-36",
-        "AS82-44",
-        "AS82-45",
-        "AS82-46",
-        "AS82-48",
-        "AS83-20",
-        "AS83-22",
-        "AS83-26",
-        "AS83-28",
-        "AS83-30",
-        "AS83-32",
-        "AS83-39",
-        "AS83-44",
-        "AS83-48",
-        "AS83-53",
-        "AS84-01",
-        "AS84-05",
-        "AS84-13",
-        "AS84-20",
-        "AS84-22"
-      ]
-    },
-    {
-      "at": "2026-11-10T09:52:48.645Z",
-      "action": "stage",
-      "codes": [
-        "AS82-36",
-        "AS82-44",
-        "AS82-45",
-        "AS82-46",
-        "AS82-48",
-        "AS83-20",
-        "AS83-22",
-        "AS83-26",
-        "AS83-28",
-        "AS83-30",
-        "AS83-32",
-        "AS83-39",
-        "AS83-44",
-        "AS83-48",
-        "AS83-53",
-        "AS84-01",
-        "AS84-05",
-        "AS84-13",
-        "AS84-20",
-        "AS84-22"
-      ]
-    },
-    {
-      "at": "2026-11-10T09:51:38.819Z",
-      "action": "approve",
-      "codes": [
-        "TL38-62"
-      ]
-    },
-    {
-      "at": "2026-11-10T09:51:20.012Z",
-      "action": "approve",
-      "codes": [
-        "TL38-34"
-      ]
-    },
-    {
-      "at": "2026-11-10T09:51:11.803Z",
-      "action": "approve",
-      "codes": [
-        "TL15-61"
-      ]
-    },
-    {
-      "at": "2026-11-10T09:51:05.221Z",
-      "action": "approve",
-      "codes": [
-        "TL14-53"
-      ]
-    },
-    {
-      "at": "2026-11-10T09:50:58.100Z",
-      "action": "approve",
-      "codes": [
-        "TL12A-83"
-      ]
-    },
-    {
-      "at": "2026-11-10T09:50:47.093Z",
-      "action": "approve",
-      "codes": [
-        "TL12-49"
-      ]
-    },
-    {
-      "at": "2026-11-10T09:50:36.483Z",
-      "action": "approve",
-      "codes": [
-        "TL10-07"
-      ]
-    },
-    {
-      "at": "2026-11-10T09:50:30.708Z",
-      "action": "approve",
-      "codes": [
-        "TL9-39"
-      ]
-    },
-    {
-      "at": "2026-11-10T09:50:25.371Z",
-      "action": "approve",
-      "codes": [
-        "TL9-37"
-      ]
-    },
-    {
-      "at": "2026-11-10T09:50:11.204Z",
-      "action": "approve",
-      "codes": [
-        "AS86-55"
-      ]
-    },
-    {
-      "at": "2026-11-10T09:50:07.067Z",
-      "action": "approve",
-      "codes": [
-        "AS86-19"
-      ]
-    },
-    {
-      "at": "2026-11-10T09:50:03.236Z",
-      "action": "approve",
-      "codes": [
-        "AS86-11"
-      ]
-    },
-    {
-      "at": "2026-11-10T09:49:58.844Z",
-      "action": "approve",
-      "codes": [
-        "AS86-03"
-      ]
-    },
-    {
-      "at": "2026-11-10T09:49:54.467Z",
-      "action": "approve",
-      "codes": [
-        "AS86-01"
-      ]
-    },
-    {
-      "at": "2026-11-10T09:49:49.604Z",
-      "action": "approve",
-      "codes": [
-        "AS85-36"
-      ]
-    },
-    {
-      "at": "2026-11-10T09:49:43.971Z",
-      "action": "approve",
-      "codes": [
-        "AS85-34"
-      ]
-    },
-    {
-      "at": "2026-11-10T09:49:38.203Z",
-      "action": "approve",
-      "codes": [
-        "AS85-32"
-      ]
-    },
-    {
-      "at": "2026-11-10T09:49:32.380Z",
-      "action": "approve",
-      "codes": [
-        "AS85-28"
-      ]
-    },
-    {
-      "at": "2026-11-10T09:49:27.755Z",
-      "action": "approve",
-      "codes": [
-        "AS85-22"
-      ]
-    },
-    {
-      "at": "2026-11-10T09:49:23.795Z",
-      "action": "approve",
-      "codes": [
-        "AS85-18"
-      ]
-    },
-    {
-      "at": "2026-11-10T09:49:17.940Z",
-      "action": "approve",
-      "codes": [
-        "AS85-14"
-      ]
-    },
-    {
-      "at": "2026-11-10T09:49:10.420Z",
-      "action": "approve",
-      "codes": [
-        "AS85-13"
-      ]
-    },
-    {
-      "at": "2026-11-10T09:49:04.940Z",
-      "action": "approve",
-      "codes": [
-        "AS85-11"
-      ]
-    },
-    {
-      "at": "2026-11-10T09:48:59.891Z",
-      "action": "approve",
-      "codes": [
-        "AS85-09"
-      ]
-    },
-    {
-      "at": "2026-11-10T09:48:54.867Z",
-      "action": "approve",
-      "codes": [
-        "AS85-07"
-      ]
-    },
-    {
-      "at": "2026-11-10T09:48:49.052Z",
-      "action": "approve",
-      "codes": [
-        "AS85-02"
-      ]
-    },
-    {
-      "at": "2026-11-10T09:48:40.484Z",
-      "action": "approve",
-      "codes": [
-        "AS84-38"
-      ]
-    },
-    {
-      "at": "2026-11-10T09:48:34.491Z",
-      "action": "approve",
-      "codes": [
-        "AS84-25"
-      ]
-    },
-    {
-      "at": "2026-11-10T09:48:28.964Z",
-      "action": "approve",
-      "codes": [
-        "AS84-22"
-      ]
-    },
-    {
-      "at": "2026-11-10T09:48:22.275Z",
-      "action": "approve",
-      "codes": [
-        "AS84-20"
-      ]
-    },
-    {
-      "at": "2026-11-10T09:48:16.661Z",
-      "action": "approve",
-      "codes": [
-        "AS84-13"
-      ]
-    },
-    {
-      "at": "2026-11-10T09:48:11.419Z",
-      "action": "approve",
-      "codes": [
-        "AS84-05"
       ]
     }
   ]

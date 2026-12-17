@@ -24,6 +24,13 @@ test('tọa độ ảnh phẳng khứ hồi ở giữa, cạnh và góc trên �
   assert.throws(() => pixelToWorld({ x: NaN, y: 0 }, map));
   assert.throws(() => pixelToWorld({ x: map.width, y: 0 }, map));
 });
+test('Hạ Long uses the vertical extent of its flat scene for BM2-23', () => {
+  const map = {width:65024,height:47134,hfov:1,vfov:.749967};
+  const pixel = {x:53290.5383605957,y:26154.082153320312};
+  const world = pixelToWorld(pixel,map);
+  assert.ok(Math.abs(world.atv-.04116398847418629)<1e-10);
+  assert.ok(Math.abs(worldToPixel(world,map).y-pixel.y)<1e-7);
+});
 test('đường dẫn tile krpano dùng ba chữ số và đúng thứ tự hàng/cột', () => {
   assert.equal(tileUrl('/tours/demo/l8/%00v/l8_%00v_%00h.jpg', 9, 24), 'https://vhub.com.vn/tours/demo/l8/009/l8_009_024.jpg');
   assert.equal(tileUrl('/tours/demo/l8/%00v/l8_%00v_%00h.jpg', 9, 24, 'https://api.vhub.com.vn'), 'https://api.vhub.com.vn/tours/demo/l8/009/l8_009_024.jpg');

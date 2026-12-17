@@ -16,6 +16,7 @@
       <label class="project"><span class="dot"></span><span>Dự án</span><select id="project-select" aria-label="Chọn dự án VHUB"></select><a id="project-360" target="_blank" rel="noopener noreferrer">Mở 360 ↗</a></label>
       <div class="header-actions">
         <a href="/mapping">Polygon 2D → 360</a>
+        <button id="flat-drag" disabled>Kéo thả căn đã gắn trên 2D</button>
         <span id="connection" class="muted">Chưa kết nối</span
         ><button id="connect" class="primary">Kết nối & đồng bộ</button>
       </div>
@@ -171,11 +172,16 @@
             </div>
             <p class="step-label">2 · XÁC NHẬN ĐÚNG Ô</p>
             <button id="approve" class="primary full">Ghi nhớ vị trí</button>
+            <button id="approve-next" class="full" hidden>Ghi nhớ và duyệt căn tiếp</button>
             <button id="unapprove" class="full quiet" hidden>Xóa vị trí đã ghi nhớ</button>
             <p id="approval-note" class="help">
               Vị trí lưu trên máy, gắn với phiên bản mặt bằng hiện tại.
             </p>
             <div class="divider"></div>
+            <div id="nearby" hidden>
+              <p class="step-label">MÃ CHỜ GẮN KHÁC TRÊN ẢNH</p>
+              <div id="nearby-codes" class="candidates"></div>
+            </div>
             <p class="step-label">3 · GẮN TRÊN VHUB</p>
             <button id="zoom-vhub" class="full">Xem vị trí trên VHUB ↗</button
             ><button id="stage-one" class="full">Đặt nháp căn này</button>

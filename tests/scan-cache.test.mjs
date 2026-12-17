@@ -30,6 +30,11 @@ test('reuse a neighbouring exact code across sessions; preserve coordinates, ima
   assert.equal(result.candidates.filter(c => c.code === 'AS-09').length, 2);
   assert.deepEqual(cache.codes('map-a'), ['AS-09', 'AS-11']);
   assert.equal(cache.find('map-a', 'AS-090'), undefined);
+  assert.equal(cache.forReview('map-a','AS-09',scan.imageId),scan);
+  assert.equal(cache.forReview('map-a','AS-09','other-image'),undefined);
+  assert.equal(cache.forReview('other-map','AS-09'),undefined);
+  cache.add({...scan,id:'b123',radius:500,createdAt:'2026-12-01T00:00:00Z'});
+  assert.equal(cache.forReview('map-a','AS-11').radius,500);
 });
 test('map/version, missing image, invalid coordinates and explicit scan options invalidate reuse', async t => {
   const { cache, scan, directory } = await fixture(t);
@@ -56,4 +61,18 @@ test('original records from version 3 remain reusable; clones do not bloat the i
   assert.strictEqual(cache.find('map-a', 'AS-11'), legacy);
   cache.add({ ...scan, id: 'b123', reused: true });
   assert.equal(cache.byCode.get(JSON.stringify(['map-a', 'AS-11'])).length, 1);
+});
+test('an empty result is reusable only after full OCR on the same map, catalog and pixel bounds', async t=>{
+  const {cache,scan,directory}=await fixture(t);
+  const bounds={left:scan.left,top:scan.top,right:scan.left+scan.width,bottom:scan.top+scan.height};
+  const completed={...scan,candidates:[],catalogHash:'catalog',exhaustive:true};
+  cache.add({...completed,exhaustive:false});
+  assert.equal(cache.findRegion(scan.mapId,'catalog',bounds),undefined);
+  cache.add(completed);
+  assert.equal(cache.findRegion(scan.mapId,'catalog',bounds),completed);
+  assert.equal(cache.findRegion(scan.mapId,'changed',bounds),undefined);
+  assert.equal(cache.findRegion('other','catalog',bounds),undefined);
+  assert.equal(cache.findRegion(scan.mapId,'catalog',{...bounds,left:bounds.left+1}),undefined);
+  await rm(join(directory,scan.imageId+'.png'));
+  assert.equal(cache.findRegion(scan.mapId,'catalog',bounds),undefined);
 });

@@ -12,7 +12,7 @@ test('position filters, random 10/20, batch review and forced rescan work togeth
   const state = {
     pending, approvals: pending.slice(0, 5).map(p => ({ code: p.code, verifiedAt: new Date().toISOString() })),
     recognizedCodes: pending.slice(0, 15).map(p => p.code), draftCodes: [], anchorOptions: {},
-    connected: true, syncedAt: new Date().toISOString(), assignedCount: 10, ocrReady: true,
+    connected: true, map:{id:'map-test'}, syncedAt: new Date().toISOString(), assignedCount: 10, ocrReady: true,
     projectId: 'vinhomes-golden-city', projects: Object.values(PROJECTS), history: [],
   };
   const posts = [], results = new Map(), errors = [];
@@ -27,13 +27,15 @@ test('position filters, random 10/20, batch review and forced rescan work togeth
       const body = request.postDataJSON(); posts.push({ path, body });
       if (path === '/api/scan-batch') {
         body.codes.forEach((code, i) => results.set(`scan-${i}`, {
-          id: `scan-${i}`, code, width: 100, height: 100, reused: true,
-          candidates: [{ code, confidence: .92, x: 25.25, y: 30.75 }],
+          id: `scan-${i}`, imageId:`img-${i}`, code, width: 100, height: 100, reused: true,
+          candidates: [{ code, confidence: .92, x: 25.25, y: 30.75 },{code:'AS-06',confidence:.9,x:10,y:12}],
         }));
         state.recognizedCodes = [...new Set([...state.recognizedCodes, ...body.codes])];
         state.job = { id: 'batch-1', status: 'completed', action: 'scan-batch', message: 'Hoàn tất',
           result: { codes: body.codes, scanIds: body.codes.map((_, i) => `scan-${i}`), reusedCount: 19 } };
       }
+      if(path==='/api/approve')return json({position:body.point});
+      if(path==='/api/review-code')return json({...results.get('scan-1'),code:body.code,id:'neighbor'});
       return json({ ok: true });
     }
     const files = { '/': ['index.html', 'text/html'], '/app.js': ['app.js', 'text/javascript'],
@@ -85,6 +87,13 @@ test('position filters, random 10/20, batch review and forced rescan work togeth
   await page.click('#rescan');
   await page.waitForFunction(() => !document.getElementById('rescan').disabled);
   assert.equal(posts.find(p => p.path === '/api/scan').body.force, true);
+  await page.click('#approve-next');
+  await page.waitForFunction(()=>document.getElementById('target-title').textContent==='AS-06'&&!document.getElementById('approve').disabled);
+  assert.equal(posts.find(p=>p.path==='/api/review-code').body.imageId,'img-1');
+  await page.click('#approve');
+  await page.waitForFunction(()=>!document.getElementById('approve').disabled);
+  assert.deepEqual(posts.filter(p=>p.path==='/api/approve').at(-1).body,{code:'AS-06',scanId:'neighbor',point:{x:10,y:12}});
+  assert.equal(posts.filter(p=>p.path==='/api/scan').length,1);
   await page.fill('#filter', 'no-such-code');
   assert.equal(await page.locator('.lot-row').count(), 0);
   assert.equal(await page.locator('#random-10').isDisabled(), true);

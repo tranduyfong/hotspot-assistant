@@ -14,8 +14,8 @@ const v={'xml.scene':'scene_test','image.type':'cube','scene[scene_test].content
 const k=document.getElementById('krpanoSWFObject');k.get=x=>v[x];k.set=(x,y)=>v[x]=y;k.screentosphere=(x,y)=>{const h=v['view.hlookat']*Math.PI/180,t=v['view.vlookat']*Math.PI/180,a=(x-500)/500,b=(y-350)/500,c=b*Math.sin(t),yy=b*Math.cos(t)+Math.sin(t),zz=Math.cos(t)-c,xx=a*Math.cos(h)+zz*Math.sin(h),z=-a*Math.sin(h)+zz*Math.cos(h);return{x:Math.atan2(xx,z)*180/Math.PI,y:Math.atan2(yy,Math.hypot(xx,z))*180/Math.PI};};k.spheretoscreen=(ath,atv)=>{const h=ath*Math.PI/180,t=atv*Math.PI/180,ch=v['view.hlookat']*Math.PI/180,cv=v['view.vlookat']*Math.PI/180,x=Math.sin(h)*Math.cos(t),y=Math.sin(t),z=Math.cos(h)*Math.cos(t),a=x*Math.cos(ch)-z*Math.sin(ch),b=x*Math.sin(ch)+z*Math.cos(ch),yy=y*Math.cos(cv)-b*Math.sin(cv),zz=y*Math.sin(cv)+b*Math.cos(cv);return zz>0?{x:500+a/zz*500,y:350+yy/zz*500}:{x:NaN,y:NaN};};k.call=s=>{const add=s.match(/addhotspot\(([^)]+)\)/),del=s.match(/removehotspot\(([^)]+)\)/);if(add)v['hotspot['+add[1]+']']={};if(del){for(const name of Object.keys(v))if(name.startsWith('hotspot['+del[1]+']'))delete v[name];}};window.vars=v;
 </script>`;
 const truth=({x,y})=>sphere([.3*(x-7000)/1000,.7+.25*(y-7000)/1000,.8-.05*(x-7000)/1000]);
-async function setup(){
-  const root=await mkdtemp(join(tmpdir(),'vhub-mapping-')),browser=await chromium.launch({channel:'msedge',headless:true});
+async function setup(args=[]){
+  const root=await mkdtemp(join(tmpdir(),'vhub-mapping-')),browser=await chromium.launch({channel:'msedge',headless:true,args});
   const context=await browser.newContext({viewport:{width:1200,height:800}});
   await context.route('**/*',r=>r.request().isNavigationRequest()?r.fulfill({contentType:'text/html',body:fixture}):r.abort());
   const page=await context.newPage();await page.goto('https://vhub.com.vn/du-an/vinhomes-golden-city/quy-can-360');
@@ -82,12 +82,47 @@ test('unit group previews product positions and publishes points without polygon
   }finally{await s.close();}
 });
 
-test('native tag dragging updates one unit, persists, supports undo/redo, cancels safely and publishes the corrected position',{timeout:30000},async()=>{
+test('401 refreshes the session once, rechecks existing units and keeps the local profile',{timeout:30000},async()=>{
   const s=await setup();try{
+    const profile={...s.profile,workflow:'units',polygons:[],units:[{code:'TH8A-170',x:7000,y:7000,enabled:true}]};
+    await s.service.preview(profile);
+    const driver=s.service.driver,req=driver.context.request,post=req.post;
+    let attempts=0,refreshes=0,status=401;
+    req.post=async()=>{attempts++;return {ok:()=>false,status:()=>status};};
+    driver.refreshMappingSession=async()=>{refreshes++;};
+    await assert.rejects(s.service.publish(profile),/401.*Profile đã lưu.*Đăng nhập/s);
+    assert.equal(attempts,2);assert.equal(refreshes,1);
+    assert.equal((await s.service.load(profile.id)).profile.units.length,1);
+    status=403;
+    await assert.rejects(s.service.publish(profile),/403.*Quản lý Hotspot/s);
+    assert.equal(refreshes,1);
+    status=401;
+    driver.refreshMappingSession=async()=>{req.post=post;};
+    assert.deepEqual((await s.service.publish(profile)).saved,['TH8A-170']);
+    assert.equal(s.getPosts(),1);
+    await s.service.publish(profile);
+    assert.equal(s.getPosts(),1);
+  }finally{await s.close();}
+});
+
+test('native tag dragging updates one unit, persists, supports undo/redo, cancels safely and publishes the corrected position',{timeout:30000},async()=>{
+  const s=await setup(['--enable-automation','--remote-debugging-port=0']);let second;try{
     s.service.driver.products.push({code:'TH8A-172',price:8200000000});
     await s.page.evaluate(()=>{window.vars['view.vlookat']=40;window.vars['control.usercontrol']='all';});
     const profile={...s.profile,workflow:'units',polygons:[],units:[{code:'TH8A-170',x:7000,y:7000,enabled:true},{code:'TH8A-172',x:7200,y:7000,enabled:true}]};
+    // Reconnect to the SAME physical tab while the original client remains
+    // attached, as happens when connecting to the project a second time.
+    const initial=await s.service.preview(profile);
+    const cdp=await s.browser.newBrowserCDPSession();
+    const command=await cdp.send('Browser.getBrowserCommandLine');
+    const dir=command.arguments.find(a=>a.startsWith('--user-data-dir=')).slice('--user-data-dir='.length);
+    const [port]=(await readFile(join(dir,'DevToolsActivePort'),'utf8')).split(/\r?\n/);
+    await cdp.detach();
+    await s.service.clear();
+    second=await chromium.connectOverCDP('http://127.0.0.1:'+port);
+    s.service.page=second.contexts().flatMap(c=>c.pages()).find(p=>p.url()===s.page.url());
     const preview=await s.service.preview(profile),token=preview.nativeEdits.token;
+    assert.notEqual(token,initial.nativeEdits.token);
     // Render krpano's synthetic text sprites so the test exercises real mouse
     // events, capture, pointer offsets and the bridge, not a fake drag callback.
     await s.page.evaluate(()=>{
@@ -105,6 +140,9 @@ test('native tag dragging updates one unit, persists, supports undo/redo, cancel
     assert.ok(Math.abs(live.ath-preview.units[0].ath)>1);
     assert.equal(s.getPosts(),0);await s.page.mouse.up();
     await s.page.waitForFunction(()=>document.querySelector('#vhub-mapping-drag-toolbar span').textContent.includes('Đã lưu TH8A-170'));
+    const dropped=await s.page.locator('.vhub-demo-drag-sprite[data-vhub-preview-code="TH8A-170"]').boundingBox();
+    assert.ok(Math.abs(dropped.x+dropped.width/2-(start.x+85))<1);
+    assert.ok(Math.abs(dropped.y+dropped.height/2-(start.y+35))<1);
     assert.equal(await s.page.evaluate(()=>window.vars['control.usercontrol']),'all');
     let saved=(await s.service.load(profile.id)).profile;
     assert.deepEqual(saved.units[0].manual360,live);assert.equal(saved.units[0].x,7000);assert.equal(saved.units[1].manual360,undefined);
@@ -122,7 +160,7 @@ test('native tag dragging updates one unit, persists, supports undo/redo, cancel
     assert.equal(s.service.nativeSession.revision,3);assert.equal((await s.service.load(profile.id)).profile.units[1].manual360,undefined);
     assert.equal(await s.page.evaluate(()=>window.vars['control.usercontrol']),'all');
     // Invalid geometry or stale scene cannot change the file or revision.
-    const source={page:s.page,frame:s.page.mainFrame()};
+    const source={page:s.service.page,frame:s.service.page.mainFrame()};
     await assert.rejects(s.service.commitNativeMove(source,{token,kind:'move',code:'TH8A-170',position:{ath:0,atv:91}}),/không hợp lệ/);
     await s.page.evaluate(()=>window.vars['scene[scene_test].content']='changed-pano');
     await assert.rejects(s.service.commitNativeMove(source,{token,kind:'move',code:'TH8A-170',position:{ath:0,atv:1}}),/Cảnh đã đổi/);
@@ -134,7 +172,7 @@ test('native tag dragging updates one unit, persists, supports undo/redo, cancel
     await s.service.disableNative(token);await assert.rejects(s.service.commitNativeMove(source,{token,kind:'undo'}),/Demo lại/);
     await s.service.clear();assert.equal(await s.page.locator('#vhub-mapping-drag-toolbar').count(),0);
     assert.equal(await s.page.evaluate(()=>!!window.__vhubMappingDragEditor),false);
-  }finally{await s.close();}
+  }finally{await second?.close();await s.close();}
 });
 test('existing 2D tags can be selected and placed as one group without calibration checkpoints',{timeout:30000},async()=>{
   const s=await setup();try{

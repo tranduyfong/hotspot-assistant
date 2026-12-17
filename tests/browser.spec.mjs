@@ -76,6 +76,87 @@ test('đặt hai nháp, lưu một lần và xác minh đọc lại; chặn vị
     assert.equal(driver.pending.length, 0);
     assert.equal(driver.hotspots.length, 2);
     await assert.rejects(driver.stage([position('AS76-09')]), /đã gắn/);
+    await driver.zoom(driver.hotspots.find(h => h.code === 'AS76-09'));
+    await page.evaluate(() => {
+      const manager = document.getElementById('manager');
+      const renderPins = window.render;
+      window.render = () => {
+        renderPins();
+        if (window.fixture.moveDrafts) manager.insertAdjacentHTML('beforeend',
+          '<div>Bộ nhớ phiên: '+window.fixture.moveDrafts+' thay đổi chưa lưu</div>');
+      };
+      const overlay = document.createElement('div');
+      overlay.className = 'cursor-crosshair bg-transparent';
+      overlay.style.cssText = 'position:absolute;inset:0;width:950px;height:750px';
+      manager.addEventListener('click', e => {
+        if (e.target.textContent !== 'Di chuyển') return;
+        window.fixture.moving = e.target.closest('.row').firstElementChild.firstElementChild.textContent;
+        manager.insertAdjacentHTML('beforeend','<p>Đang gắn «'+window.fixture.moving+'» — click để đặt.</p>');
+        document.body.append(overlay);
+      });
+      overlay.addEventListener('click', e => {
+        const s = window.fixture;
+        if (!s.moving) return;
+        const k = document.getElementById('krpanoSWFObject'), rect = k.getBoundingClientRect();
+        const p = k.screentosphere(e.clientX-rect.left,e.clientY-rect.top);
+        Object.assign(s.hotspots.find(h => h.productCode === s.moving), {ath:p.x, atv:p.y});
+        if (s.moveDrafts !== undefined) s.moveDrafts++;
+        overlay.remove(); s.moving = null; render();
+      });
+    });
+    const before = await page.evaluate(() => {
+      window.fixture.hotspots[1].ath = window.fixture.hotspots[0].ath + 0.005;
+      render();
+      return window.fixture.hotspots;
+    });
+    for (const mode of ['cancel','save','draft']) {
+      const confirm = mode !== 'cancel';
+      if (mode === 'draft') {
+        await page.evaluate(hotspots => {
+          window.fixture.hotspots = hotspots;
+          window.fixture.moveDrafts = 0;
+          render();
+        },before);
+        await driver.zoom(before[0]);
+      }
+      const result = driver.moveFlatPin();
+      result.catch(() => {});
+      const apply = page.getByRole('button',{name:'Áp dụng trên VHUB'});
+      await apply.waitFor();
+      await page.locator('.pin').first().evaluate(pin => pin.classList.add('lc-fund-pin'));
+      const box = await page.getByRole('button',{name:'AS76-09',exact:true}).boundingBox();
+      const x = box.x+box.width/2, y = box.y+box.height/2;
+      await page.mouse.move(x,y);
+      assert.equal(await page.getByRole('tooltip').innerText(),'AS76-09');
+      await page.mouse.down();
+      assert.equal(await page.locator('#vhub-flat-code').isVisible(),false);
+      await page.mouse.move(x+120,y+60,{steps:6}); await page.mouse.up();
+      assert.equal(await page.locator('.pin').first().isVisible(),false);
+      const second = await page.locator('.pin').nth(1).boundingBox();
+      await page.mouse.move(second.x+5,second.y+5);
+      await page.mouse.down();
+      await page.mouse.move(second.x+55,second.y+85,{steps:5});
+      await page.mouse.up();
+      await page.locator('[data-flat-preview]').nth(1).waitFor();
+      assert.equal(await page.locator('.pin:visible').count(),0);
+      assert.equal(await page.locator('[data-flat-preview]:visible').count(),2);
+      if (!confirm) {
+        await page.getByRole('button',{name:'Hoàn tác'}).click();
+        assert.equal(await page.locator('.pin:visible').count(),1);
+      }
+      assert.equal(await apply.isEnabled(),true);
+      assert.deepEqual(await page.evaluate(() => window.fixture.hotspots),before);
+      if (confirm) await apply.click(); else await page.keyboard.press('Escape');
+      const message = (await result).message;
+      assert.match(message,confirm ? /xác minh vị trí mới của 2 căn/ : /hủy/);
+      if (mode === 'draft') assert.match(message,/Duyệt 2 nháp/);
+      if (mode === 'save') assert.match(message,/Đã lưu 2 căn/);
+      assert.equal(await page.locator('[data-flat-preview]').count(),0);
+      if (!confirm) assert.equal(await page.locator('.pin:visible').count(),2);
+    }
+    const after = await page.evaluate(() => window.fixture.hotspots);
+    assert.ok(Math.abs(after[1].ath-before[1].ath-50/50000)<0.00003);
+    assert.ok(Math.abs(after[0].ath-before[0].ath-120/50000)<0.00003);
   } finally { await browser.close(); }
 });
 

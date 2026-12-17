@@ -6,6 +6,7 @@ const MAX_BATCH = 50;
 const checked = new Set();
 const recentScans = new Map();
 let previewRequest = 0;
+let decodedPreview=null;
 let state = { pending: [], approvals: [], draftCodes: [] },
   selected = null,
   scan = null,
@@ -149,6 +150,7 @@ function renderControls() {
     lastProjectId = state.projectId;
   }
   const project = state.projects?.find(p => p.id === $('project-select').value);
+  $('flat-drag').disabled = busy || !state.map || !state.assignedCount || !!state.draftCodes.length || project?.id !== state.projectId;
   $('connect').disabled = busy || project?.flatScene === null;
   $('connect').title = project?.flatScene === null ? 'Dự án chưa có mặt bằng 2D; bấm Mở 360 để xem.' : '';
   $('project-360').href = project?.panoramaUrl || `https://vhub.com.vn/du-an/${$('project-select').value}/quy-can-360`;
@@ -159,6 +161,16 @@ function renderControls() {
     !point ||
     !scan ||
     scan.code !== selected;
+  const nearby=nearbyCodes();
+  $('approve-next').hidden=!nearby.some(code=>!approved(code));
+  $('approve-next').disabled=$('approve').disabled;
+  $('nearby').hidden=!nearby.length;
+  const nearbyKey=JSON.stringify(nearby.map(code=>[code,!!approved(code)]));
+  if ($('nearby-codes').dataset.codes!==nearbyKey) {
+    $('nearby-codes').dataset.codes=nearbyKey;
+    $('nearby-codes').innerHTML=nearby.map(code=>`<button class="candidate" data-neighbor="${escape(code)}">${escape(code)}${approved(code)?' · đã xác nhận':''}</button>`).join('');
+  }
+  for(const item of $('nearby-codes').children)item.disabled=busy;
   $('stage-one').disabled = busy || !hasTarget || !known || state.draftCodes.includes(selected);
   $('stage-batch').disabled =
     busy || !checked.size || checked.size > MAX_BATCH || [...checked].some((c) => !approved(c) || state.draftCodes.includes(c));
@@ -202,12 +214,13 @@ function renderState() {
       stage: state.writeMode === 'immediate' ? 'Gắn, lưu và kiểm tra trên VHUB' : 'Đặt nháp trên VHUB',
       save: 'Lưu và kiểm tra trên máy chủ',
       zoom: 'Mở vị trí trên VHUB',
+      'flat-drag': 'Kéo thả trên mặt bằng quỹ căn',
       discard: 'Hủy bản nháp',
     };
     $('job-title').textContent = names[job.action] || 'Xử lý công việc';
     $('job-message').textContent = job.action === 'scan-batch' && job.status === 'completed' && job.result
       ? `Hoàn tất ${job.result.codes.length} căn · dùng lại ${job.result.reusedCount || 0} kết quả · ${((job.result.elapsedMs || 0) / 1000).toFixed(1)} giây. Bấm từng căn để duyệt vị trí.`
-      : job.message;
+      : job.result?.message || job.message;
   }
   const names = {
     sync: 'Đồng bộ',
@@ -250,30 +263,41 @@ function choose(code) {
   renderList();
   renderControls();
 }
-async function openCode(code) {
+function nearbyCodes() {
+  if(!scan)return [];
+  const pending=new Set(state.pending.map(p=>p.code));
+  return [...new Set(scan.candidates.map(c=>c.code))].filter(code=>code!==selected&&pending.has(code));
+}
+async function openCode(code, sourceImageId) {
+  if(!sourceImageId && scan?.candidates.some(c=>c.code===code))sourceImageId=scan.imageId;
   choose(code);
   const id = recentScans.get(code), request = previewRequest;
-  if (!id) return;
+  if (!id && !sourceImageId && !state.recognizedCodes?.includes(code)) return;
   try {
-    const value = await api(`/api/scan-result/${id}`);
+    const value = id&&!sourceImageId ? await api(`/api/scan-result/${id}`) :
+      await api('/api/review-code',{code,mapId:state.map.id,imageId:sourceImageId});
     if (request === previewRequest) await showScan(value);
   } catch (e) { if (request === previewRequest) error(e.message); }
 }
 async function showScan(value) {
   if (selected !== value.code) choose(value.code);
   const request = ++previewRequest;
-  const response = await fetch(`/api/preview/${value.id}`, { headers: { 'X-Tool-Key': key } });
-  if (!response.ok) throw new Error('Không tải được vùng ảnh.');
-  const url = URL.createObjectURL(await response.blob());
-  const loaded = new Image();
-  loaded.src = url;
-  try { await loaded.decode(); } catch (e) { URL.revokeObjectURL(url); throw e; }
-  if (request !== previewRequest) { URL.revokeObjectURL(url); return; }
-  if (previewUrl) URL.revokeObjectURL(previewUrl);
-  previewUrl = url;
+  const imageId=value.imageId||value.id;
+  if(decodedPreview?.id!==imageId){
+    const response = await fetch(`/api/preview/${value.id}`, { headers: { 'X-Tool-Key': key } });
+    if (!response.ok) throw new Error('Không tải được vùng ảnh.');
+    const url = URL.createObjectURL(await response.blob());
+    const loaded = new Image();
+    loaded.src = url;
+    try { await loaded.decode(); } catch (e) { URL.revokeObjectURL(url); throw e; }
+    if (request !== previewRequest) { URL.revokeObjectURL(url); return; }
+    if (previewUrl) URL.revokeObjectURL(previewUrl);
+    previewUrl = url;
+    decodedPreview={id:imageId,image:loaded};
+  }
   scan = value;
   recentScans.set(scan.code, scan.id);
-  image = loaded;
+  image = decodedPreview.image;
   const canvas = $('map-canvas');
   canvas.width = scan.width;
   canvas.height = scan.height;
@@ -281,10 +305,11 @@ async function showScan(value) {
   $('image-empty').hidden = true;
   const matches = scan.candidates.filter((c) => c.code === selected);
   point = matches.length === 1 ? { x: matches[0].x, y: matches[0].y } : null;
+  if(!point)$('point-label').textContent=matches.length?'Chọn một trong các vị trí trùng mã để đối chiếu':'Chưa tìm thấy vị trí của mã đang chọn';
   // Always initialize from the fresh scan. A previous approval may belong to
   // a neighbouring lot and must never silently replace this scan's result.
   $('preview-note').textContent =
-    `${scan.anchorCode ? 'Mốc ' + scan.anchorCode : 'Vùng đang xem'} · ${scan.reused ? 'dùng kết quả đã dò · Quét lại để đọc mới' : 'ảnh mặt bằng gốc'}`;
+    `${scan.anchorCode ? 'Mốc ' + scan.anchorCode : 'Vùng đang xem'} · ${scan.reused ? 'dùng kết quả đã dò · Quét lại để đọc mới' : 'ảnh mặt bằng gốc'} · ${new Set(scan.candidates.map(c=>c.code)).size} mã đọc được`;
   $('candidates').innerHTML = matches.length
     ? matches
         .map(
@@ -306,6 +331,7 @@ function resizeImage(center = false) {
   $('zoom-value').textContent = `${Math.round(zoom * 100)}%`;
   if (center && image)
     requestAnimationFrame(() => {
+      if(!image||!scan)return;
       const viewport = $('image-viewport');
       viewport.scrollLeft = (point?.x ?? scan.width / 2) * zoom - viewport.clientWidth / 2;
       viewport.scrollTop = (point?.y ?? scan.height / 2) * zoom - viewport.clientHeight / 2;
@@ -368,7 +394,7 @@ async function poll() {
         toast(`Đã dò ${result.codes.length} căn · dùng lại ${result.reusedCount || 0} kết quả. Bấm từng căn để duyệt.`, 'success');
         await openCode(result.codes.includes(selected) ? selected : result.codes[0]);
       }
-      if (job.action === 'sync' && !selected && state.pending.length) choose(state.pending[0].code);
+      if (job.action === 'sync' && !selected && state.pending.length) await openCode(state.pending[0].code);
     }
   } catch (e) {
     error(`Không kết nối được tool: ${e.message}`);
@@ -430,6 +456,7 @@ $('scan-batch').onclick = () =>
   action('/api/scan-batch', { codes: [...checked], radius: Number($('radius').value) });
 $('stage-batch').onclick = () => action('/api/stage', { codes: [...checked] });
 $('stage-one').onclick = () => action('/api/stage', { codes: [selected] });
+$('flat-drag').onclick = () => action('/api/flat-drag');
 $('zoom-vhub').onclick = () =>
   action('/api/zoom', { code: selected, anchorCode: $('anchor').value || undefined });
 $('save').onclick = () => action('/api/save');
@@ -440,6 +467,15 @@ $('approve').onclick = () =>
     scanId: scan.id,
     point,
   });
+$('nearby-codes').onclick=e=>{
+  const button=e.target.closest('[data-neighbor]');
+  if(button && scan)void openCode(button.dataset.neighbor,scan.imageId);
+};
+$('approve-next').onclick=async()=>{
+  const next=nearbyCodes().find(code=>!approved(code)),source=scan,code=selected;
+  const saved=await action('/api/approve',{code,scanId:source.id,point});
+  if(saved?.position&&next&&scan===source&&selected===code)await openCode(next,source.imageId);
+};
 $('image-zoom').oninput = () => resizeImage(true);
 window.addEventListener('resize', () => resizeImage(true));
 $('map-canvas').onclick = (e) => {
