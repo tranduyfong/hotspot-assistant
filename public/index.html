@@ -28,7 +28,11 @@
           <h1>Tìm đúng mã. Gắn đúng ô.</h1>
           <p>Đọc vùng mặt bằng, xác nhận vị trí một lần và dùng lại cho những ngày sau.</p>
         </div>
-        <button id="export" class="quiet">↓ Sao lưu vị trí</button>
+        <div>
+          <button id="flat-group" disabled>Di chuyển cụm căn 2D</button>
+          <button id="flat-remove" disabled>Khoanh vùng gỡ tag 2D</button>
+          <button id="export" class="quiet">↓ Sao lưu vị trí</button>
+        </div>
       </section>
       <section class="metrics" aria-label="Tổng quan">
         <div>
@@ -124,6 +128,7 @@
             ><button id="scan" class="primary">Dò mã</button
             ><button id="rescan" title="Đọc lại ảnh bằng OCR, bỏ qua kết quả đã lưu">Quét lại</button
             ><button id="image-only">Chỉ lấy ảnh</button>
+            <button id="scan-area" class="primary" title="Đưa cụm căn vào giữa màn hình VHUB rồi quét theo kích thước Vùng ảnh">Quét vùng VHUB</button>
           </div>
           <div class="viewer-toolbar">
             <span id="preview-note">Ảnh được đọc từ nguồn mặt bằng gốc</span
@@ -144,8 +149,8 @@
               <span>▧</span>
               <h3>Chưa có vùng ảnh</h3>
               <p>
-                Chọn căn ở bên trái, rồi bấm Dò mã.<br />Bạn cũng có thể lấy ảnh và chọn đúng ô trực
-                tiếp.
+                Đưa cụm căn vào giữa bản đồ VHUB rồi bấm Quét vùng VHUB.<br />
+                Để tìm một căn cụ thể, chọn căn ở bên trái rồi bấm Dò mã.
               </p>
             </div>
             <canvas

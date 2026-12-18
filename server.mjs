@@ -76,45 +76,131 @@ async function reuseScan(source, code, signal) {
   return persistScan({ ...source, id: randomUUID(), code, reused: true,
     sourceScanId: source.id, sessionId: scanSessionId, reusedAt: new Date().toISOString() });
 }
-async function scanCode(body, signal) {
+function scanLocation(code, body) {
+  if (!code || body.currentView) return {};
+  const saved = store.data.approvals[approvalKey(driver.map.id,code)];
+  if (saved?.ocrVersion === OCR_VERSION) return {center:saved};
+  const anchors = nearestAnchors(code,driver.hotspots);
+  const anchor = body.anchorCode ? anchors.find(a=>a.code===body.anchorCode) : anchors[0];
+  if (anchor) return {anchor,center:worldToMapPixel(anchor)};
+  // A confirmed neighbour still locates the street after its VHUB tag is removed.
+  const local = Object.values(store.data.approvals).filter(p =>
+    p.mapId === driver.map.id && p.ocrVersion === OCR_VERSION && p.source === 'user-reviewed');
+  const neighbour = nearestAnchors(code,local,1)[0];
+  return {anchor:neighbour,center:neighbour};
+}
+async function viewCenter() {
+  if (!driver.page?.url().startsWith(driver.url)) throw new Error('Mở lại mặt bằng 2D của dự án đang chọn trên VHUB.');
+  const world = await driver.page.evaluate(scene => {
+    const k = document.getElementById('krpanoSWFObject');
+    if (!k || k.get('image.type') !== 'flat' || String(k.get('xml.scene')).toLowerCase() !== scene) return null;
+    return {ath:k.get('view.hlookat'), atv:k.get('view.vlookat')};
+  },driver.scene);
+  if (!world) throw new Error('Cảnh VHUB đã đổi. Kết nối lại mặt bằng 2D để quét.');
+  const center = worldToMapPixel(world);
+  if (center.x < 0 || center.x >= driver.map.width || center.y < 0 || center.y >= driver.map.height)
+    throw new Error('Đưa dãy căn cần quét vào giữa màn hình VHUB.');
+  return center;
+}
+async function scanCode(body, signal, {areaOnly = false, progress = ''} = {}) {
   if (!driver.map) throw new Error('Bấm Kết nối & đồng bộ trước.');
-  const code = codeOf(body.code);
-  if (!driver.pending.some(p => p.code === code)) throw new Error('Căn này không còn nằm trong danh sách chờ gắn.');
-  const reusable = scanCache.find(driver.map.id, code, body);
+  const code = areaOnly ? null : codeOf(body.code);
+  if (code && !driver.pending.some(p => p.code === code)) throw new Error('Căn này không còn nằm trong danh sách chờ gắn.');
+  const reusable = code && scanCache.find(driver.map.id, code, body);
   if (reusable) return reuseScan(reusable, code, signal);
-  const anchors = nearestAnchors(code, driver.hotspots);
-  const anchor = body.anchorCode ? anchors.find(a => a.code === body.anchorCode) : anchors[0];
-  const approved = store.data.approvals[approvalKey(driver.map.id, code)];
-  if (!anchor && !approved && !body.currentView) throw new Error('Chưa có mốc cùng dãy mã. Dùng Lấy vùng đang xem sau khi tự di chuyển bản đồ tới dãy này.');
-  let center = (approved?.ocrVersion === OCR_VERSION && approved) || (anchor && worldToMapPixel(anchor));
-  if (!center && !body.currentView) throw new Error('Vị trí cũ cần được dò lại. Chọn vùng đang xem trên VHUB.');
-  if (body.currentView) {
-    const world = await driver.page.evaluate(() => { const k = document.getElementById('krpanoSWFObject'); return { ath: k.get('view.hlookat'), atv: k.get('view.vlookat') }; });
-    center = worldToMapPixel(world);
-  }
+  const location = scanLocation(code,body);
+  const center = location.center || await viewCenter();
+  const quick = driver.projectId === 'vinhomes-hai-van-bay' && !body.force;
   const knownCodes=[...new Set([...driver.products,...driver.hotspots].map(p=>p.code))].sort();
   const catalog=createHash('sha256').update(JSON.stringify(knownCodes));
   if(driver.projectId==='vinhomes-global-gate-ha-long')catalog.update('blue-label-v2');
+  if(driver.projectId==='vinhomes-hai-van-bay')catalog.update(quick ? 'hai-van-line-v2' : 'hai-van-full-v2');
   const catalogHash=catalog.digest('hex');
-  if (!body.force && !body.currentView && body.ocr!==false) {
+  if (!body.force && body.ocr!==false) {
     const region=scanCache.findRegion(driver.map.id,catalogHash,patchBounds(driver.map,center,body.radius));
     if(region)return reuseScan(region,code,signal);
   }
   const id = randomUUID(), output = join(dataRoot, 'scans', `${id}.png`);
   const bounds = await buildPatch({ context: driver.context, map: driver.map, center, radius: body.radius,
     root: dataRoot, output, notify, signal });
-  const scan = { id, imageId: id, code, mapId: driver.map.id, ...bounds, anchorCode: anchor?.code || null,
+  const scan = { id, imageId: id, code, mapId: driver.map.id, ...bounds, anchorCode: location.anchor?.code || null, quick,
     candidates: [], radius: scanRadius(body.radius), ocrVersion: OCR_VERSION, createdAt: new Date().toISOString(), sessionId: scanSessionId };
   // Keep the readable patch even if OCR is cancelled or its dependencies are absent.
   await persistScan(scan);
   if (body.ocr !== false && ocrConfig().ready) {
-    scan.candidates = (await readLabels(output, notify, signal, code, {
-      project: driver.projectId, knownCodes,
+    scan.candidates = (await readLabels(output, message=>notify(progress+message), signal, code, {
+      project: driver.projectId, knownCodes, quick,
     })).map(c => ({ ...c, id: randomUUID() }));
     scan.exhaustive=ocrWasExhaustive(scan.candidates,code);
     scan.catalogHash=catalogHash;
   } else scan.warning = 'Vùng ảnh đã sẵn sàng. Có thể chọn vị trí trực tiếp; chạy CAI_OCR.bat để bật dò mã tự động.';
   return persistScan(scan);
+}
+async function scanArea(body, signal) {
+  if (!ocrConfig().ready) throw new Error('Chạy CAI_OCR.bat để bật nhận diện mã.');
+  const scan = await scanCode({radius:body.radius,currentView:true},signal,{areaOnly:true});
+  const found = new Set(scan.candidates.map(c=>c.code));
+  const codes = driver.pending.map(p=>p.code).filter(code=>found.has(code));
+  const first = codes.find(code=>store.data.approvals[approvalKey(scan.mapId,code)]?.ocrVersion !== OCR_VERSION) || codes[0];
+  const message = `Đọc được ${found.size} mã, trong đó có ${codes.length} căn chờ gắn.` +
+    (first ? ' Duyệt từng vị trí trên ảnh.' : ' Đưa dãy khác vào giữa VHUB hoặc tăng vùng ảnh rồi quét lại.');
+  return {message,codes,preview:first ? await reuseScan(scan,first,signal) : null};
+}
+async function scanBatch(body,signal) {
+  const codes = [...new Set((body.codes || []).map(codeOf))];
+  if (!driver.map) throw new Error('Bấm Kết nối & đồng bộ trước.');
+  if (!codes.length || codes.length > MAX_BATCH) throw new Error(`Chọn từ 1 tới ${MAX_BATCH} căn mỗi lượt dò.`);
+  const started = performance.now(), results = new Map(), withoutAnchor = [], located = [];
+  const newImages = new Set();
+  const mapId = driver.map.id;
+  for (const code of codes) {
+    signal.throwIfAborted();
+    if (!driver.pending.some(p=>p.code===code)) throw new Error(`${code} không còn chờ gắn. Đồng bộ lại.`);
+    const cached = scanCache.forReview(mapId,code);
+    if (cached) {
+      results.set(code,await reuseScan(cached,code,signal));
+      continue;
+    }
+    const {center} = scanLocation(code,{});
+    if (center) located.push({code,center});
+    else withoutAnchor.push(code);
+  }
+  // Scan the densest neighbourhood first. An estimate only changes ordering:
+  // skip a later read only for a real match or an identical completed patch.
+  const radius = scanRadius(body.radius);
+  for (const item of located) {
+    item.neighbours = located.filter(({center}) =>
+      Math.abs(center.x-item.center.x)<radius && Math.abs(center.y-item.center.y)<radius).length;
+  }
+  located.sort((a,b)=>b.neighbours-a.neighbours);
+  for (const {code} of located) {
+    const progress = `${results.size+1}/${codes.length} · ${code} · `;
+    const scan = await scanCode({code,radius},signal,{progress});
+    if (!scan.reused) newImages.add(scan.imageId);
+    results.set(code,scan);
+  }
+  // All missing streets share one fallback patch, even if none of their codes occur in it.
+  let area;
+  for (const code of withoutAnchor) {
+    signal.throwIfAborted();
+    const cached = scanCache.forReview(mapId,code);
+    if (cached) results.set(code,await reuseScan(cached,code,signal));
+    else if (!area) {
+      area = await scanCode({radius,currentView:true},signal,{areaOnly:true,progress:'Vùng VHUB · '});
+      results.set(code,await reuseScan(area,code,signal));
+    } else results.set(code,await reuseScan(area,code,signal));
+  }
+  // Later patches may have found a code that was missing in its own patch.
+  for (const [code,scan] of results) {
+    if (scan.candidates.some(c=>c.code===code)) continue;
+    const better = scanCache.forReview(mapId,code);
+    if (better) results.set(code,await reuseScan(better,code,signal));
+  }
+  const found = codes.filter(code=>results.get(code).candidates.some(c=>c.code===code));
+  if (area && !area.reused) newImages.add(area.imageId);
+  const reusedCount = codes.length-newImages.size;
+  return {codes,scanIds:codes.map(code=>results.get(code).id),found,reusedCount,
+    fallbackCount:withoutAnchor.length,scannedCount:codes.length-reusedCount,elapsedMs:Math.round(performance.now()-started)};
 }
 async function bodyOf(req) {
   let data = ''; for await (const chunk of req) { data += chunk; if (data.length > 256000) throw new Error('Yêu cầu quá lớn.'); }
@@ -152,19 +238,8 @@ async function post(path, body) {
     return { pending: result.pending.length, assigned: result.assignedCount };
   });
   if (path === '/api/scan') return startJob('scan', signal => scanCode(body, signal), true);
-  if (path === '/api/scan-batch') return startJob('scan-batch', async signal => {
-    const codes = [...new Set((body.codes || []).map(codeOf))];
-    if (!codes.length || codes.length > MAX_BATCH) throw new Error(`Chọn từ 1 tới ${MAX_BATCH} căn mỗi lượt dò.`);
-    const results = [], started = performance.now();
-    for (const code of codes) {
-      signal.throwIfAborted();
-      notify(`Dò ${results.length + 1}/${codes.length}: ${code}`);
-      results.push(await scanCode({ code, radius: body.radius }, signal));
-    }
-    const reusedCount = results.filter(s => s.reused).length;
-    return { scanIds: results.map(s => s.id), codes, reusedCount, scannedCount: results.length - reusedCount,
-      elapsedMs: Math.round(performance.now() - started) };
-  }, true);
+  if (path === '/api/scan-area') return startJob('scan-area',signal=>scanArea(body,signal),true);
+  if (path === '/api/scan-batch') return startJob('scan-batch',signal=>scanBatch(body,signal),true);
   if (job?.status === 'running') throw new Error('Tool đang xử lý. Hãy chờ công việc hiện tại hoàn tất.');
   if (path === '/api/review-code') {
     const code=codeOf(body.code);
@@ -203,6 +278,8 @@ async function post(path, body) {
     await store.log('unapprove', { codes: [code] }); return { code };
   }
   if (path === '/api/flat-drag') return startJob('flat-drag', () => driver.moveFlatPin());
+  if (path === '/api/flat-remove') return startJob('flat-remove', () => driver.removeFlatPins());
+  if (path === '/api/flat-group') return startJob('flat-group', () => driver.moveFlatGroup());
   if (path === '/api/zoom') return startJob('zoom', async () => {
     const code = codeOf(body.code);
     const position = store.data.approvals[approvalKey(driver.map?.id, code)];

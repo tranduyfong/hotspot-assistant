@@ -25,6 +25,13 @@ test('position filters, random 10/20, batch review and forced rescan work togeth
     if (path.startsWith('/api/scan-result/')) return json(results.get(path.split('/').at(-1)));
     if (request.method() === 'POST') {
       const body = request.postDataJSON(); posts.push({ path, body });
+      if (path === '/api/scan-area') {
+        state.job = {id:'area-1',status:'completed',action:'scan-area',result:{
+          message:'Đọc được 2 mã',codes:['AS-08','AS-09'],
+          preview:{id:'area',imageId:'area',code:'AS-08',width:100,height:100,
+            candidates:[{code:'AS-08',confidence:.94,x:11,y:23},{code:'AS-09',confidence:.98,x:37,y:42}]}
+        }};
+      }
       if (path === '/api/scan-batch') {
         body.codes.forEach((code, i) => results.set(`scan-${i}`, {
           id: `scan-${i}`, imageId:`img-${i}`, code, width: 100, height: 100, reused: true,
@@ -56,6 +63,10 @@ test('position filters, random 10/20, batch review and forced rescan work togeth
   assert.equal(await page.locator('#project-360').getAttribute('href'),PROJECTS['the-parkland-imperia-ocean-city'].panoramaUrl);
   await page.selectOption('#project-select','vinhomes-golden-city');
   assert.equal(await page.locator('#connect').isEnabled(),true);
+  await page.click('#scan-area');
+  await page.waitForFunction(()=>document.getElementById('target-title').textContent==='AS-08' && !document.getElementById('approve').disabled);
+  assert.deepEqual(posts.find(p=>p.path==='/api/scan-area').body,{radius:1200});
+  assert.equal(await page.locator('[data-neighbor="AS-09"]').count(),1);
   await page.selectOption('#position-filter', 'confirmed');
   assert.equal(await page.locator('.lot-row').count(), 5);
   await page.selectOption('#position-filter', 'unresolved');
@@ -67,7 +78,8 @@ test('position filters, random 10/20, batch review and forced rescan work togeth
   await page.click('#random-20');
   assert.equal(await page.locator('[data-check]:checked').count(), 20);
   await page.click('#scan-batch');
-  await page.waitForFunction(() => !document.getElementById('map-canvas').hidden);
+  await page.waitForFunction(() => !document.getElementById('map-canvas').hidden &&
+    document.getElementById('preview-note').textContent.includes('dùng kết quả đã dò'));
   const batch = posts.find(p => p.path === '/api/scan-batch').body.codes;
   assert.equal(batch.length, 20);
   assert.equal(new Set(batch).size, 20);
@@ -94,6 +106,16 @@ test('position filters, random 10/20, batch review and forced rescan work togeth
   await page.waitForFunction(()=>!document.getElementById('approve').disabled);
   assert.deepEqual(posts.filter(p=>p.path==='/api/approve').at(-1).body,{code:'AS-06',scanId:'neighbor',point:{x:10,y:12}});
   assert.equal(posts.filter(p=>p.path==='/api/scan').length,1);
+  await page.click('#select-approved');
+  assert.equal(await page.locator('[data-check]:checked').count(), 5);
+  state.draftCodes = ['AS-01', 'AS-02'];
+  state.job = {id:'partial', action:'stage', status:'failed', message:'Dừng tại AS-03'};
+  await page.waitForSelector('[data-check="AS-01"]:disabled');
+  assert.equal(await page.locator('[data-check]:checked').count(), 3);
+  assert.equal(await page.locator('#stage-batch').isEnabled(), true);
+  await page.click('#select-approved');
+  await page.click('#stage-batch');
+  assert.deepEqual(posts.find(p=>p.path==='/api/stage').body.codes,['AS-03','AS-04','AS-05']);
   await page.fill('#filter', 'no-such-code');
   assert.equal(await page.locator('.lot-row').count(), 0);
   assert.equal(await page.locator('#random-10').isDisabled(), true);

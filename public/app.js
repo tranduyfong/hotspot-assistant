@@ -85,12 +85,17 @@ function anchors(code) {
 function visibleLots() {
   return filterLots(state, { query: $('filter').value, status: $('position-filter').value });
 }
+function withoutDrafts(lots) {
+  const drafts = new Set(state.draftCodes);
+  return lots.filter(p => !drafts.has(p.code));
+}
 function renderList() {
   const filter = $('filter').value.trim().toUpperCase();
   const signature = JSON.stringify([
     state.pending,
     state.approvals,
     state.recognizedCodes,
+    state.draftCodes,
     [...checked],
     selected,
     filter,
@@ -103,8 +108,12 @@ function renderList() {
   $('pending-list').innerHTML = list.length
     ? list
         .map(
-          (p) =>
-            `<div class="lot-row ${p.code === selected ? 'active' : ''}"><input type="checkbox" aria-label="Chọn ${escape(p.code)}" data-check="${escape(p.code)}" ${checked.has(p.code) ? 'checked' : ''}><button data-code="${escape(p.code)}"><strong>${escape(p.code)}</strong><small>${p.area ? escape(p.area) + ' m² · ' : ''}${escape(p.subdivision || p.status)}</small><span class="row-status ${approved(p.code) ? 'verified' : ''}">${approved(p.code) ? '✓ Đã xác nhận vị trí' : state.recognizedCodes?.includes(p.code) ? '⌖ Đã đọc được mã · chờ duyệt' : 'Chưa có vị trí'}</span></button></div>`,
+          (p) => {
+            const draft = state.draftCodes.includes(p.code);
+            const status = draft ? 'Đã đặt nháp' : approved(p.code) ? '✓ Đã xác nhận vị trí' :
+              state.recognizedCodes?.includes(p.code) ? '⌖ Đã đọc được mã · chờ duyệt' : 'Chưa có vị trí';
+            return `<div class="lot-row ${p.code === selected ? 'active' : ''}"><input type="checkbox" aria-label="Chọn ${escape(p.code)}" data-check="${escape(p.code)}" ${draft ? 'disabled' : checked.has(p.code) ? 'checked' : ''}><button data-code="${escape(p.code)}"><strong>${escape(p.code)}</strong><small>${p.area ? escape(p.area) + ' m² · ' : ''}${escape(p.subdivision || p.status)}</small><span class="row-status ${approved(p.code) ? 'verified' : ''}">${status}</span></button></div>`;
+          },
         )
         .join('')
     : '<div class="empty"><span>✓</span><p>Không có căn phù hợp.</p></div>';
@@ -131,11 +140,13 @@ function renderControls() {
   const known = Boolean(approved());
   $('connect').disabled = busy;
   $('project-select').disabled = busy;
-  for (const item of $('pending-list').querySelectorAll('button, input')) item.disabled = busy;
+  for (const item of $('pending-list').querySelectorAll('button, input'))
+    item.disabled = busy || state.draftCodes.includes(item.dataset.check);
   $('select-approved').disabled = busy;
   $('clear-selected').disabled = busy;
   $('position-filter').disabled = busy;
-  for (const id of ['random-10', 'random-20']) $(id).disabled = busy || !visibleLots().length;
+  const noChoices = busy || !withoutDrafts(visibleLots()).length;
+  for (const id of ['random-10', 'random-20']) $(id).disabled = noChoices;
   $('connect').textContent = state.syncedAt ? '↻ Đồng bộ lại' : 'Kết nối & đồng bộ';
   if (state.projects?.length && $('project-select').options.length !== state.projects.length) {
     $('project-select').innerHTML = state.projects.map((p) => `<option value="${escape(p.id)}">${escape(p.name)}${p.flatScene === null ? ' · chỉ 360' : ''}</option>`).join('');
@@ -151,6 +162,10 @@ function renderControls() {
   }
   const project = state.projects?.find(p => p.id === $('project-select').value);
   $('flat-drag').disabled = busy || !state.map || !state.assignedCount || !!state.draftCodes.length || project?.id !== state.projectId;
+  $('flat-remove').disabled = $('flat-drag').disabled;
+  $('flat-group').disabled = $('flat-drag').disabled;
+  $('scan-area').disabled = busy || !state.map || !state.ocrReady || project?.id !== state.projectId;
+  $('rescan').textContent = state.projectId === 'vinhomes-hai-van-bay' ? 'Quét kỹ' : 'Quét lại';
   $('connect').disabled = busy || project?.flatScene === null;
   $('connect').title = project?.flatScene === null ? 'Dự án chưa có mặt bằng 2D; bấm Mở 360 để xem.' : '';
   $('project-360').href = project?.panoramaUrl || `https://vhub.com.vn/du-an/${$('project-select').value}/quy-can-360`;
@@ -211,15 +226,18 @@ function renderState() {
       sync: 'Đồng bộ dữ liệu VHUB',
       scan: 'Dò vị trí mã căn',
       'scan-batch': 'Dò danh sách căn',
+      'scan-area': 'Quét vùng VHUB',
       stage: state.writeMode === 'immediate' ? 'Gắn, lưu và kiểm tra trên VHUB' : 'Đặt nháp trên VHUB',
       save: 'Lưu và kiểm tra trên máy chủ',
       zoom: 'Mở vị trí trên VHUB',
       'flat-drag': 'Kéo thả trên mặt bằng quỹ căn',
+      'flat-remove': 'Khoanh vùng gỡ tag 2D',
+      'flat-group': 'Di chuyển cụm căn 2D',
       discard: 'Hủy bản nháp',
     };
     $('job-title').textContent = names[job.action] || 'Xử lý công việc';
     $('job-message').textContent = job.action === 'scan-batch' && job.status === 'completed' && job.result
-      ? `Hoàn tất ${job.result.codes.length} căn · dùng lại ${job.result.reusedCount || 0} kết quả · ${((job.result.elapsedMs || 0) / 1000).toFixed(1)} giây. Bấm từng căn để duyệt vị trí.`
+      ? batchMessage(job.result)
       : job.result?.message || job.message;
   }
   const names = {
@@ -240,6 +258,11 @@ function renderState() {
   renderList();
   renderControls();
 }
+function batchMessage(result) {
+  const count = result.found?.length ?? result.codes.length;
+  const summary = `Tìm thấy ${count}/${result.codes.length} mã · dùng lại ${result.reusedCount} kết quả · ${((result.elapsedMs || 0) / 1000).toFixed(1)} giây.`;
+  return summary + (result.fallbackCount ? ` ${result.fallbackCount} căn thiếu mốc. Đưa cụm cần tìm vào giữa bản đồ rồi bấm Quét vùng VHUB để tìm thêm.` : '');
+}
 function choose(code) {
   previewRequest++;
   selected = code;
@@ -259,7 +282,7 @@ function choose(code) {
             `<option value="${escape(a.code)}">${escape(a.code)}${a.sameParity ? ' · cùng chẵn/lẻ' : ''}</option>`,
         )
         .join('')
-    : '<option value="">Chưa có mốc cùng dãy</option>';
+    : '<option value="">Tự tìm mốc hoặc dùng vùng VHUB</option>';
   renderList();
   renderControls();
 }
@@ -309,7 +332,7 @@ async function showScan(value) {
   // Always initialize from the fresh scan. A previous approval may belong to
   // a neighbouring lot and must never silently replace this scan's result.
   $('preview-note').textContent =
-    `${scan.anchorCode ? 'Mốc ' + scan.anchorCode : 'Vùng đang xem'} · ${scan.reused ? 'dùng kết quả đã dò · Quét lại để đọc mới' : 'ảnh mặt bằng gốc'} · ${new Set(scan.candidates.map(c=>c.code)).size} mã đọc được`;
+    `${scan.anchorCode ? 'Mốc ' + scan.anchorCode : 'Vùng đang xem'} · ${scan.reused ? 'dùng kết quả đã dò' : scan.quick ? 'quét nhanh' : 'ảnh mặt bằng gốc'} · ${new Set(scan.candidates.map(c=>c.code)).size} mã đọc được`;
   $('candidates').innerHTML = matches.length
     ? matches
         .map(
@@ -372,7 +395,7 @@ async function poll() {
   try {
     state = await api('/api/state');
     const pending = new Set(state.pending.map((p) => p.code));
-    for (const c of checked) if (!pending.has(c)) checked.delete(c);
+    for (const c of checked) if (!pending.has(c) || state.draftCodes.includes(c)) checked.delete(c);
     if (selected && !pending.has(selected) && state.syncedAt) {
       previewRequest++;
       selected = null;
@@ -388,11 +411,15 @@ async function poll() {
     if (job && job.status === 'completed' && job.id !== seenJob) {
       seenJob = job.id;
       if (job.action === 'scan' && job.result?.id) await showScan(job.result);
+      if (job.action === 'scan-area') {
+        if (job.result.preview) await showScan(job.result.preview);
+        else if (selected) choose(selected);
+      }
       if (job.action === 'scan-batch' && job.result?.scanIds) {
         const result = job.result;
         result.codes.forEach((code, i) => recentScans.set(code, result.scanIds[i]));
-        toast(`Đã dò ${result.codes.length} căn · dùng lại ${result.reusedCount || 0} kết quả. Bấm từng căn để duyệt.`, 'success');
-        await openCode(result.codes.includes(selected) ? selected : result.codes[0]);
+        const preferred = result.found?.length ? result.found : result.codes;
+        await openCode(preferred.includes(selected) ? selected : preferred[0]);
       }
       if (job.action === 'sync' && !selected && state.pending.length) await openCode(state.pending[0].code);
     }
@@ -421,7 +448,7 @@ $('pending-list').onchange = (e) => {
 };
 $('select-approved').onclick = () => {
   checked.clear();
-  state.pending
+  withoutDrafts(state.pending)
     .filter((p) => approved(p.code))
     .slice(0, MAX_BATCH)
     .forEach((p) => checked.add(p.code));
@@ -435,7 +462,7 @@ $('clear-selected').onclick = () => {
 };
 for (const size of [10, 20]) $(`random-${size}`).onclick = () => {
   checked.clear();
-  randomLots(visibleLots(), size).forEach(p => checked.add(p.code));
+  randomLots(withoutDrafts(visibleLots()), size).forEach(p => checked.add(p.code));
   renderList(); renderControls();
   toast(`Đã chọn ${checked.size} căn ngẫu nhiên trong bộ lọc hiện tại.`);
 };
@@ -448,6 +475,7 @@ function scanBody(extra = {}) {
   };
 }
 $('scan').onclick = () => action('/api/scan', scanBody());
+$('scan-area').onclick = () => action('/api/scan-area', {radius:Number($('radius').value)});
 $('rescan').onclick = () => action('/api/scan', scanBody({ force: true }));
 $('image-only').onclick = () => action('/api/scan', scanBody({ ocr: false, force: true }));
 $('current-view').onclick = () =>
@@ -457,6 +485,8 @@ $('scan-batch').onclick = () =>
 $('stage-batch').onclick = () => action('/api/stage', { codes: [...checked] });
 $('stage-one').onclick = () => action('/api/stage', { codes: [selected] });
 $('flat-drag').onclick = () => action('/api/flat-drag');
+$('flat-remove').onclick = () => action('/api/flat-remove');
+$('flat-group').onclick = () => action('/api/flat-group');
 $('zoom-vhub').onclick = () =>
   action('/api/zoom', { code: selected, anchorCode: $('anchor').value || undefined });
 $('save').onclick = () => action('/api/save');

@@ -9,6 +9,28 @@ spec.loader.exec_module(module)
 
 
 class PrintedCodeTests(unittest.TestCase):
+    def test_hai_van_corrects_only_an_absent_prefix_and_preserves_the_number(self):
+        known = {'VU1-70', 'VU1-72'}
+        self.assertEqual(module.hai_van_code('VUI-70', known, {'VU1'}), 'VU1-70')
+        self.assertIsNone(module.hai_van_code('VUI-70', known, {'VU1', 'VUI'}))
+        self.assertIsNone(module.hai_van_code('VUI-7O', known, {'VU1'}))
+
+    def test_hai_van_line_keeps_only_confident_catalog_codes_inside_block(self):
+        import cv2
+        import numpy as np
+        image = np.full((150, 270, 3), 255, np.uint8)
+        cv2.rectangle(image, (5, 5), (265, 145), (0, 0, 0), 3)
+        for x in (30, 110, 190):
+            cv2.rectangle(image, (x, 50), (x+42, 68), (0, 0, 0), -1)
+        reader = Mock(character='VU123-')
+        def recognize(*args, **kwargs):
+            return [(meta, code, score) for (meta, _), (code, score) in zip(
+                args[5], [('VU-12', .96), ('VU-13', .51), ('VU-14', .99)])]
+        with patch('easyocr.recognition.get_text', recognize), patch.object(module, 'emit'):
+            hits = list(module.hai_van_labels(image, reader, {'VU-12', 'VU-13'}))
+        self.assertEqual([hit['code'] for hit in hits], ['VU-12'])
+        self.assertAlmostEqual(hits[0]['y'], 59, delta=1)
+
     def test_reader_is_reused_and_thread_pool_is_initialized_once(self):
         torch, easyocr = Mock(), Mock()
         readers = {}

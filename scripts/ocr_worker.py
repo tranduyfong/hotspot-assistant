@@ -115,6 +115,73 @@ def small_blue_labels(image, reader, known_codes):
                 break
 
 
+def hai_van_code(raw, known_codes, prefixes):
+    if raw in known_codes:
+        return raw
+    prefix, _, number = raw.rpartition('-')
+    if prefix not in prefixes and prefix in {'VUI', 'VMI', 'TKI', 'LVI', 'SVI'}:
+        corrected = prefix[:-1] + '1-' + number
+        if corrected in known_codes:
+            return corrected
+    return None
+
+
+def hai_van_labels(image, reader, known_codes):
+    """Hải Vân Bay prints a short code above the area, rotated with the lot."""
+    import cv2
+    import numpy as np
+    from easyocr.recognition import get_text
+
+    gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
+    mask = cv2.dilate((gray < 130).astype('uint8'), np.ones((4, 4), np.uint8))
+    # RETR_LIST also finds labels enclosed by the solid black block outlines.
+    contours, _ = cv2.findContours(mask, cv2.RETR_LIST, cv2.CHAIN_APPROX_SIMPLE)
+    crops = []
+    for contour in contours:
+        (x, y), (w, h), angle = cv2.minAreaRect(contour)
+        if w < h:
+            w, h, angle = h, w, angle - 90
+        if not (28 < w < 76 and 18 < h < 26 and 1.25 < w / h < 3.6):
+            continue
+        angle = (angle + 90) % 180 - 90
+        # The even dilation kernel shifts both axes by half a pixel.
+        x, y = x - .5, y - .5
+        box = cv2.boxPoints(((x, y), (w, h), angle))
+        if (box < 0).any() or (box[:, 0] >= gray.shape[1]).any() or (box[:, 1] >= gray.shape[0]).any():
+            continue
+        width, height = round(w * 4), round(h * 4)
+        transform = cv2.getRotationMatrix2D((x, y), angle, 4)
+        transform[:, 2] += [width / 2 - x, height / 2 - y]
+        line = cv2.warpAffine(gray, transform, (width, height // 2 + 1), flags=cv2.INTER_CUBIC)
+        crop = cv2.normalize(line, None, 0, 255, cv2.NORM_MINMAX)
+        crops.append(((x, y, angle, box), crop))
+
+    ignored = ''.join(set(reader.character) - set('ABCDEFGHIJKLMNOPQRSTUVWXYZĐ0123456789-.'))
+    prefixes = {code.rpartition('-')[0] for code in known_codes}
+
+    def recognize(batch):
+        return get_text(reader.character, 48, 240, reader.recognizer, reader.converter,
+                        batch, ignored, batch_size=16, contrast_ths=0, workers=0)
+
+    for start in range(0, len(crops), 128):
+        batch = crops[start:start + 128]
+        emit('progress', message=f'Đọc nhãn Hải Vân Bay {start + len(batch)}/{len(crops)}')
+        results = recognize(batch)
+        retry = []
+        for index, (_, raw, confidence) in enumerate(results):
+            if .65 <= confidence < .9 and hai_van_code(raw, known_codes, prefixes):
+                crop = batch[index][1]
+                retry.append((index, cv2.copyMakeBorder(crop, 2, 2, 4, 4, cv2.BORDER_REPLICATE)))
+        verified = {index:hai_van_code(raw, known_codes, prefixes)
+                    for index, raw, score in (recognize(retry) if retry else []) if score >= .75}
+        for index, ((x, y, angle, box), raw, confidence) in enumerate(results):
+            code = hai_van_code(raw, known_codes, prefixes)
+            if code and (confidence >= .9 or verified.get(index) == code):
+                yield dict(code=code, raw=raw, confidence=round(float(confidence), 4),
+                           x=x, y=y, polygon=None, angle=angle, textBox=box.tolist(),
+                           positionSource='text', preprocessing='hai-van-line', ocrVersion=3)
+
+
 def run(body=None, readers=None):
     import cv2
     import numpy as np
@@ -133,6 +200,13 @@ def run(body=None, readers=None):
     height, width = image.shape[:2]
     golden = body.get('project') == 'vinhomes-golden-city'
     known_codes = set(body.get('knownCodes') or [])
+    if body.get('project') == 'vinhomes-hai-van-bay' and known_codes:
+        quick = list(hai_van_labels(image, reader, known_codes))
+        if body.get('quick'):
+            emit('result', candidates=quick)
+            return
+    else:
+        quick = []
     # Yellow parcels provide independent geometric evidence for a label's anchor.
     lots = []
     if not golden:
@@ -140,7 +214,7 @@ def run(body=None, readers=None):
         yellow = cv2.inRange(hsv, (15, 40, 150), (45, 255, 255))
         contours, _ = cv2.findContours(yellow, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
         lots = [c for c in contours if 300 < cv2.contourArea(c) < width * height * .08]
-    results = []
+    results = quick
     passes = [(angle, 'original') for angle in (0, -35, 55)]
     if golden:
         passes = [(angle, body.get('preprocessing', 'contrast')) for angle in (0, 90, -15, 15)]

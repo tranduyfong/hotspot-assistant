@@ -23,6 +23,131 @@ document.getElementById('pins').innerHTML=s.drafts.concat(s.hotspots).map(p=>'<b
 document.querySelector('canvas').onclick=e=>{const s=window.fixture;if(!s.armed)return;const r=k.getBoundingClientRect(),p=k.screentosphere(e.clientX-r.left,e.clientY-r.top);s.drafts.push({id:s.armed,productCode:s.armed,sceneName:'scene_mb_quy_can',ath:p.x,atv:p.y});s.armed=null;render()};render();
 </script></body></html>`;
 
+test('kéo cụm 2D giữ khoảng cách, hoàn tác và lưu một lần đúng các mã đã chọn', async () => {
+  const browser = await chromium.launch({channel:'msedge',headless:true});
+  try {
+    const page = await browser.newPage({viewport:{width:1600,height:950}});
+    const driver = new VhubDriver('unused');
+    await page.route('**/*', route=>route.request().isNavigationRequest()
+      ? route.fulfill({contentType:'text/html; charset=utf-8',body:fixture}) : route.abort());
+    await page.goto(driver.url);
+    driver.browser = browser;
+    driver.page = page;
+    driver.map = {width:3200,height:2200,hfov:1};
+    driver.assertMapCurrent = async () => {};
+    driver.ensureFlatScene = async () => {};
+    driver.hotspots = [0,1,2,3].map(id=>({id,code:'AS76-0'+id,ath:id*.002,atv:0}));
+    const rows = driver.hotspots.map(pin=>({...pin,sceneName:driver.scene,productCode:pin.code}));
+    driver.readPages = async () => rows;
+    let writes = 0;
+    driver.context = {request:{post:async (url,{data})=>{
+      writes++;
+      assert.equal(url,'https://api.vhub.com.vn/tours/'+driver.tour+'/hotspots/batch');
+      assert.deepEqual(data.deleteIds,[]);
+      assert.deepEqual(data.upserts.map(p=>p.productCode),['AS76-00','AS76-02']);
+      for (const update of data.upserts) Object.assign(rows.find(r=>r.productCode===update.productCode),update);
+      return {status:()=>200};
+    }}};
+    const button = name=>page.getByRole('button',{name,exact:true});
+    const job = driver.moveFlatGroup();
+    job.catch(()=>{});
+    await button('Vẽ vùng').click();
+    for (const [x,y] of [[420,310],[710,310],[710,490],[420,490]]) await page.mouse.click(x,y);
+    await button('Khép vùng').click();
+    await page.getByRole('checkbox',{name:'AS76-01'}).uncheck();
+    await button('Kéo cụm 2 căn').click();
+    const tag = page.locator('[data-flat-preview]').first();
+    await tag.waitFor();
+    const drag = async () => {
+      await tag.hover();
+      await page.mouse.down();
+      await page.mouse.move(550,432,{steps:5});
+      await page.mouse.up();
+    };
+    await drag();
+    await button('Hoàn tác').click();
+    assert.ok(await button('Lưu thay đổi').isDisabled());
+    await page.waitForFunction(()=>document.querySelector('[data-flat-preview]').style.left==='470px');
+    await drag();
+    assert.equal(writes,0);
+    await button('Lưu thay đổi').click();
+    assert.match((await job).message,/xác minh vị trí mới của 2 căn/);
+    assert.equal(writes,1);
+    assert.ok(Math.abs(rows[0].ath-.0016)<.00003);
+    assert.ok(Math.abs(rows[2].ath-rows[0].ath-.004)<1e-8);
+    assert.ok(Math.abs(rows[2].atv-rows[0].atv)<1e-8);
+    assert.equal(rows[1].ath,.002);
+    assert.equal(rows[3].ath,.006);
+  } finally { await browser.close(); }
+});
+
+test('khoanh vùng 2D, bỏ chọn, hủy và tạo nháp chỉ cho các tag đã duyệt', async () => {
+  const browser = await chromium.launch({channel:'msedge',headless:true});
+  try {
+    const page = await browser.newPage({viewport:{width:1600,height:950}});
+    const driver = new VhubDriver('unused');
+    await page.route('**/*',route=>route.request().isNavigationRequest()
+      ? route.fulfill({contentType:'text/html; charset=utf-8',body:fixture}) : route.abort());
+    await page.goto(driver.url);
+    driver.browser = browser;
+    driver.page = page;
+    driver.context = page.context();
+    driver.map = {width:3200,height:2200,hfov:1};
+    driver.assertMapCurrent = async () => {};
+    driver.hotspots = [0,1,2,3].map(id=>({id,code:'AS76-0'+id,ath:id*.002,atv:0}));
+    let reads = 0;
+    driver.readPages = async path => {
+      assert.match(path,/hotspots\?sceneName=/);
+      if (++reads === 1) throw Object.assign(new Error('VHUB chậm.'),{code:'VHUB_READ_TIMEOUT'});
+      return driver.hotspots.map(pin=>({...pin,sceneName:driver.scene,productCode:pin.code}));
+    };
+    await page.evaluate(pins=>{
+      const s = window.fixture;
+      s.hotspots = pins.map(p=>({...p,productCode:p.code}));
+      s.removed = [];
+      const original = window.render;
+      window.render = () => {
+        original();
+        const manager = document.getElementById('manager');
+        for (const row of manager.querySelectorAll('.row')) {
+          const button = document.createElement('button');
+          button.textContent = 'Xóa';
+          button.onclick = () => {
+            s.removed.push(row.firstElementChild.firstElementChild.textContent);
+            render();
+          };
+          row.append(button);
+        }
+        if (s.removed.length) manager.insertAdjacentHTML('beforeend','<p>Bộ nhớ phiên: '+s.removed.length+' thay đổi chưa lưu (0 gắn/di chuyển · '+s.removed.length+' xóa)</p>');
+      };
+      render();
+    },driver.hotspots);
+    const button = name=>page.getByRole('button',{name,exact:true});
+    for (const confirm of [false,true]) {
+      const result = driver.removeFlatPins();
+      result.catch(()=>{});
+      await button('Vẽ vùng').click();
+      for (const [x,y] of [[420,310],[710,310],[710,490],[420,490]]) await page.mouse.click(x,y);
+      await button('Khép vùng').click();
+      assert.equal(await page.getByRole('checkbox').count(),3);
+      await page.getByLabel('AS76-01',{exact:true}).and(page.getByRole('checkbox')).uncheck();
+      assert.deepEqual(await page.evaluate(()=>window.fixture.removed),[]);
+      if (confirm) {
+        await button('Tạo nháp gỡ 2 tag').click();
+        await page.getByText(/Đã giữ vùng chọn/).waitFor();
+        assert.equal(await page.locator('input:checked').count(),2);
+        assert.deepEqual(await page.evaluate(()=>window.fixture.removed),[]);
+        await button('Tạo nháp gỡ 2 tag').click();
+      }
+      else await page.keyboard.press('Escape');
+      assert.match((await result).message,confirm ? /2 nháp/ : /hủy/);
+    }
+    assert.deepEqual(await page.evaluate(()=>window.fixture.removed),['AS76-00','AS76-02']);
+    assert.equal(await page.evaluate(()=>window.fixture.posts),0);
+    await assert.rejects(driver.removeFlatPins(),/nháp hiện tại/);
+  } finally { await browser.close(); }
+});
+
 test('đặt hai nháp, lưu một lần và xác minh đọc lại; chặn vị trí cũ và nháp lạ', { timeout: 45000 }, async () => {
   const browser = await chromium.launch({ channel: 'msedge', headless: true });
   try {
@@ -59,7 +184,27 @@ test('đặt hai nháp, lưu một lần và xác minh đọc lại; chặn vị
     await page.evaluate(() => { window.fixture.drafts.push({ productCode: 'AS76-01' }); render(); });
     await assert.rejects(driver.stage([position('AS76-09')]), /Bản nháp/);
     await page.evaluate(() => { window.fixture.drafts = []; render(); });
+    // A neighbouring price tag covers the destination until VHUB arms Gắn.
+    await page.evaluate(() => {
+      const pin = document.createElement('button');
+      pin.className = 'lc-fund-pin';
+      pin.style.cssText = 'position:absolute;left:460px;top:380px;width:40px;height:22px';
+      pin.onclick = () => { window.fixture.clickedNeighbour = true; };
+      document.body.append(pin);
+      const layer = document.createElement('div');
+      layer.className = 'cursor-crosshair bg-transparent';
+      layer.style.cssText = 'position:absolute;inset:0;width:950px;height:750px';
+      layer.onclick = event => {
+        layer.remove();
+        document.querySelector('canvas').onclick(event);
+      };
+      document.addEventListener('click',event => {
+        if (event.target.hasAttribute('data-add')) document.body.append(layer);
+      });
+    });
     const staged = await driver.stage([position('AS76-09'), position('AS76-11')]);
+    assert.equal(await page.evaluate(() => !!window.fixture.clickedNeighbour),false);
+    await page.locator('.lc-fund-pin').evaluate(pin=>pin.remove());
     assert.deepEqual(staged.draftCodes, ['AS76-09', 'AS76-11']);
     assert.equal(await page.evaluate(() => window.fixture.posts), 0);
     await page.evaluate(() => { window.fixture.offset = .01; });
